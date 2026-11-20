@@ -1,0 +1,23 @@
+# Local credentials and environment
+.env
+.env.*
+!.env.example
+
+# App/build output
+node_modules/
+.next/
+dist/
+build/
+coverage/
+
+# Local database and backups
+.db-data/
+postgres-data/
+backups/
+*.dump
+*.backup
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.swp
