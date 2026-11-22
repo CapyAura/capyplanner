@@ -1,0 +1,134 @@
+import { z } from "zod";
+import { addDays, startOfWeek } from "@/lib/dates/calendar";
+import { loadWeekSummaries, loadWeeklyPlan } from "@/features/weekly-plans/queries";
+import { loadTomorrowDraft, loadLinkableSessions } from "@/features/daily-plans/queries";
+import { loadStats } from "@/features/stats/queries";
+import { setSessionCompletion } from "@/features/goals/service";
+import { logExtraTask } from "@/features/daily-plans/service";
+import { isWriteTool } from "./tool-catalog";
+
+export { availableTools, type ToolDefinition } from "./tool-catalog";
+
+const weekPlanArgs = z.object({ weekStart: z.string() });
+const completeSessionArgs = z.object({ sessionId: z.coerce.number().int().positive() });
+const extraTaskArgs = z.object({ title: z.string().trim().min(1).max(200) });
+
+async function plannerContext(today: string) {
+  const weekStart = startOfWeek(today);
+  const [plan, draft, stats, weeks, linkable] = await Promise.all([
+    loadWeeklyPlan(weekStart, today),
+    loadTomorrowDraft(addDays(today, 1)),
+    loadStats(today),
+    loadWeekSummaries(),
+    loadLinkableSessions(),
+  ]);
+
+  return {
+    today,
+    timeZone: "Asia/Ho_Chi_Minh",
+    currentWeekStart: weekStart,
+    weekPlan: plan && {
+      weekStart: plan.weekStart,
+      weekEnd: plan.weekEnd,
+      status: plan.status,
+      items: plan.items.map((item) => ({
+        sessionId: item.sessionId,
+        title: item.title,
+        goal: item.goalTitle,
+        project: item.projectTitle,
+        priority: item.goalPriority,
+        dueDate: item.dueDate,
+        status: item.status,
+        plannedDate: item.plannedDate,
+        dateChanges: item.dateChanges.map((change) => `${change.fromDate ?? "none"} → ${change.toDate}`),
+      })),
+    },
+    tomorrowPlan: draft && {
+      planDate: draft.planDate,
+      status: draft.status,
+      backupsUnlocked: draft.backupsUnlocked,
+      primary: draft.primary.map((item) => ({
+        sessionId: item.sessionId,
+        title: item.title,
+        goal: item.goalTitle,
+        priority: item.goalPriority,
+        dueDate: item.dueDate,
+        plannedDate: item.plannedDate,
+        status: item.isComplete ? "completed" : "open",
+        reason: item.reason,
+      })),
+      backups: draft.backups.map((item) => ({ sessionId: item.sessionId, title: item.title, status: item.isComplete ? "completed" : "open", reason: item.reason })),
+    },
+    stats: {
+      weeks: stats.weeks,
+      overall: stats.overall,
+      weekdays: stats.weekdays,
+      streak: stats.streak,
+    },
+    weekHistory: weeks.map((week) => ({
+      weekStart: week.weekStart,
+      status: week.status,
+      completed: week.completedCount,
+      total: week.totalCount,
+    })),
+    openSessions: linkable,
+  };
+}
+
+/** Executes one tool call against the same application use cases the UI uses. */
+export async function runTool(
+  name: string,
+  rawArgs: string,
+  options: { allowWrites: boolean; today: string },
+): Promise<string> {
+  const { allowWrites, today } = options;
+  const args: unknown = rawArgs.trim() === "" ? {} : JSON.parse(rawArgs);
+
+  if (!allowWrites && isWriteTool(name)) {
+    return JSON.stringify({ error: "Người dùng chưa bật quyền ghi trong cuộc trò chuyện này." });
+  }
+
+  switch (name) {
+    case "get_planner_context":
+      return JSON.stringify(await plannerContext(today));
+
+    case "get_week_plan": {
+      const parsed = weekPlanArgs.safeParse(args);
+      if (!parsed.success) return JSON.stringify({ error: "weekStart phải là YYYY-MM-DD" });
+      const plan = await loadWeeklyPlan(parsed.data.weekStart, today);
+      if (!plan) return JSON.stringify({ error: "Tuần này chưa có Weekly Plan" });
+      return JSON.stringify({
+        weekStart: plan.weekStart,
+        weekEnd: plan.weekEnd,
+        status: plan.status,
+        items: plan.items.map((item) => ({
+          sessionId: item.sessionId,
+          title: item.title,
+          goal: item.goalTitle,
+          priority: item.goalPriority,
+          status: item.status,
+          plannedDate: item.plannedDate,
+        })),
+      });
+    }
+
+    case "complete_session": {
+      const parsed = completeSessionArgs.safeParse(args);
+      if (!parsed.success) return JSON.stringify({ error: "sessionId không hợp lệ" });
+      const updated = await setSessionCompletion(parsed.data.sessionId, true);
+      // Never report success the database did not confirm.
+      if (!updated) return JSON.stringify({ error: "Session không tồn tại" });
+      return JSON.stringify({ ok: true, sessionId: parsed.data.sessionId });
+    }
+
+    case "log_extra_task": {
+      const parsed = extraTaskArgs.safeParse(args);
+      if (!parsed.success) return JSON.stringify({ error: "Cần tên task" });
+      const error = await logExtraTask({ mode: "oneoff", title: parsed.data.title }, today);
+      return JSON.stringify(error ? { error } : { ok: true, title: parsed.data.title });
+    }
+
+    default:
+      return JSON.stringify({ error: `Công cụ không tồn tại: ${name}` });
+  }
+}
