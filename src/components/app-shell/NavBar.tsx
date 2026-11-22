@@ -18,16 +18,14 @@ export function NavBar() {
     <header className="sticky top-0 z-20 border-b border-border-subtle bg-canvas/95 backdrop-blur">
       <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center gap-6 px-4 md:px-8">
         <Link href="/plan" className="flex items-center gap-2.5">
-          <span className="size-10 shrink-0 overflow-hidden rounded-lg">
-            <Image
-              src="/assets/capyplanner_logo.png"
-              alt=""
-              width={40}
-              height={40}
-              className="size-10 scale-[2]"
-              priority
-            />
-          </span>
+          <Image
+            src="/assets/capyplanner_logo.png"
+            alt=""
+            width={48}
+            height={48}
+            className="size-12 shrink-0"
+            priority
+          />
           <span className="text-[20px] font-semibold tracking-[-0.01em] text-ink">
             CapyPlanner
           </span>
