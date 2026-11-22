@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #f9f7f2;
+  --color-card: #ffffff;
+  --color-subtle: #f2ece2;
+  --color-muted: #e7e0d3;
+  --color-border-subtle: #e4ddd1;
+  --color-border-strong: #cfc4b3;
+
+  --color-primary: #6c4a38;
+  --color-primary-hover: #583b2c;
+  --color-primary-deep: #523423;
+  --color-secondary: #4d6b53;
+  --color-sage-light: #e9efe9;
+  --color-ochre: #b88e56;
+  --color-terracotta: #9e3824;
+  --color-gold: #e8b342;
+
+  --color-ink: #231f1c;
+  --color-ink-secondary: #635b53;
+  --color-ink-muted: #968b7e;
+
+  --font-sans: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --radius-sm: 0.25rem;
+  --radius-DEFAULT: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  --shadow-level-2: 0 4px 16px -2px rgb(35 31 28 / 0.05), 0 1px 3px 0 rgb(35 31 28 / 0.03);
+  --shadow-level-3: 0 12px 32px -4px rgb(77 56 44 / 0.12), 0 2px 6px -1px rgb(77 56 44 / 0.06);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ochre);
+    outline-offset: 2px;
+  }
+}
