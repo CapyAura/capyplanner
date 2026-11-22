@@ -38,3 +38,5 @@ Kiểm tra: `npm run typecheck`, `npm test` (kiểm thử quy tắc thuần), `n
 Hoặc chạy toàn bộ trong Docker: `docker compose up -d --build` (web tại `http://127.0.0.1:${WEB_PORT:-3000}`).
 
 Xem [docs/OPERATIONS.md](docs/OPERATIONS.md) cho backup/restore và khởi động lại sau khi thêm migration.
+
+Sau lần chạy đầu, dùng `start.cmd` (hoặc shortcut **CapyPlanner** trên Desktop): nó khởi động Docker Desktop nếu cần, bật stack, chờ web sẵn sàng rồi mở `http://127.0.0.1:3000`.

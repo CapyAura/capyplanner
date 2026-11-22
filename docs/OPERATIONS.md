@@ -19,6 +19,18 @@ service reaches it as `db:5432`. PostgreSQL data lives in the named volume `capy
 Migrations are never applied automatically at app startup. After pulling a change that adds a
 migration, run `npm run db:migrate`, then rebuild/restart the web service.
 
+## Day-to-day launch (Windows)
+
+After the first build above, double-click `start.cmd` or the **CapyPlanner** Desktop shortcut.
+It starts Docker Desktop if the engine is down, waits for it, runs `docker compose up -d`, waits
+for the web port to answer, then opens the app. Running it while the stack is already up is a
+no-op apart from opening the browser.
+
+Both services use `restart: unless-stopped`, so once the stack exists it also comes back by
+itself when Docker Desktop starts on login (if Docker is set to launch at login).
+
+Do not commit `start.cmd` changes expecting them to carry data; the script only starts services.
+
 ## Backup
 
 Use a named dump file outside the repository (or in `backups/`, which is git-ignored).
