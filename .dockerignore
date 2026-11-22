@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.gitignore
+UI
+references
+docs
+*.md
+.env
+.env.*
+!.env.example
+backups
+*.dump
+*.backup

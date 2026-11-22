@@ -1,0 +1,39 @@
+name: capyplanner
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-capyplanner}
+      POSTGRES_USER: ${POSTGRES_USER:-capyplanner}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    # Loopback-only, on 5433 by default so it can coexist with another local
+    # PostgreSQL. Needed for host-side `npm run db:migrate`.
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+
+  web:
+    build:
+      context: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-capyplanner}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-capyplanner}
+      VILAO_API_KEY: ${VILAO_API_KEY:-}
+      VILAO_BASE_URL: ${VILAO_BASE_URL:-https://api.vilao.ai/v1}
+      VILAO_MODEL: ${VILAO_MODEL:-chib/deepseek-v4.1-flash}
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

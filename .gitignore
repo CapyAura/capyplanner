@@ -6,9 +6,14 @@
 # App/build output
 node_modules/
 .next/
+.turbo/
+.vercel/
+.output/
 dist/
 build/
 coverage/
+*.tsbuildinfo
+*.log
 
 # Local database and backups
 .db-data/
