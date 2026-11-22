@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}
+@media (max-width: 767px) {
+  #allDaysContainer.responsive-auto-hide { display: none !important; }
+  #focusDayContainer.responsive-auto-show { display: flex !important; }
+}
+</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-bright":"#fff8f5","on-secondary-fixed":"#04210e","on-tertiary-container":"#ecbd81","surface-container-low":"#fbf2ed","border-strong":"#CFC4B3","on-primary-fixed-variant":"#603f2e","text-secondary":"#635B53","outline-variant":"#d4c3bb","on-error-container":"#93000a","surface-container-highest":"#eae1dc","accent-gold":"#E8B342","background":"#fff8f5","border-subtle":"#E4DDD1","surface-card":"#FFFFFF","tertiary-container":"#6d4b1a","primary-fixed":"#ffdbca","tertiary-fixed-dim":"#edbe82","secondary-fixed":"#c9ebcd","on-secondary":"#ffffff","surface-container":"#f5ece7","surface-canvas":"#F9F7F2","accent-terracotta":"#9E3824","surface":"#fff8f5","on-primary":"#ffffff","on-primary-fixed":"#2e1507","tertiary":"#523504","surface-muted":"#E7E0D3","primary":"#523423","on-surface-variant":"#50443f","text-muted":"#968B7E","inverse-primary":"#ebbda6","error":"#ba1a1a","on-surface":"#1f1b18","text-primary":"#231F1C","surface-tint":"#7a5644","inverse-on-surface":"#f8efea","error-container":"#ffdad6","on-secondary-container":"#4d6b53","primary-fixed-dim":"#ebbda6","surface-container-high":"#f0e6e1","outline":"#82746e","surface-container-lowest":"#ffffff","secondary":"#47654e","on-tertiary":"#ffffff","surface-dim":"#e1d8d3","on-tertiary-fixed-variant":"#60400f","inverse-surface":"#34302c","accent-sage-light":"#E9EFE9","primary-container":"#6c4a38","secondary-fixed-dim":"#aecfb2","surface-subtle":"#F2ECE2","tertiary-fixed":"#ffddb5","on-background":"#1f1b18","on-tertiary-fixed":"#2a1800","on-secondary-fixed-variant":"#304d37","surface-variant":"#eae1dc","on-error":"#ffffff","on-primary-container":"#eabba4","secondary-container":"#c9ebcd"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"margin":"1rem","gutter-desktop":"1.25rem","gutter":"1rem","space-md":"0.75rem","margin-tablet":"1.5rem","space-xl":"2rem","space-2xl":"3rem","margin-desktop":"2.5rem","space-sm":"0.5rem","space-lg":"1.25rem","space-xs":"0.25rem"},fontFamily:{"headline-sm":["Be Vietnam Pro"],"label-sm":["JetBrains Mono"],"body-md":["Be Vietnam Pro"],"label-md":["JetBrains Mono"],"label-lg":["JetBrains Mono"],"body-lg":["Be Vietnam Pro"],"body-xs":["Be Vietnam Pro"],"headline-lg":["Be Vietnam Pro"],"headline-md":["Be Vietnam Pro"],"body-sm":["Be Vietnam Pro"],"headline-xl-mobile":["Be Vietnam Pro"],"headline-xl":["Be Vietnam Pro"]},fontSize:{"headline-sm":["16px",{lineHeight:"22px",fontWeight:"600"}],"label-sm":["10px",{lineHeight:"14px",letterSpacing:"0.05em",fontWeight:"500"}],"body-md":["14px",{lineHeight:"21px",fontWeight:"400"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.03em",fontWeight:"500"}],"label-lg":["13px",{lineHeight:"18px",letterSpacing:"0.04em",fontWeight:"500"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"body-xs":["11px",{lineHeight:"15px",fontWeight:"400"}],"headline-lg":["26px",{lineHeight:"34px",letterSpacing:"-0.015em",fontWeight:"600"}],"headline-md":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"body-sm":["13px",{lineHeight:"18px",fontWeight:"400"}],"headline-xl-mobile":["28px",{lineHeight:"36px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-xl":["36px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"600"}]}}}};</script></head><body class="bg-surface-canvas font-body-md text-on-surface antialiased min-h-screen"><header class="fixed top-0 left-0 right-0 z-40 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-b border-border-subtle"><div class="h-16 w-full px-space-lg flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-xl"><div class="flex items-center gap-space-sm select-none cursor-pointer"><img alt="CapyPlanner Logo" class="h-9 w-9 object-contain rounded-lg" src="../../assets/capyplanner_logo.png"/><span class="font-headline-md text-headline-md tracking-tight text-primary">CapyPlanner</span></div><nav class="flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-headline-sm rounded-lg shadow-sm"><a aria-current="page" class="px-space-md py-space-xs transition-colors tracking-wide bg-primary-container text-on-primary font-headline-sm rounded-lg shadow-sm text-xs font-semibold" data-path="plan" href="#">PLAN</a><a class="px-space-md py-space-xs font-label-md text-label-md rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors tracking-wide font-medium" data-path="goal" href="#">GOAL</a><a class="px-space-md py-space-xs font-label-md text-label-md rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors tracking-wide font-medium" data-path="stats" href="#">STATS</a><a class="px-space-md py-space-xs font-label-md text-label-md rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors tracking-wide font-medium" data-path="weeks" href="#">WEEKS</a></nav></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm bg-surface-subtle px-space-md py-space-xs rounded-full shadow-[0_1px_3px_rgba(0,0,0,0.03)]"><span class="material-symbols-outlined text-[16px] text-secondary">calendar_today</span><span class="font-label-sm text-label-sm text-text-secondary uppercase">WEEK 42</span><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm text-on-surface font-semibold" id="topWeekSyncStat">9 / 17 SESSIONS</span></div><div class="flex items-center gap-space-xs"><button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">search</span></button><button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">notifications</span></button></div><div class="flex items-center gap-space-sm pl-space-xs"><span aria-label="Profile" class="material-symbols-outlined text-text-secondary">person</span><div class="hidden xl:flex flex-col text-left"><span class="font-headline-sm text-headline-sm text-on-surface leading-none text-xs">Mindful Planner</span><span class="font-label-sm text-label-sm text-text-muted">Serene mode</span></div></div></div></div></header><aside class="fixed left-0 top-16 bottom-0 w-72 bg-surface-card z-30 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-r border-border-subtle"><div class="flex flex-col h-full overflow-y-auto px-space-md py-space-lg gap-space-lg"><div class="flex items-center justify-between px-space-xs"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px] text-primary">folder_open</span><span class="font-headline-sm text-headline-sm text-on-surface">Active Projects</span></div><button class="w-7 h-7 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Add project" type="button"><span class="material-symbols-outlined text-[18px]">add</span></button></div><div class="flex flex-col gap-space-xs"><div class="flex items-center justify-between px-space-sm py-2 rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer group"><div class="flex items-center gap-space-xs"><span class="w-2.5 h-2.5 rounded-full bg-accent-terracotta"></span><span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors font-medium">Q4 Launch</span></div><span class="font-label-sm text-label-sm text-text-muted bg-surface-subtle px-2 py-0.5 rounded-md">3/5</span></div><div class="flex items-center justify-between px-space-sm py-2 rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer group"><div class="flex items-center gap-space-xs"><span class="w-2.5 h-2.5 rounded-full bg-secondary"></span><span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors font-medium">Mindful Writing</span></div><span class="font-label-sm text-label-sm text-secondary font-semibold bg-accent-sage-light px-2 py-0.5 rounded-md">4/4</span></div><div class="flex items-center justify-between px-space-sm py-2 rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer group"><div class="flex items-center gap-space-xs"><span class="w-2.5 h-2.5 rounded-full bg-accent-gold"></span><span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors font-medium">Health &amp; Studio</span></div><span class="font-label-sm text-label-sm text-text-muted bg-surface-subtle px-2 py-0.5 rounded-md">5/7</span></div></div></div><div class="p-space-md bg-surface-container-low border-t border-border-subtle"><div class="flex items-center justify-between text-on-surface-variant"><span class="font-label-sm text-label-sm tracking-wider">CAPY SYNC</span><span class="font-label-sm text-label-sm text-secondary font-semibold flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>SYNCED</span></div></div></aside><div class="pl-72"><main class="relative pt-16 min-h-screen bg-surface-canvas"><div class="flex flex-col w-full">
+<!-- Top Controls & Week Rhythm Bar -->
+<div class="w-full bg-surface-card px-space-xl py-space-md shadow-sm mb-space-lg flex flex-wrap items-center justify-between gap-space-md border-b border-border-subtle">
+<!-- Week Navigation & Controls -->
+<div class="flex items-center flex-wrap gap-space-md">
+<div class="flex items-center gap-space-xs bg-surface-subtle p-1 rounded-lg">
+<button aria-label="Previous week" class="w-8 h-8 flex items-center justify-center rounded-md text-text-secondary hover:bg-surface-card hover:text-on-surface transition-colors" id="prevWeekBtn">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<div class="px-space-sm flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-text-primary">Week 42</span>
+<span class="font-label-md text-label-md text-text-secondary">Oct 20 – Oct 26</span>
+</div>
+<button aria-label="Next week" class="w-8 h-8 flex items-center justify-center rounded-md text-text-secondary hover:bg-surface-card hover:text-on-surface transition-colors" id="nextWeekBtn">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+<!-- Quick Focus Today Button -->
+<button class="flex items-center gap-space-xs px-space-md py-space-xs bg-surface-container rounded-lg text-primary hover:bg-primary-container hover:text-on-primary transition-all duration-150" id="focusTodayBtn">
+<span class="material-symbols-outlined text-[16px]">my_location</span>
+<span class="font-label-md text-label-md font-semibold">Today</span>
+</button>
+<!-- View Segment Switcher -->
+<div class="flex items-center bg-surface-subtle p-1 rounded-lg">
+<button class="px-space-md py-space-xs rounded-md bg-surface-card text-text-primary shadow-sm font-label-md text-label-md font-semibold transition-all" id="btnViewAll">
+          All Days
+        </button>
+<button class="px-space-md py-space-xs rounded-md text-text-secondary hover:text-on-surface font-label-md text-label-md font-semibold transition-all" id="btnViewFocus">
+          Focus Day
+        </button>
+</div>
+</div>
+<!-- Right Metrics & Plan Tomorrow CTA -->
+<div class="flex items-center gap-space-xl">
+<!-- Weekly Rhythm Progress Tracker -->
+<div class="hidden md:flex flex-col items-end gap-1">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">WEEK RHYTHM</span>
+<span class="font-label-md text-label-md text-secondary font-semibold" id="topProgressLabel">9 / 17 (53%)</span>
+</div>
+<div class="w-48 h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-secondary rounded-full transition-all duration-500" id="topProgressBar" style="width: 53%;"></div>
+</div>
+</div>
+<!-- Plan Tomorrow Action (Opens Drawer) -->
+<button class="flex items-center gap-space-sm px-space-lg py-2 rounded-lg bg-primary-container text-on-primary hover:bg-primary shadow-sm active:scale-95 transition-all" id="openPlanDrawerBtn">
+<span class="material-symbols-outlined text-[18px]">edit_calendar</span>
+<span class="font-headline-sm text-headline-sm text-sm">Plan Tomorrow</span>
+<span class="w-2 h-2 rounded-full bg-accent-gold animate-pulse"></span>
+</button>
+</div>
+</div>
+<!-- Main Board Canvas Area -->
+<div class="px-space-xl pb-space-2xl w-full">
+<!-- ALL DAYS VIEW BOARD (7 Columns: Mon - Sun) -->
+<div class="w-full flex flex-col gap-space-md responsive-auto-hide" id="allDaysContainer">
+<div class="grid grid-cols-1 md:grid-cols-7 gap-space-md items-start">
+<!-- MONDAY Oct 20 (4/4 done) -->
+<div class="flex flex-col bg-surface-card rounded-xl shadow-sm p-space-md border border-border-subtle/70 transition-shadow hover:shadow-md">
+<div class="flex items-center justify-between pb-space-sm mb-space-sm bg-surface-subtle/50 px-2 py-1.5 rounded-lg">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-text-primary">Mon</span>
+<span class="font-label-sm text-label-sm text-text-muted">Oct 20</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-accent-sage-light text-secondary font-label-sm text-label-sm font-semibold">4/4 done</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="group p-2.5 rounded-lg bg-surface-canvas/60 hover:bg-surface-subtle transition-colors flex items-start gap-2.5">
+<input checked="" class="task-checkbox mt-1 w-4 h-4 rounded text-secondary accent-secondary cursor-pointer" data-id="m1" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="task-title font-body-sm text-body-sm text-text-muted line-through truncate">Market research &amp; benchmark</span>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-terracotta"></span>
+<span class="font-label-sm text-label-sm text-text-muted truncate">Q4 Launch</span>
+</div>
+</div>
+</div>
+<div class="group p-2.5 rounded-lg bg-surface-canvas/60 hover:bg-surface-subtle transition-colors flex items-start gap-2.5">
+<input checked="" class="task-checkbox mt-1 w-4 h-4 rounded text-secondary accent-secondary cursor-pointer" data-id="m2" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="task-title font-body-sm text-body-sm text-text-muted line-through truncate">Mindful sync &amp; kickoff</span>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-text-muted truncate">Mindful Writing</span>
+</div>
+</div>
+</div>
+<div class="group p-2.5 rounded-lg bg-surface-canvas/60 hover:bg-surface-subtle transition-colors flex items-start gap-2.5">
+<input checked="" class="task-checkbox mt-1 w-4 h-4 rounded text-secondary accent-secondary cursor-pointer" data-id="m3" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="task-title font-body-sm text-body-sm text-text-muted line-through truncate">Design documentation audit</span>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-terracotta"></span>
+<span class="font-label-sm text-label-sm text-text-muted truncate">Q4 Launch</span>
+</div>
+</div>
+</div>
+<div class="group p-2.5 rounded-lg bg-surface-canvas/60 hover:bg-surface-subtle transition-colors flex items-start gap-2.5">
+<input checked="" class="task-checkbox mt-1 w-4 h-4 rounded text-secondary accent-secondary cursor-pointer" data-id="m4" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="task-title font-body-sm text-body-sm text-text-muted line-through truncate">Mindfulness &amp; desk setup</span>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-gold"></span>
+<span class="font-label-sm text-label-sm text-text-muted truncate">Health &amp; Studio</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- TUESDAY Oct 21 (3/3 done) -->
+<div class="flex flex-col bg-surface-card rounded-xl shadow-sm p-space-md border border-border-subtle/70 transition-shadow hover:shadow-md">
+<div class="flex items-center justify-between pb-space-sm mb-space-sm bg-surface-subtle/50 px-2 py-1.5 rounded-lg">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-text-primary">Tue</span>
+<span class="font-label-sm text-label-sm text-text-muted">Oct 21</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-accent-sage-light text-secondary font-label-sm text-label-sm font-semibold">3/3 done</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="group p-2.5 rounded-lg bg-surface-canvas/60 hover:bg-surface-subtle transition-colors flex items-start gap-2.5">
+<input checked="" class="task-checkbox mt-1 w-4 h-4 rounded text-secondary accent-secondary cursor-pointer" data-id="t1" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="task-title font-body-sm text-body-sm text-text-muted line-through truncate">Draft core wireframes</span>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-terracotta"></span>
+<span class="font-label-sm text-label-sm text-text-muted truncate">Q4 Launch</span>
+</div>
+</div>
+</div>
+<div class="group p-2.5 rounded-lg bg-surface-canvas/60 hover:bg-surface-subtle transition-colors flex items-start gap-2.5">
+<input checked="" class="task-checkbox mt-1 w-4 h-4 rounded text-secondary accent-secondary cursor-pointer" data-id="t2" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="task-title font-body-sm text-body-sm text-text-muted line-through truncate">Write newsletter draft</span>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-text-muted truncate">Mindful Writing</span>
+</div>
+</div>
+</div>
+<div class="group p-2.5 rounded-lg bg-surface-canvas/60 hover:bg-surface-subtle transition-colors flex items-start gap-2.5">
+<input checked="" class="task-checkbox mt-1 w-4 h-4 rounded text-secondary accent-secondary cursor-pointer" data-id="t3" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="task-title font-body-sm text-body-sm text-text-muted line-through truncate">Ergonomic workspace tuning</span>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-gold"></span>
+<span class="font-label-sm text-label-sm text-text-muted truncate">Health &amp; Studio</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- WEDNESDAY Oct 22 (TODAY - 2/4 in progress) -->
+<div class="flex flex-col bg-surface-card rounded-xl shadow-md p-space-md relative overflow-hidden bg-gradient-to-b from-surface-card via-surface-container-low/30 to-surface-card ring-2 ring-primary/40 border border-primary/20">
+<div class="flex items-center justify-between pb-space-sm mb-space-sm bg-primary-fixed/30 px-2.5 py-2 rounded-lg">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">Wed</span>
+<span class="px-1.5 py-0.2 text-[10px] rounded bg-primary text-on-primary font-label-sm uppercase font-semibold">Today</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-secondary">Oct 22</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-card text-text-primary font-label-sm text-label-sm font-semibold shadow-sm" id="todayDoneCountBadge">2/4 in progress</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Task 1 (Done) -->
+<div class="group p-2.5 rounded-lg bg-surface-canvas/60 hover:bg-surface-subtle transition-colors flex items-start gap-2.5">
+<input checked="" class="task-checkbox mt-1 w-4 h-4 rounded text-secondary accent-secondary cursor-pointer" data-id="w1" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="task-title font-body-sm text-body-sm text-text-muted line-through truncate">Finalize screen layouts</span>
+<div class="flex items-center justify-between mt-1">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-terracotta"></span>
+<span class="font-label-sm text-label-sm text-text-muted truncate">Q4 Launch</span>
+</div>
+<span class="px-1.5 py-0.2 rounded bg-red-100 text-accent-terracotta font-label-sm text-label-sm">P1</span>
+</div>
+</div>
+</div>
+<!-- Task 2 (Done) -->
+<div class="group p-2.5 rounded-lg bg-surface-canvas/60 hover:bg-surface-subtle transition-colors flex items-start gap-2.5">
+<input checked="" class="task-checkbox mt-1 w-4 h-4 rounded text-secondary accent-secondary cursor-pointer" data-id="w2" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="task-title font-body-sm text-body-sm text-text-muted line-through truncate">30m mindful walking</span>
+<div class="flex items-center justify-between mt-1">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-gold"></span>
+<span class="font-label-sm text-label-sm text-text-muted truncate">Health &amp; Studio</span>
+</div>
+<span class="px-1.5 py-0.2 rounded bg-surface-subtle text-text-secondary font-label-sm text-label-sm">P3</span>
+</div>
+</div>
+</div>
+<!-- Task 3 (In progress - Primary Focus) -->
+<div class="group p-2.5 rounded-lg bg-surface-card shadow-sm hover:shadow transition-all flex items-start gap-2.5 ring-1 ring-border-strong/50">
+<input class="task-checkbox mt-1 w-4 h-4 rounded text-secondary accent-secondary cursor-pointer" data-id="w3" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="task-title font-body-sm text-body-sm text-text-primary font-semibold truncate">Interaction design polish</span>
+<div class="flex items-center justify-between mt-1">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-terracotta"></span>
+<span class="font-label-sm text-label-sm text-text-secondary truncate">Q4 Launch</span>
+</div>
+<span class="px-1.5 py-0.2 rounded bg-red-100 text-accent-terracotta font-label-sm text-label-sm font-semibold">P1</span>
+</div>
+</div>
+</div>
+<!-- Task 4 (Not done) -->
+<div class="group p-2.5 rounded-lg bg-surface-canvas hover:bg-surface-subtle transition-colors flex items-start gap-2.5">
+<input class="task-checkbox mt-1 w-4 h-4 rounded text-secondary accent-secondary cursor-pointer" data-id="w4" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="task-title font-body-sm text-body-sm text-text-primary font-medium truncate">Proofread newsletter</span>
+<div class="flex items-center justify-between mt-1">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-text-secondary truncate">Mindful Writing</span>
+</div>
+<span class="px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 font-label-sm text-label-sm">P2</span>
+</div>
+</div>
+</div>
+<!-- Add session quick button -->
+<button class="w-full py-1.5 rounded-lg bg-surface-subtle/50 hover:bg-surface-subtle text-text-secondary hover:text-text-primary font-label-sm text-label-sm flex items-center justify-center gap-1 transition-colors mt-1">
+<span class="material-symbols-outlined text-[14px]">add</span>
+<span>Add session</span>
+</button>
+</div>
+</div>
+<!-- THURSDAY Oct 23 (3 planned) -->
+<div class="flex flex-col bg-surface-card rounded-xl shadow-sm p-space-md border border-border-subtle/70 transition-shadow hover:shadow-md">
+<div class="flex items-center justify-between pb-space-sm mb-space-sm bg-surface-subtle/50 px-2 py-1.5 rounded-lg">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-text-primary">Thu</span>
+<span class="font-label-sm text-label-sm text-text-muted">Oct 23</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-text-secondary font-label-sm text-label-sm font-medium">3 planned</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="group p-2.5 rounded-lg bg-surface-canvas hover:bg-surface-subtle transition-colors flex items-start gap-2.5">
+<input class="task-checkbox mt-1 w-4 h-4 rounded text-secondary accent-secondary cursor-pointer" data-id="th1" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="task-title font-body-sm text-body-sm text-text-primary font-medium truncate">Executive summary draft</span>
+<div class="flex items-center justify-between mt-1">
+<span class="font-label-sm text-label-sm text-text-secondary truncate">Q4 Launch</span>
+<span class="px-1.5 py-0.2 rounded bg-red-100 text-accent-terracotta font-label-sm text-label-sm">P1</span>
+</div>
+</div>
+</div>
+<div class="group p-2.5 rounded-lg bg-surface-canvas hover:bg-surface-subtle transition-colors flex items-start gap-2.5">
+<input class="task-checkbox mt-1 w-4 h-4 rounded text-secondary accent-secondary cursor-pointer" data-id="th2" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="task-title font-body-sm text-body-sm text-text-primary font-medium truncate">Mindful event banner design</span>
+<div class="flex items-center justify-between mt-1">
+<span class="font-label-sm text-label-sm text-text-secondary truncate">Mindful Writing</span>
+<span class="px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 font-label-sm text-label-sm">P2</span>
+</div>
+</div>
+</div>
+<div class="group p-2.5 rounded-lg bg-surface-canvas hover:bg-surface-subtle transition-colors flex items-start gap-2.5">
+<input class="task-checkbox mt-1 w-4 h-4 rounded text-secondary accent-secondary cursor-pointer" data-id="th3" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="task-title font-body-sm text-body-sm text-text-primary font-medium truncate">Lighting &amp; workspace review</span>
+<div class="flex items-center justify-between mt-1">
+<span class="font-label-sm text-label-sm text-text-secondary truncate">Health &amp; Studio</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-subtle text-text-secondary font-label-sm text-label-sm">P3</span>
+</div>
+</div>
+</div>
+<div class="p-2 rounded-lg bg-surface-subtle/30 text-center">
+<button class="font-label-sm text-label-sm text-primary hover:underline flex items-center justify-center gap-1 mx-auto" onclick="document.getElementById('planTomorrowDrawer').classList.remove('translate-x-full')">
+<span class="material-symbols-outlined text-[13px]">tune</span>
+              Edit Thu plan
+            </button>
+</div>
+</div>
+</div>
+<!-- FRIDAY Oct 24 (2 planned) -->
+<div class="flex flex-col bg-surface-card rounded-xl shadow-sm p-space-md border border-border-subtle/70 transition-shadow hover:shadow-md">
+<div class="flex items-center justify-between pb-space-sm mb-space-sm bg-surface-subtle/50 px-2 py-1.5 rounded-lg">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-text-primary">Fri</span>
+<span class="font-label-sm text-label-sm text-text-muted">Oct 24</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-text-secondary font-label-sm text-label-sm font-medium">2 planned</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="group p-2.5 rounded-lg bg-surface-canvas hover:bg-surface-subtle transition-colors flex items-start gap-2.5">
+<input class="task-checkbox mt-1 w-4 h-4 rounded text-secondary accent-secondary cursor-pointer" data-id="f1" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="task-title font-body-sm text-body-sm text-text-primary font-medium truncate">Team review &amp; retrospective</span>
+<div class="flex items-center justify-between mt-1">
+<span class="font-label-sm text-label-sm text-text-secondary truncate">Q4 Launch</span>
+<span class="px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 font-label-sm text-label-sm">P2</span>
+</div>
+</div>
+</div>
+<div class="group p-2.5 rounded-lg bg-surface-canvas hover:bg-surface-subtle transition-colors flex items-start gap-2.5">
+<input class="task-checkbox mt-1 w-4 h-4 rounded text-secondary accent-secondary cursor-pointer" data-id="f2" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="task-title font-body-sm text-body-sm text-text-primary font-medium truncate">Publish weekly issue</span>
+<div class="flex items-center justify-between mt-1">
+<span class="font-label-sm text-label-sm text-text-secondary truncate">Mindful Writing</span>
+<span class="px-1.5 py-0.2 rounded bg-red-100 text-accent-terracotta font-label-sm text-label-sm">P1</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SATURDAY Oct 25 (1 planned) -->
+<div class="flex flex-col bg-surface-card rounded-xl shadow-sm p-space-md border border-border-subtle/70 transition-shadow hover:shadow-md">
+<div class="flex items-center justify-between pb-space-sm mb-space-sm bg-surface-subtle/50 px-2 py-1.5 rounded-lg">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-text-primary">Sat</span>
+<span class="font-label-sm text-label-sm text-text-muted">Oct 25</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-text-muted font-label-sm text-label-sm">1 planned</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="group p-2.5 rounded-lg bg-surface-canvas hover:bg-surface-subtle transition-colors flex items-start gap-2.5">
+<input class="task-checkbox mt-1 w-4 h-4 rounded text-secondary accent-secondary cursor-pointer" data-id="s1" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="task-title font-body-sm text-body-sm text-text-primary font-medium truncate">Nature walk &amp; recharge</span>
+<div class="flex items-center justify-between mt-1">
+<span class="font-label-sm text-label-sm text-text-secondary truncate">Health &amp; Studio</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-subtle text-text-secondary font-label-sm text-label-sm">P3</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SUNDAY Oct 26 (Rest & Unwind) -->
+<div class="flex flex-col bg-surface-card rounded-xl shadow-sm p-space-md border border-border-subtle/70 transition-shadow hover:shadow-md">
+<div class="flex items-center justify-between pb-space-sm mb-space-sm bg-surface-subtle/50 px-2 py-1.5 rounded-lg">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-text-primary">Sun</span>
+<span class="font-label-sm text-label-sm text-text-muted">Oct 26</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-text-muted font-label-sm text-label-sm">0 sessions</span>
+</div>
+<div class="flex flex-col items-center justify-center p-space-lg text-center bg-surface-subtle/30 rounded-xl my-auto">
+<div class="w-10 h-10 rounded-full bg-surface-card flex items-center justify-center text-primary/70 mb-2 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">spa</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-xs text-text-primary">Rest &amp; Unwind</span>
+<p class="font-body-xs text-body-xs text-text-muted mt-1">Enjoy quiet moments to recharge and restore mental clarity.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- FOCUS DAY VIEW -->
+<div class="hidden w-full flex-col gap-space-lg responsive-auto-show" id="focusDayContainer">
+<!-- 7-Day Pill Selector Strip -->
+<div class="w-full bg-surface-card p-space-sm rounded-xl shadow-sm border border-border-subtle flex items-center justify-between gap-2 overflow-x-auto">
+<button class="focus-day-pill flex-1 min-w-[100px] py-2 px-3 rounded-lg text-left transition-all hover:bg-surface-subtle" data-day="Mon">
+<span class="font-label-sm text-label-sm text-text-muted block">OCT 20</span>
+<div class="flex items-center justify-between mt-0.5">
+<span class="font-headline-sm text-headline-sm text-sm text-text-primary">Monday</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+</button>
+<button class="focus-day-pill flex-1 min-w-[100px] py-2 px-3 rounded-lg text-left transition-all hover:bg-surface-subtle" data-day="Tue">
+<span class="font-label-sm text-label-sm text-text-muted block">OCT 21</span>
+<div class="flex items-center justify-between mt-0.5">
+<span class="font-headline-sm text-headline-sm text-sm text-text-primary">Tuesday</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+</button>
+<!-- Wednesday - Today -->
+<button class="focus-day-pill flex-1 min-w-[100px] py-2 px-3 rounded-lg text-left bg-primary-container text-on-primary shadow-sm transition-all" data-day="Wed">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary-fixed uppercase">Today</span>
+<span class="w-2 h-2 rounded-full bg-accent-gold"></span>
+</div>
+<span class="font-headline-sm text-headline-sm text-sm text-on-primary block mt-0.5">Wednesday</span>
+</button>
+<button class="focus-day-pill flex-1 min-w-[100px] py-2 px-3 rounded-lg text-left transition-all hover:bg-surface-subtle" data-day="Thu">
+<span class="font-label-sm text-label-sm text-text-muted block">OCT 23</span>
+<div class="flex items-center justify-between mt-0.5">
+<span class="font-headline-sm text-headline-sm text-sm text-text-primary">Thursday</span>
+<span class="w-2 h-2 rounded-full bg-accent-terracotta"></span>
+</div>
+</button>
+<button class="focus-day-pill flex-1 min-w-[100px] py-2 px-3 rounded-lg text-left transition-all hover:bg-surface-subtle" data-day="Fri">
+<span class="font-label-sm text-label-sm text-text-muted block">OCT 24</span>
+<div class="flex items-center justify-between mt-0.5">
+<span class="font-headline-sm text-headline-sm text-sm text-text-primary">Friday</span>
+<span class="w-2 h-2 rounded-full bg-text-muted"></span>
+</div>
+</button>
+<button class="focus-day-pill flex-1 min-w-[100px] py-2 px-3 rounded-lg text-left transition-all hover:bg-surface-subtle" data-day="Sat">
+<span class="font-label-sm text-label-sm text-text-muted block">OCT 25</span>
+<div class="flex items-center justify-between mt-0.5">
+<span class="font-headline-sm text-headline-sm text-sm text-text-primary">Saturday</span>
+<span class="w-2 h-2 rounded-full bg-text-muted"></span>
+</div>
+</button>
+<button class="focus-day-pill flex-1 min-w-[100px] py-2 px-3 rounded-lg text-left transition-all hover:bg-surface-subtle" data-day="Sun">
+<span class="font-label-sm text-label-sm text-text-muted block">OCT 26</span>
+<div class="flex items-center justify-between mt-0.5">
+<span class="font-headline-sm text-headline-sm text-sm text-text-primary">Sunday</span>
+<span class="w-2 h-2 rounded-full bg-surface-muted"></span>
+</div>
+</button>
+</div>
+<!-- Selected Day Detail -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
+<!-- Left Column: Today's Focus Flow -->
+<div class="lg:col-span-2 bg-surface-card rounded-2xl shadow-sm p-space-xl flex flex-col gap-space-lg border border-border-subtle">
+<div class="flex items-center justify-between pb-space-md border-b border-border-subtle">
+<div>
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">DAILY FOCUS BLOCK</span>
+<h2 class="font-headline-lg text-headline-lg text-text-primary mt-0.5">Wednesday, Oct 22</h2>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="px-3 py-1 rounded-full bg-accent-sage-light text-secondary font-label-md text-label-md font-semibold">2 / 4 Completed</span>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-subtle hover:bg-surface-container text-text-secondary font-label-md text-label-md transition-colors" id="backToAllDaysBtn">
+                View All Days
+              </button>
+</div>
+</div>
+<!-- Primary Highlight -->
+<div class="p-space-lg rounded-xl bg-surface-container-low border border-border-subtle flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-accent-terracotta uppercase font-bold tracking-wider">PRIMARY FOCUS NOW</span>
+<span class="px-2 py-0.5 rounded bg-red-100 text-accent-terracotta font-label-sm text-label-sm font-semibold">Priority P1</span>
+</div>
+<div class="flex items-start gap-space-md mt-1">
+<input class="task-checkbox mt-1 w-5 h-5 rounded text-secondary accent-secondary cursor-pointer" data-id="focus_w3" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-text-primary">Interaction design polish</span>
+<p class="font-body-md text-body-md text-text-secondary mt-1">Ensure smooth adaptive transitions across all 7 columns without label clipping.</p>
+<div class="flex items-center gap-space-md mt-space-md">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-accent-terracotta"></span>
+<span class="font-body-sm text-body-sm text-text-secondary font-medium">Q4 Launch</span>
+</div>
+<span class="text-text-muted">•</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Due: Today, 18:00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Completed Today -->
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-md text-label-md text-text-secondary uppercase">COMPLETED TODAY</span>
+<div class="p-space-md rounded-lg bg-surface-canvas/80 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span>
+<span class="font-body-md text-body-md text-text-muted line-through">Finalize screen layouts</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted">10:45</span>
+</div>
+<div class="p-space-md rounded-lg bg-surface-canvas/80 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span>
+<span class="font-body-md text-body-md text-text-muted line-through">30m mindful walking</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted">14:15</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Mindful Guidance & Unplanned Logging -->
+<div class="flex flex-col gap-space-md">
+<div class="bg-surface-card rounded-2xl shadow-sm p-space-lg flex flex-col gap-space-md border border-border-subtle">
+<div class="flex items-center gap-space-xs text-primary">
+<span class="material-symbols-outlined text-[20px]">spa</span>
+<span class="font-headline-sm text-headline-sm">Serene Rhythm</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
+              You are maintaining a steady pace. Keep a maximum of 3 core deep sessions per day to safeguard clarity and sustained focus for tomorrow.
+            </p>
+<div class="p-space-md rounded-xl bg-surface-container flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-text-secondary">REMAINING ENERGY</span>
+<span class="font-label-md text-label-md text-secondary font-bold">CALM &amp; FOCUSED</span>
+</div>
+</div>
+<!-- Log Unplanned Work -->
+<button class="p-space-md rounded-2xl bg-surface-card shadow-sm hover:shadow transition-all flex items-center justify-between group text-left border border-border-subtle" onclick="showToast('Opened unplanned session entry log.')">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-subtle flex items-center justify-center text-primary group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">add_task</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-xs text-text-primary">Logged Unplanned</span>
+<span class="font-body-xs text-body-xs text-text-muted">Record spontaneous tasks completed</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-text-muted">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- SLIDE-OVER DRAWER: PLAN TOMORROW -->
+<div class="fixed inset-y-0 right-0 z-50 w-full max-w-lg bg-surface-card shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col border-l border-border-subtle" id="planTomorrowDrawer">
+<!-- Drawer Header -->
+<div class="px-space-xl py-space-lg bg-surface-container-low flex items-center justify-between border-b border-border-subtle">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[24px] text-primary">auto_awesome</span>
+<div class="flex flex-col">
+<h3 class="font-headline-md text-headline-md text-text-primary">Plan Tomorrow (Thursday, Oct 23)</h3>
+<span class="font-label-sm text-label-sm text-text-secondary">Keep a gentle, focused tempo without overload</span>
+</div>
+</div>
+<button aria-label="Close window" class="w-8 h-8 rounded-full flex items-center justify-center text-text-secondary hover:bg-surface-subtle hover:text-on-surface transition-colors" id="closePlanDrawerBtn">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Drawer Content -->
+<div class="flex-1 overflow-y-auto px-space-xl py-space-lg flex flex-col gap-space-xl">
+<div class="p-space-md rounded-xl bg-surface-subtle/80 flex items-start gap-space-sm border border-border-subtle/60">
+<span class="material-symbols-outlined text-[18px] text-primary mt-0.5">lightbulb</span>
+<p class="font-body-xs text-body-xs text-text-secondary">
+          CapyPlanner limits to at most 3 core sessions matched to key goals. Backup slots unlock only after finishing these 3 sessions.
+        </p>
+</div>
+<!-- Section 1: Core Sessions (Max 3) -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md text-text-primary uppercase font-bold">Core Sessions (Max 3)</span>
+<span class="px-2 py-0.2 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm font-semibold">3 / 3</span>
+</div>
+<button class="font-label-sm text-label-sm text-text-secondary hover:text-primary flex items-center gap-1 transition-colors" onclick="regenerateDraft()">
+<span class="material-symbols-outlined text-[13px]">refresh</span>
+            Refresh suggestions
+          </button>
+</div>
+<!-- Core Session 1 -->
+<div class="p-space-md rounded-xl bg-surface-canvas border border-border-subtle hover:border-border-strong transition-all flex flex-col gap-2">
+<div class="flex items-start justify-between gap-2">
+<span class="font-body-md text-body-md text-text-primary font-semibold">Executive summary draft</span>
+<button class="text-text-muted hover:text-accent-terracotta" title="Deselect">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-red-100 text-accent-terracotta font-label-sm text-label-sm">Priority P1</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Project: Q4 Launch</span>
+<span class="font-label-sm text-label-sm text-text-muted">•</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Due: Oct 24</span>
+</div>
+<p class="font-body-xs text-body-xs text-text-secondary bg-surface-subtle/50 p-1.5 rounded">Reason: Key foundational block needed before group discussion sessions.</p>
+</div>
+<!-- Core Session 2 -->
+<div class="p-space-md rounded-xl bg-surface-canvas border border-border-subtle hover:border-border-strong transition-all flex flex-col gap-2">
+<div class="flex items-start justify-between gap-2">
+<span class="font-body-md text-body-md text-text-primary font-semibold">Mindful event banner design</span>
+<button class="text-text-muted hover:text-accent-terracotta" title="Deselect">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-label-sm text-label-sm">Priority P2</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Project: Mindful Writing</span>
+<span class="font-label-sm text-label-sm text-text-muted">•</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Due: Oct 25</span>
+</div>
+<p class="font-body-xs text-body-xs text-text-secondary bg-surface-subtle/50 p-1.5 rounded">Reason: Builds directly upon documentation established during Tuesday's session.</p>
+</div>
+<!-- Core Session 3 -->
+<div class="p-space-md rounded-xl bg-surface-canvas border border-border-subtle hover:border-border-strong transition-all flex flex-col gap-2">
+<div class="flex items-start justify-between gap-2">
+<span class="font-body-md text-body-md text-text-primary font-semibold">Lighting &amp; workspace review</span>
+<button class="text-text-muted hover:text-accent-terracotta" title="Deselect">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-subtle text-text-secondary font-label-sm text-label-sm">Priority P3</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Project: Health &amp; Studio</span>
+</div>
+<p class="font-body-xs text-body-xs text-text-secondary bg-surface-subtle/50 p-1.5 rounded">Reason: Gentle focus item suited for afternoon pacing to maintain sustained calm energy.</p>
+</div>
+</div>
+<!-- Section 2: Backup Sessions (Max 3 - Locked) -->
+<div class="flex flex-col gap-space-sm pt-space-md border-t border-border-subtle">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs text-text-secondary">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span class="font-label-md text-label-md uppercase font-bold">Backup Sessions (Max 3 - Locked)</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted">Unlocks only after 3 core sessions</span>
+</div>
+<p class="font-body-xs text-body-xs text-text-muted">Only opens after completing all 3 core sessions to prevent overload.</p>
+<!-- Backup Card 1 -->
+<div class="p-space-md rounded-xl bg-surface-subtle/40 border border-border-subtle/60 opacity-80 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-text-secondary font-medium">Refine CapyBot assistant prompts</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-card text-text-muted font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">lock</span> Backup 1
+              </span>
+</div>
+<span class="font-body-xs text-body-xs text-text-muted">Project: Q4 Launch • Ready if core finishes early</span>
+</div>
+<!-- Backup Card 2 -->
+<div class="p-space-md rounded-xl bg-surface-subtle/40 border border-border-subtle/60 opacity-80 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-text-secondary font-medium">Review text contrast &amp; accessibility</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-card text-text-muted font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">lock</span> Backup 2
+              </span>
+</div>
+<span class="font-body-xs text-body-xs text-text-muted">Project: Health &amp; Studio • Light optional</span>
+</div>
+</div>
+<!-- Unplanned entry in drawer -->
+<div class="p-space-md rounded-xl bg-surface-container flex items-center justify-between border border-border-subtle">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-xs text-text-primary">Resolved unexpected tasks?</span>
+<span class="font-body-xs text-body-xs text-text-secondary">Quickly log spontaneous work</span>
+</div>
+<button class="px-3 py-1.5 bg-surface-card rounded-lg text-primary font-label-sm text-label-sm font-semibold hover:bg-surface-subtle transition-colors shadow-sm" onclick="showToast('Unplanned session saved.')">
+            Logged Unplanned
+          </button>
+</div>
+</div>
+<!-- Drawer Footer Actions -->
+<div class="p-space-lg bg-surface-container-low border-t border-border-subtle flex items-center justify-between gap-space-md">
+<button class="px-space-lg py-2.5 rounded-lg bg-surface-subtle text-text-secondary hover:bg-surface-container font-label-md text-label-md transition-colors" id="cancelDraftBtn">
+        Close
+      </button>
+<button class="flex-1 py-2.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary font-headline-sm text-headline-sm text-sm shadow-sm active:scale-98 transition-all flex items-center justify-center gap-space-xs" id="confirmPlanBtn">
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+<span>Confirm &amp; Move to Tomorrow</span>
+</button>
+</div>
+</div>
+<!-- Toast Feedback Notification -->
+<div class="fixed bottom-space-xl left-1/2 -translate-x-1/2 bg-on-surface text-inverse-on-surface px-space-lg py-space-sm rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-space-sm z-50" id="toastNotification">
+<span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span>
+<span class="font-body-sm text-body-sm font-medium" id="toastMessage">Saved plan with 3 core sessions for tomorrow.</span>
+</div>
+</div>
+<script>
+  const btnViewAll = document.getElementById('btnViewAll');
+  const btnViewFocus = document.getElementById('btnViewFocus');
+  const allDaysContainer = document.getElementById('allDaysContainer');
+  const focusDayContainer = document.getElementById('focusDayContainer');
+  const focusTodayBtn = document.getElementById('focusTodayBtn');
+  const backToAllDaysBtn = document.getElementById('backToAllDaysBtn');
+  const openPlanDrawerBtn = document.getElementById('openPlanDrawerBtn');
+  const closePlanDrawerBtn = document.getElementById('closePlanDrawerBtn');
+  const cancelDraftBtn = document.getElementById('cancelDraftBtn');
+  const confirmPlanBtn = document.getElementById('confirmPlanBtn');
+  const planTomorrowDrawer = document.getElementById('planTomorrowDrawer');
+  const toastNotification = document.getElementById('toastNotification');
+  const toastMessage = document.getElementById('toastMessage');
+
+  function setView(isFocus) {
+    if (isFocus) {
+      allDaysContainer.classList.add('hidden');
+      allDaysContainer.classList.remove('responsive-auto-hide');
+      focusDayContainer.classList.remove('hidden');
+      focusDayContainer.classList.add('flex');
+      btnViewFocus.classList.add('bg-surface-card', 'text-text-primary', 'shadow-sm');
+      btnViewFocus.classList.remove('text-text-secondary');
+      btnViewAll.classList.remove('bg-surface-card', 'text-text-primary', 'shadow-sm');
+      btnViewAll.classList.add('text-text-secondary');
+    } else {
+      focusDayContainer.classList.add('hidden');
+      focusDayContainer.classList.remove('flex');
+      allDaysContainer.classList.remove('hidden');
+      allDaysContainer.classList.add('responsive-auto-hide');
+      btnViewAll.classList.add('bg-surface-card', 'text-text-primary', 'shadow-sm');
+      btnViewAll.classList.remove('text-text-secondary');
+      btnViewFocus.classList.remove('bg-surface-card', 'text-text-primary', 'shadow-sm');
+      btnViewFocus.classList.add('text-text-secondary');
+    }
+  }
+
+  btnViewAll.addEventListener('click', () => setView(false));
+  btnViewFocus.addEventListener('click', () => setView(true));
+  focusTodayBtn.addEventListener('click', () => setView(true));
+  if (backToAllDaysBtn) backToAllDaysBtn.addEventListener('click', () => setView(false));
+
+  document.querySelectorAll('.focus-day-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.focus-day-pill').forEach(p => {
+        p.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-sm');
+        p.classList.add('hover:bg-surface-subtle');
+      });
+      pill.classList.remove('hover:bg-surface-subtle');
+      pill.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+    });
+  });
+
+  openPlanDrawerBtn.addEventListener('click', () => {
+    planTomorrowDrawer.classList.remove('translate-x-full');
+  });
+
+  function closeDrawer() {
+    planTomorrowDrawer.classList.add('translate-x-full');
+  }
+
+  closePlanDrawerBtn.addEventListener('click', closeDrawer);
+  cancelDraftBtn.addEventListener('click', closeDrawer);
+
+  confirmPlanBtn.addEventListener('click', () => {
+    closeDrawer();
+    showToast("Confirmed 3 core sessions scheduled for tomorrow!");
+  });
+
+  document.querySelectorAll('.task-checkbox').forEach(cb => {
+    cb.addEventListener('change', (e) => {
+      const parent = e.target.closest('.group');
+      if (parent) {
+        const title = parent.querySelector('.task-title');
+        if (title) {
+          if (e.target.checked) {
+            title.classList.add('line-through', 'text-text-muted');
+            title.classList.remove('text-text-primary', 'font-medium', 'font-semibold');
+          } else {
+            title.classList.remove('line-through', 'text-text-muted');
+            title.classList.add('text-text-primary', 'font-medium');
+          }
+        }
+      }
+      updateWeeklyProgress();
+    });
+  });
+
+  function updateWeeklyProgress() {
+    const total = 17;
+    const checked = document.querySelectorAll('#allDaysContainer .task-checkbox:checked').length;
+    const percent = Math.round((checked / total) * 100);
+    const label = document.getElementById('topProgressLabel');
+    const bar = document.getElementById('topProgressBar');
+    const topWeekSyncStat = document.getElementById('topWeekSyncStat');
+    if (label && bar) {
+      label.textContent = `${checked} / ${total} (${percent}%)`;
+      bar.style.width = `${percent}%`;
+    }
+    if (topWeekSyncStat) {
+      topWeekSyncStat.textContent = `${checked} / ${total} SESSIONS`;
+    }
+  }
+
+  function showToast(msg) {
+    if (!toastNotification) return;
+    toastMessage.textContent = msg;
+    toastNotification.classList.remove('opacity-0', 'pointer-events-none');
+    toastNotification.classList.add('opacity-100');
+    setTimeout(() => {
+      toastNotification.classList.remove('opacity-100');
+      toastNotification.classList.add('opacity-0', 'pointer-events-none');
+    }, 3200);
+  }
+
+  function regenerateDraft() {
+    showToast("Refreshed core suggestions for Thursday.");
+  }
+</script></main></div>
+<!-- Floating CapyBot Circular Button in Bottom Right -->
+<div class="fixed bottom-space-lg right-space-lg z-50 flex items-center justify-center">
+<button aria-label="Open CapyBot Assistant" class="w-14 h-14 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-[0_12px_32px_-4px_rgba(77,56,44,0.22),0_2px_6px_-1px_rgba(77,56,44,0.12)] hover:bg-primary transition-all duration-200 transform hover:scale-105 active:scale-95 group" type="button">
+<img alt="CapyBot" class="w-11 h-11 rounded-full object-cover ring-2 ring-surface-bright" src="../../assets/capybot_button.png"/>
+</button>
+</div>
+</body></html>

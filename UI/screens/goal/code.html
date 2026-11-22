@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}
+@media (max-width: 767px) {
+  #allDaysContainer.responsive-auto-hide { display: none !important; }
+  #focusDayContainer.responsive-auto-show { display: flex !important; }
+}
+</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-bright":"#fff8f5","on-secondary-fixed":"#04210e","on-tertiary-container":"#ecbd81","surface-container-low":"#fbf2ed","border-strong":"#CFC4B3","on-primary-fixed-variant":"#603f2e","text-secondary":"#635B53","outline-variant":"#d4c3bb","on-error-container":"#93000a","surface-container-highest":"#eae1dc","accent-gold":"#E8B342","background":"#fff8f5","border-subtle":"#E4DDD1","surface-card":"#FFFFFF","tertiary-container":"#6d4b1a","primary-fixed":"#ffdbca","tertiary-fixed-dim":"#edbe82","secondary-fixed":"#c9ebcd","on-secondary":"#ffffff","surface-container":"#f5ece7","surface-canvas":"#F9F7F2","accent-terracotta":"#9E3824","surface":"#fff8f5","on-primary":"#ffffff","on-primary-fixed":"#2e1507","tertiary":"#523504","surface-muted":"#E7E0D3","primary":"#523423","on-surface-variant":"#50443f","text-muted":"#968B7E","inverse-primary":"#ebbda6","error":"#ba1a1a","on-surface":"#1f1b18","text-primary":"#231F1C","surface-tint":"#7a5644","inverse-on-surface":"#f8efea","error-container":"#ffdad6","on-secondary-container":"#4d6b53","primary-fixed-dim":"#ebbda6","surface-container-high":"#f0e6e1","outline":"#82746e","surface-container-lowest":"#ffffff","secondary":"#47654e","on-tertiary":"#ffffff","surface-dim":"#e1d8d3","on-tertiary-fixed-variant":"#60400f","inverse-surface":"#34302c","accent-sage-light":"#E9EFE9","primary-container":"#6c4a38","secondary-fixed-dim":"#aecfb2","surface-subtle":"#F2ECE2","tertiary-fixed":"#ffddb5","on-background":"#1f1b18","on-tertiary-fixed":"#2a1800","on-secondary-fixed-variant":"#304d37","surface-variant":"#eae1dc","on-error":"#ffffff","on-primary-container":"#eabba4","secondary-container":"#c9ebcd"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"margin":"1rem","gutter-desktop":"1.25rem","gutter":"1rem","space-md":"0.75rem","margin-tablet":"1.5rem","space-xl":"2rem","space-2xl":"3rem","margin-desktop":"2.5rem","space-sm":"0.5rem","space-lg":"1.25rem","space-xs":"0.25rem"},fontFamily:{"headline-sm":["Be Vietnam Pro"],"label-sm":["JetBrains Mono"],"body-md":["Be Vietnam Pro"],"label-md":["JetBrains Mono"],"label-lg":["JetBrains Mono"],"body-lg":["Be Vietnam Pro"],"body-xs":["Be Vietnam Pro"],"headline-lg":["Be Vietnam Pro"],"headline-md":["Be Vietnam Pro"],"body-sm":["Be Vietnam Pro"],"headline-xl-mobile":["Be Vietnam Pro"],"headline-xl":["Be Vietnam Pro"]},fontSize:{"headline-sm":["16px",{lineHeight:"22px",fontWeight:"600"}],"label-sm":["10px",{lineHeight:"14px",letterSpacing:"0.05em",fontWeight:"500"}],"body-md":["14px",{lineHeight:"21px",fontWeight:"400"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.03em",fontWeight:"500"}],"label-lg":["13px",{lineHeight:"18px",letterSpacing:"0.04em",fontWeight:"500"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"body-xs":["11px",{lineHeight:"15px",fontWeight:"400"}],"headline-lg":["26px",{lineHeight:"34px",letterSpacing:"-0.015em",fontWeight:"600"}],"headline-md":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"body-sm":["13px",{lineHeight:"18px",fontWeight:"400"}],"headline-xl-mobile":["28px",{lineHeight:"36px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-xl":["36px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"600"}]}}}};</script></head><body class="bg-surface-canvas font-body-md text-on-surface antialiased min-h-screen"><header class="fixed top-0 left-0 right-0 z-40 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-b border-border-subtle"><div class="h-16 w-full px-space-lg flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-xl"><div class="flex items-center gap-space-sm select-none cursor-pointer"><img alt="CapyPlanner Logo" class="w-8 h-8 rounded-lg object-contain" src="../../assets/capyplanner_logo.png"/><span class="font-headline-md text-headline-md tracking-tight text-primary">CapyPlanner</span></div><nav class="flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-headline-sm rounded-lg shadow-sm"><a class="px-space-md py-space-xs font-label-md text-label-md rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors tracking-wide font-medium" data-path="plan" href="#">PLAN</a><a class="px-space-md py-space-xs font-label-md text-label-md rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors tracking-wide font-medium font-semibold text-primary" data-path="goal" href="#">GOAL</a><a class="px-space-md py-space-xs font-label-md text-label-md rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors tracking-wide font-medium" data-path="stats" href="#">STATS</a><a class="px-space-md py-space-xs font-label-md text-label-md rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors tracking-wide font-medium" data-path="weeks" href="#">WEEKS</a></nav></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm bg-surface-subtle px-space-md py-space-xs rounded-full shadow-[0_1px_3px_rgba(0,0,0,0.03)]"><span class="material-symbols-outlined text-[16px] text-secondary">calendar_today</span><span class="font-label-sm text-label-sm text-text-secondary uppercase">WEEK 42</span><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm text-on-surface font-semibold" id="topWeekSyncStat">9 / 17 SESSIONS</span></div><div class="flex items-center gap-space-xs"><button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Search" type="button"><span class="material-symbols-outlined text-[18px]">search</span></button><button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Notifications" type="button"><span class="material-symbols-outlined text-[18px]">notifications</span></button></div></div></div></header><aside class="fixed left-0 top-16 bottom-0 w-72 bg-surface-card z-30 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-r border-border-subtle"><div class="flex flex-col h-full overflow-y-auto px-space-md py-space-lg gap-space-lg"><div class="flex items-center justify-between px-space-xs"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px] text-primary">folder_open</span><span class="font-headline-sm text-headline-sm text-on-surface">Active Projects</span></div><button class="w-7 h-7 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Add project" type="button"><span class="material-symbols-outlined text-[18px]">add</span></button></div><div class="flex flex-col gap-space-xs"><div class="flex items-center justify-between px-space-sm py-2 rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer group"><div class="flex items-center gap-space-xs"><span class="w-2.5 h-2.5 rounded-full bg-accent-terracotta"></span><span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors font-medium">Q4 Launch</span></div><span class="font-label-sm text-label-sm text-text-muted bg-surface-subtle px-2 py-0.5 rounded-md">3/5</span></div><div class="flex items-center justify-between px-space-sm py-2 rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer group"><div class="flex items-center gap-space-xs"><span class="w-2.5 h-2.5 rounded-full bg-secondary"></span><span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors font-medium">Mindful Writing</span></div><span class="font-label-sm text-label-sm text-secondary font-semibold bg-accent-sage-light px-2 py-0.5 rounded-md">4/4</span></div><div class="flex items-center justify-between px-space-sm py-2 rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer group"><div class="flex items-center gap-space-xs"><span class="w-2.5 h-2.5 rounded-full bg-accent-gold"></span><span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors font-medium">Health &amp; Studio</span></div><span class="font-label-sm text-label-sm text-text-muted bg-surface-subtle px-2 py-0.5 rounded-md">5/7</span></div></div></div><div class="p-space-md bg-surface-container-low border-t border-border-subtle"><div class="flex items-center justify-between text-on-surface-variant"><span class="font-label-sm text-label-sm tracking-wider">CAPY SYNC</span><span class="font-label-sm text-label-sm text-secondary font-semibold flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>SYNCED</span></div></div></aside><div class="pl-72"><main class="relative pt-16 min-h-screen bg-surface-canvas"><div class="flex flex-col w-full">
+<!-- Subtle decorative ambient warmth in background -->
+<div class="relative w-full px-space-md sm:px-space-lg lg:px-space-xl py-space-lg flex flex-col gap-space-lg max-w-7xl mx-auto">
+<!-- Top Action Bar & Hierarchy Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md bg-surface-card p-space-lg rounded-xl shadow-sm"><div class="flex flex-col gap-space-sm"><div class="flex items-center gap-space-xs mb-1"><span class="font-label-sm text-label-sm text-accent-terracotta uppercase bg-surface-container-low px-2 py-0.5 rounded-full font-semibold tracking-wide">PURPOSEFUL PLANNING</span><span class="text-text-muted font-label-sm text-label-sm">•</span><span class="font-label-sm text-label-sm text-text-muted uppercase tracking-wide">Q4 / 2025</span></div><div class="flex flex-wrap items-center gap-space-sm my-0.5"><h1 class="font-headline-lg text-headline-lg text-primary tracking-tight whitespace-nowrap leading-tight">GOALS</h1><span class="px-2.5 py-0.5 rounded-full bg-accent-sage-light font-label-md text-label-md text-secondary font-medium shrink-0">3 key goals</span></div><p class="font-body-md text-body-md text-text-secondary max-w-2xl mt-1.5 leading-relaxed">Manage the hierarchy from <span class="font-semibold text-primary">Goal</span> → <span class="font-semibold text-primary">Project</span> → <span class="font-semibold text-primary">Session</span> with mindfulness and deep focus.</p></div>
+<div class="flex flex-wrap items-center gap-space-sm self-start md:self-auto shrink-0">
+<div class="relative min-w-[220px]">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-muted text-[18px]">search</span>
+<input class="w-full pl-9 pr-3 py-2 bg-surface-canvas rounded-lg text-on-surface font-body-sm text-body-sm focus:outline-none focus:bg-surface-card transition-all placeholder:text-text-muted" id="goalSearchInput" placeholder="Search goals, projects, sessions..." type="text"/>
+</div>
+<div class="relative">
+<select class="appearance-none bg-surface-canvas text-on-surface font-label-md text-label-md pl-3 pr-8 py-2 rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors focus:outline-none" id="priorityFilterSelect">
+<option value="all">All Priorities</option>
+<option value="P1">Priority 1 (Highest)</option>
+<option value="P2">Priority 2</option>
+<option value="P3">Priority 3</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-text-muted text-[16px] pointer-events-none">expand_more</span>
+</div>
+<button class="flex items-center gap-space-xs bg-primary hover:bg-primary-container text-on-primary px-space-md py-2 rounded-lg font-headline-sm text-headline-sm shadow-sm transition-all transform active:scale-95 cursor-pointer" id="btnNewGoal" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>+ New Goal</span>
+</button>
+</div></div>
+<!-- Editorial Progress Overview & Stats Mosaic -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="bg-surface-card p-space-md rounded-xl shadow-sm flex items-center justify-between">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-text-muted uppercase">TOTAL SESSIONS COMPLETED</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-primary">17</span>
+<span class="font-label-md text-label-md text-text-muted">/ 26 sessions</span>
+</div>
+<span class="font-body-xs text-body-xs text-secondary font-medium mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> 65% weekly progress
+          </span>
+</div>
+<div class="w-12 h-12 rounded-full bg-accent-sage-light flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]">task_alt</span>
+</div>
+</div>
+<div class="bg-surface-card p-space-md rounded-xl shadow-sm flex items-center justify-between">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-text-muted uppercase">CORE PROJECTS (P1)</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-accent-terracotta">2</span>
+<span class="font-label-md text-label-md text-text-muted">in progress</span>
+</div>
+<span class="font-body-xs text-body-xs text-text-muted mt-1">Next deadline: 15/11/2025</span>
+</div>
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-accent-terracotta">
+<span class="material-symbols-outlined text-[24px]">flag</span>
+</div>
+</div>
+</div>
+<!-- MAIN HIERARCHICAL TREE CONTAINER -->
+<div class="flex flex-col gap-space-lg" id="goalHierarchyList">
+<!-- ================= GOAL 1 ================= -->
+<div class="goal-item bg-surface-card rounded-xl shadow-sm overflow-hidden transition-all duration-200" data-priority="P1" data-search-term="q4 product launch design prototype mvp">
+<!-- Goal Header Row -->
+<div class="p-space-md sm:p-space-lg bg-surface-card hover:bg-surface-canvas/60 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-space-sm cursor-pointer select-none goal-toggle">
+<div class="flex items-start sm:items-center gap-space-sm min-w-0">
+<!-- Chevron Toggle Button -->
+<button class="w-7 h-7 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-transform duration-200 chevron-btn shrink-0" type="button">
+<span class="material-symbols-outlined text-[20px] transition-transform duration-200">expand_more</span>
+</button>
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-accent-terracotta shrink-0">
+<span class="material-symbols-outlined text-[20px]">rocket_launch</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex flex-wrap items-center gap-space-xs">
+<h2 class="font-headline-md text-headline-md text-on-surface truncate">Q4 Product Launch</h2>
+<span class="bg-[#FCECE9] text-accent-terracotta font-label-sm text-label-sm px-2.5 py-0.5 rounded-full font-semibold">Priority 1 (Highest)</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm mt-0.5">
+<span class="font-label-sm text-label-sm text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">event</span> Due: 15/11/2025
+                </span>
+<span class="text-text-muted font-label-sm text-label-sm">•</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">8/12 sessions completed</span>
+</div>
+</div>
+</div>
+<!-- Goal Metadata & Actions -->
+<div class="flex items-center gap-space-md pl-9 sm:pl-0 shrink-0">
+<!-- Mini Progress Bar -->
+<div class="w-32 flex flex-col gap-1">
+<div class="flex justify-between font-label-sm text-label-sm text-text-muted">
+<span>Progress</span>
+<span class="font-semibold text-primary">67%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-accent-terracotta rounded-full" style="width: 67%"></div>
+</div>
+</div>
+<!-- Context Actions -->
+<div class="flex items-center gap-1">
+<button class="btn-add-subproject w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" title="Add subproject" type="button">
+<span class="material-symbols-outlined text-[18px]">add_box</span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" title="Goal options" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Goal Expandable Body (Projects & Sessions) -->
+<div class="goal-content px-space-md sm:px-space-lg pb-space-lg flex flex-col gap-space-md">
+<!-- PROJECT 1.1: Design & Prototype -->
+<div class="project-group bg-surface-canvas rounded-lg p-space-md flex flex-col gap-space-sm ml-0 sm:ml-space-md">
+<!-- Project Header -->
+<div class="flex items-center justify-between gap-space-sm cursor-pointer project-toggle">
+<div class="flex items-center gap-space-xs min-w-0">
+<button class="w-6 h-6 flex items-center justify-center text-text-muted hover:text-primary transition-transform duration-200 project-chevron" type="button">
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Design &amp; Prototype</span>
+<span class="font-label-sm text-label-sm text-secondary bg-accent-sage-light px-2 py-0.5 rounded-md font-semibold">3/3 completed</span>
+</div>
+<div class="flex items-center gap-space-xs text-text-muted">
+<button class="text-xs hover:text-primary p-1 rounded hover:bg-surface-card" title="Add session" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+<!-- Project Sessions Container (Indented) -->
+<div class="project-sessions flex flex-col gap-1.5 pl-space-md sm:pl-space-lg">
+<!-- Session 1.1.1 -->
+<div class="session-item group flex items-center justify-between p-2 rounded-lg bg-surface-card/60 hover:bg-surface-card transition-all shadow-none hover:shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<input checked="" class="session-checkbox w-4 h-4 rounded text-secondary focus:ring-0 cursor-pointer accent-[#47654e]" type="checkbox"/>
+<span class="font-body-md text-body-md text-text-muted line-through truncate">All Days layout frame</span>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="font-label-sm text-label-sm text-text-muted bg-surface-subtle px-2 py-0.5 rounded">20/10/2025</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Done</span>
+<button class="opacity-0 group-hover:opacity-100 text-text-muted hover:text-primary p-1 transition-opacity" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+</div>
+<!-- Session 1.1.2 -->
+<div class="session-item group flex items-center justify-between p-2 rounded-lg bg-surface-card/60 hover:bg-surface-card transition-all shadow-none hover:shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<input checked="" class="session-checkbox w-4 h-4 rounded text-secondary focus:ring-0 cursor-pointer accent-[#47654e]" type="checkbox"/>
+<span class="font-body-md text-body-md text-text-muted line-through truncate">Integrate CapyBot icon</span>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="font-label-sm text-label-sm text-text-muted bg-surface-subtle px-2 py-0.5 rounded">21/10/2025</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Done</span>
+<button class="opacity-0 group-hover:opacity-100 text-text-muted hover:text-primary p-1 transition-opacity" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+</div>
+<!-- Session 1.1.3 -->
+<div class="session-item group flex items-center justify-between p-2 rounded-lg bg-surface-card/60 hover:bg-surface-card transition-all shadow-none hover:shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<input checked="" class="session-checkbox w-4 h-4 rounded text-secondary focus:ring-0 cursor-pointer accent-[#47654e]" type="checkbox"/>
+<span class="font-body-md text-body-md text-text-muted line-through truncate">Verify Focus Day responsive</span>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="font-label-sm text-label-sm text-text-muted bg-surface-subtle px-2 py-0.5 rounded">22/10/2025</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Done</span>
+<button class="opacity-0 group-hover:opacity-100 text-text-muted hover:text-primary p-1 transition-opacity" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- PROJECT 1.2: MVP Development -->
+<div class="project-group bg-surface-canvas rounded-lg p-space-md flex flex-col gap-space-sm ml-0 sm:ml-space-md">
+<!-- Project Header -->
+<div class="flex items-center justify-between gap-space-sm cursor-pointer project-toggle">
+<div class="flex items-center gap-space-xs min-w-0">
+<button class="w-6 h-6 flex items-center justify-center text-text-muted hover:text-primary transition-transform duration-200 project-chevron" type="button">
+<span class="material-symbols-outlined text-[18px] -rotate-90">expand_more</span>
+</button>
+<span class="w-2.5 h-2.5 rounded-full bg-accent-terracotta shrink-0"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">MVP Development</span>
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed/40 px-2 py-0.5 rounded-md font-semibold">5/9 sessions</span>
+</div>
+<div class="flex items-center gap-space-xs">
+</div>
+</div>
+<!-- Project Sessions Container -->
+<div class="project-sessions flex flex-col gap-1.5 pl-space-md sm:pl-space-lg hidden">
+<!-- Session 1.2.1 -->
+<div class="session-item group flex items-center justify-between p-2 rounded-lg bg-surface-card hover:bg-surface-card/90 transition-all shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<input class="session-checkbox w-4 h-4 rounded text-secondary focus:ring-0 cursor-pointer accent-[#47654e]" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface font-medium truncate">Backup Drawer unlock mechanism</span>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="font-label-sm text-label-sm text-accent-terracotta bg-surface-container-low px-2 py-0.5 rounded font-medium">Due: 24/10/2025</span>
+<span class="font-label-sm text-label-sm text-accent-gold font-medium bg-[#F9F3EA] px-2 py-0.5 rounded">In progress</span>
+<button class="opacity-0 group-hover:opacity-100 text-text-muted hover:text-primary p-1 transition-opacity" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+</div>
+<!-- Session 1.2.2 -->
+<div class="session-item group flex items-center justify-between p-2 rounded-lg bg-surface-card hover:bg-surface-card/90 transition-all shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<input class="session-checkbox w-4 h-4 rounded text-secondary focus:ring-0 cursor-pointer accent-[#47654e]" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface truncate">Unplanned work logging form</span>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="font-label-sm text-label-sm text-text-muted bg-surface-subtle px-2 py-0.5 rounded">Due: 25/10/2025</span>
+<span class="font-label-sm text-label-sm text-text-muted bg-surface-subtle px-2 py-0.5 rounded">Upcoming</span>
+<button class="opacity-0 group-hover:opacity-100 text-text-muted hover:text-primary p-1 transition-opacity" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+</div>
+<!-- Session 1.2.3 -->
+<div class="session-item group flex items-center justify-between p-2 rounded-lg bg-surface-card hover:bg-surface-card/90 transition-all shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<input class="session-checkbox w-4 h-4 rounded text-secondary focus:ring-0 cursor-pointer accent-[#47654e]" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface truncate">Test weekly data synchronization flow</span>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="font-label-sm text-label-sm text-text-muted bg-surface-subtle px-2 py-0.5 rounded">Due: 26/10/2025</span>
+<span class="font-label-sm text-label-sm text-text-muted bg-surface-subtle px-2 py-0.5 rounded">Upcoming</span>
+<button class="opacity-0 group-hover:opacity-100 text-text-muted hover:text-primary p-1 transition-opacity" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+</div>
+<!-- Quick Add Session Inline row -->
+<div class="add-session-btn flex items-center gap-2 p-2 rounded-lg text-text-muted hover:text-primary hover:bg-surface-card transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[18px]">add_circle_outline</span>
+<span class="font-body-sm text-body-sm font-medium">+ Add new session</span>
+</div>
+</div>
+</div>
+<!-- Add Project Under Goal -->
+<div class="flex items-center gap-2 px-space-md py-2 rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container-high transition-colors cursor-pointer self-start">
+<span class="material-symbols-outlined text-[18px]">create_new_folder</span>
+<span class="font-headline-sm text-headline-sm">+ Add new project</span>
+</div>
+</div>
+</div>
+<!-- ================= GOAL 2 ================= -->
+<div class="goal-item bg-surface-card rounded-xl shadow-sm overflow-hidden transition-all duration-200" data-priority="P2" data-search-term="mindful writing publishing newsletter mindful planner">
+<!-- Goal Header Row -->
+<div class="p-space-md sm:p-space-lg bg-surface-card hover:bg-surface-canvas/60 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-space-sm cursor-pointer select-none goal-toggle">
+<div class="flex items-start sm:items-center gap-space-sm min-w-0">
+<button class="w-7 h-7 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-transform duration-200 chevron-btn shrink-0" type="button">
+<span class="material-symbols-outlined text-[20px] transition-transform duration-200">expand_more</span>
+</button>
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-tertiary shrink-0">
+<span class="material-symbols-outlined text-[20px]">edit_note</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex flex-wrap items-center gap-space-xs">
+<h2 class="font-headline-md text-headline-md text-on-surface truncate">Mindful Writing &amp; Publishing</h2>
+<span class="bg-[#F9F3EA] text-tertiary font-label-sm text-label-sm px-2.5 py-0.5 rounded-full font-semibold">Priority 2</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm mt-0.5">
+<span class="font-label-sm text-label-sm text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">event</span> Due: 30/11/2025
+                </span>
+<span class="text-text-muted font-label-sm text-label-sm">•</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">4/7 sessions</span>
+</div>
+</div>
+</div>
+<!-- Goal Progress & Actions -->
+<div class="flex items-center gap-space-md pl-9 sm:pl-0 shrink-0">
+<div class="w-32 flex flex-col gap-1">
+<div class="flex justify-between font-label-sm text-label-sm text-text-muted">
+<span>Progress</span>
+<span class="font-semibold text-primary">57%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-accent-gold rounded-full" style="width: 57%"></div>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="btn-add-subproject w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" title="Add subproject" type="button">
+<span class="material-symbols-outlined text-[18px]">add_box</span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" title="Goal options" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Goal Expandable Content -->
+<div class="goal-content px-space-md sm:px-space-lg pb-space-lg flex flex-col gap-space-md">
+<!-- PROJECT 2.1 -->
+<div class="project-group bg-surface-canvas rounded-lg p-space-md flex flex-col gap-space-sm ml-0 sm:ml-space-md">
+<div class="flex items-center justify-between gap-space-sm cursor-pointer project-toggle">
+<div class="flex items-center gap-space-xs min-w-0">
+<button class="w-6 h-6 flex items-center justify-center text-text-muted hover:text-primary transition-transform duration-200 project-chevron" type="button">
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<span class="w-2.5 h-2.5 rounded-full bg-accent-gold shrink-0"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Weekly Mindful Planner Newsletter</span>
+<span class="font-label-sm text-label-sm text-text-secondary bg-surface-card px-2 py-0.5 rounded-md font-semibold">1/2 sessions</span>
+</div>
+<div class="flex items-center gap-space-xs text-text-muted">
+<button class="text-xs hover:text-primary p-1 rounded hover:bg-surface-card" title="Add session" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+<!-- Project Sessions List -->
+<div class="project-sessions flex flex-col gap-1.5 pl-space-md sm:pl-space-lg">
+<!-- Session 2.1.1 -->
+<div class="session-item group flex items-center justify-between p-2 rounded-lg bg-surface-card/60 hover:bg-surface-card transition-all shadow-none hover:shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<input checked="" class="session-checkbox w-4 h-4 rounded text-secondary focus:ring-0 cursor-pointer accent-[#47654e]" type="checkbox"/>
+<span class="font-body-md text-body-md text-text-muted line-through truncate">Draft issue #42</span>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="font-label-sm text-label-sm text-text-muted bg-surface-subtle px-2 py-0.5 rounded">21/10/2025</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Done</span>
+<button class="opacity-0 group-hover:opacity-100 text-text-muted hover:text-primary p-1 transition-opacity" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+</div>
+<!-- Session 2.1.2 -->
+<div class="session-item group flex items-center justify-between p-2 rounded-lg bg-surface-card hover:bg-surface-card/90 transition-all shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<input class="session-checkbox w-4 h-4 rounded text-secondary focus:ring-0 cursor-pointer accent-[#47654e]" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface font-medium truncate">Proofread &amp; send test</span>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="font-label-sm text-label-sm text-accent-terracotta bg-surface-container-low px-2 py-0.5 rounded font-medium">Due: 24/10/2025</span>
+<span class="font-label-sm text-label-sm text-accent-gold font-medium bg-[#F9F3EA] px-2 py-0.5 rounded">In progress</span>
+<button class="opacity-0 group-hover:opacity-100 text-text-muted hover:text-primary p-1 transition-opacity" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+</div>
+<!-- Inline Add -->
+<div class="add-session-btn flex items-center gap-2 p-2 rounded-lg text-text-muted hover:text-primary hover:bg-surface-card transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[18px]">add_circle_outline</span>
+<span class="font-body-sm text-body-sm font-medium">+ Add new session</span>
+</div>
+</div>
+</div>
+<!-- Add Project -->
+<div class="flex items-center gap-2 px-space-md py-2 rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container-high transition-colors cursor-pointer self-start">
+<span class="material-symbols-outlined text-[18px]">create_new_folder</span>
+<span class="font-headline-sm text-headline-sm">+ Add new project</span>
+</div>
+</div>
+</div>
+<!-- ================= GOAL 3 ================= -->
+<div class="goal-item bg-surface-card rounded-xl shadow-sm overflow-hidden transition-all duration-200" data-priority="P3" data-search-term="health workspace ergonomic desk lighting">
+<div class="p-space-md sm:p-space-lg bg-surface-card hover:bg-surface-canvas/60 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-space-sm cursor-pointer select-none goal-toggle">
+<div class="flex items-start sm:items-center gap-space-sm min-w-0">
+<button class="w-7 h-7 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-transform duration-200 chevron-btn shrink-0" type="button">
+<span class="material-symbols-outlined text-[20px] transition-transform duration-200">expand_more</span>
+</button>
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[20px]">spa</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex flex-wrap items-center gap-space-xs">
+<h2 class="font-headline-md text-headline-md text-on-surface truncate">Health &amp; Workspace</h2>
+<span class="bg-[#F2ECE2] text-text-secondary font-label-sm text-label-sm px-2.5 py-0.5 rounded-full font-semibold">Priority 3</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm mt-0.5">
+<span class="font-label-sm text-label-sm text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">event</span> Due: 10/12/2025
+                </span>
+<span class="text-text-muted font-label-sm text-label-sm">•</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">5/7 sessions completed</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-md pl-9 sm:pl-0 shrink-0">
+<div class="w-32 flex flex-col gap-1">
+<div class="flex justify-between font-label-sm text-label-sm text-text-muted">
+<span>Progress</span>
+<span class="font-semibold text-primary">71%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 71%"></div>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="btn-add-subproject w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" title="Add subproject" type="button">
+<span class="material-symbols-outlined text-[18px]">add_box</span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" title="Goal options" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<div class="goal-content px-space-md sm:px-space-lg pb-space-lg flex flex-col gap-space-md">
+<div class="project-group bg-surface-canvas rounded-lg p-space-md flex flex-col gap-space-sm ml-0 sm:ml-space-md">
+<div class="flex items-center justify-between gap-space-sm cursor-pointer project-toggle">
+<div class="flex items-center gap-space-xs min-w-0">
+<button class="w-6 h-6 flex items-center justify-center text-text-muted hover:text-primary transition-transform duration-200 project-chevron" type="button">
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Ergonomic Workspace Setup</span>
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed/40 px-2 py-0.5 rounded-md font-semibold">5/7 sessions</span>
+</div>
+<div class="flex items-center gap-space-xs text-text-muted">
+<button class="text-xs hover:text-primary p-1 rounded hover:bg-surface-card" title="Add session" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+<div class="project-sessions flex flex-col gap-1.5 pl-space-md sm:pl-space-lg">
+<div class="session-item group flex items-center justify-between p-2 rounded-lg bg-surface-card/60 hover:bg-surface-card transition-all shadow-none hover:shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<input checked="" class="session-checkbox w-4 h-4 rounded text-secondary focus:ring-0 cursor-pointer accent-[#47654e]" type="checkbox"/>
+<span class="font-body-md text-body-md text-text-muted line-through truncate">Measure monitor distance and ergonomic chair alignment</span>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="font-label-sm text-label-sm text-text-muted bg-surface-subtle px-2 py-0.5 rounded">18/10/2025</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Done</span>
+<button class="opacity-0 group-hover:opacity-100 text-text-muted hover:text-primary p-1 transition-opacity" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+</div>
+<div class="session-item group flex items-center justify-between p-2 rounded-lg bg-surface-card hover:bg-surface-card/90 transition-all shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<input class="session-checkbox w-4 h-4 rounded text-secondary focus:ring-0 cursor-pointer accent-[#47654e]" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface font-medium truncate">Optimize ergonomic desk setup</span>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="font-label-sm text-label-sm text-text-muted bg-surface-subtle px-2 py-0.5 rounded">Due: 27/10/2025</span>
+<span class="font-label-sm text-label-sm text-accent-gold font-medium bg-[#F9F3EA] px-2 py-0.5 rounded">In progress</span>
+<button class="opacity-0 group-hover:opacity-100 text-text-muted hover:text-primary p-1 transition-opacity" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+</div>
+<div class="session-item group flex items-center justify-between p-2 rounded-lg bg-surface-card hover:bg-surface-card/90 transition-all shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<input class="session-checkbox w-4 h-4 rounded text-secondary focus:ring-0 cursor-pointer accent-[#47654e]" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface truncate">Install anti-glare task light and air-purifying plant</span>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="font-label-sm text-label-sm text-text-muted bg-surface-subtle px-2 py-0.5 rounded">Due: 30/10/2025</span>
+<span class="font-label-sm text-label-sm text-text-muted bg-surface-subtle px-2 py-0.5 rounded">Upcoming</span>
+<button class="opacity-0 group-hover:opacity-100 text-text-muted hover:text-primary p-1 transition-opacity" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+</div>
+<div class="add-session-btn flex items-center gap-2 p-2 rounded-lg text-text-muted hover:text-primary hover:bg-surface-card transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[18px]">add_circle_outline</span>
+<span class="font-body-sm text-body-sm font-medium">+ Add new session</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 px-space-md py-2 rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container-high transition-colors cursor-pointer self-start">
+<span class="material-symbols-outlined text-[18px]">create_new_folder</span>
+<span class="font-headline-sm text-headline-sm">+ Add new project</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty Search State Prompt -->
+<div class="hidden flex-col items-center justify-center p-space-2xl bg-surface-card rounded-xl text-center shadow-sm" id="noResultsState">
+<div class="w-16 h-16 rounded-full bg-surface-canvas flex items-center justify-center text-text-muted mb-space-sm">
+<span class="material-symbols-outlined text-[32px]">search_off</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">No results found</h3>
+<p class="font-body-md text-body-md text-text-muted max-w-sm mt-1">No goals or projects matched your search criteria. Please try a different query or reset filters.</p>
+<button class="mt-space-md text-secondary font-label-md text-label-md hover:underline font-semibold" id="btnResetFilters" type="button">Reset filters</button>
+</div>
+</div>
+<!-- Client-side Interactive Script for Accordions, Search, Filtering, and Checkboxes -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Goal Accordion Toggle
+      const goalToggles = document.querySelectorAll('.goal-toggle');
+      goalToggles.forEach(toggle => {
+        toggle.addEventListener('click', (e) => {
+          if (e.target.closest('button') && !e.target.closest('.chevron-btn')) return;
+          const parentGoal = toggle.closest('.goal-item');
+          const content = parentGoal.querySelector('.goal-content');
+          const chevron = toggle.querySelector('.chevron-btn span');
+          
+          if (content.classList.contains('hidden')) {
+            content.classList.remove('hidden');
+            chevron.classList.remove('-rotate-90');
+          } else {
+            content.classList.add('hidden');
+            chevron.classList.add('-rotate-90');
+          }
+        });
+      });
+
+      // 2. Project Group Accordion Toggle
+      const projectToggles = document.querySelectorAll('.project-toggle');
+      projectToggles.forEach(toggle => {
+        toggle.addEventListener('click', (e) => {
+          if (e.target.closest('button') && !e.target.closest('.project-chevron')) return;
+          const parentGroup = toggle.closest('.project-group');
+          const sessions = parentGroup.querySelector('.project-sessions');
+          const chevron = toggle.querySelector('.project-chevron span');
+          
+          if (sessions.classList.contains('hidden')) {
+            sessions.classList.remove('hidden');
+            chevron.classList.remove('-rotate-90');
+          } else {
+            sessions.classList.add('hidden');
+            chevron.classList.add('-rotate-90');
+          }
+        });
+      });
+
+      // 3. Search and Priority Filter logic
+      const searchInput = document.getElementById('goalSearchInput');
+      const prioritySelect = document.getElementById('priorityFilterSelect');
+      const goalItems = document.querySelectorAll('.goal-item');
+      const noResults = document.getElementById('noResultsState');
+      const resetBtn = document.getElementById('btnResetFilters');
+
+      function filterGoals() {
+        const query = searchInput.value.toLowerCase().trim();
+        const selectedPriority = prioritySelect.value;
+        let visibleCount = 0;
+
+        goalItems.forEach(item => {
+          const itemPriority = item.getAttribute('data-priority');
+          const itemSearchTerm = item.getAttribute('data-search-term');
+
+          const matchesQuery = !query || itemSearchTerm.includes(query);
+          const matchesPriority = selectedPriority === 'all' || itemPriority === selectedPriority;
+
+          if (matchesQuery && matchesPriority) {
+            item.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+
+        if (visibleCount === 0) {
+          noResults.classList.remove('hidden');
+          noResults.classList.add('flex');
+        } else {
+          noResults.classList.add('hidden');
+          noResults.classList.remove('flex');
+        }
+      }
+
+      if (searchInput) searchInput.addEventListener('input', filterGoals);
+      if (prioritySelect) prioritySelect.addEventListener('change', filterGoals);
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          if (searchInput) searchInput.value = '';
+          if (prioritySelect) prioritySelect.value = 'all';
+          filterGoals();
+        });
+      }
+
+      // 4. Session Checkbox Micro-Interaction (Strikethrough & styling)
+      const checkboxes = document.querySelectorAll('.session-checkbox');
+      checkboxes.forEach(cb => {
+        cb.addEventListener('change', () => {
+          const row = cb.closest('.session-item');
+          const label = row.querySelector('.font-body-md');
+          if (cb.checked) {
+            label.classList.add('line-through', 'text-text-muted');
+            label.classList.remove('text-on-surface', 'font-medium');
+          } else {
+            label.classList.remove('line-through', 'text-text-muted');
+            label.classList.add('text-on-surface');
+          }
+        });
+      });
+
+      // 5. Quick Add Session Mock
+      const addBtns = document.querySelectorAll('.add-session-btn');
+      addBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sessionsContainer = btn.parentElement;
+          const newRow = document.createElement('div');
+          newRow.className = 'session-item group flex items-center justify-between p-2 rounded-lg bg-surface-card hover:bg-surface-card/90 transition-all shadow-sm';
+          newRow.innerHTML = `
+            <div class="flex items-center gap-space-sm min-w-0">
+              <input type="checkbox" class="session-checkbox w-4 h-4 rounded text-secondary focus:ring-0 cursor-pointer accent-[#47654e]" />
+              <input type="text" placeholder="Session title..." class="font-body-md text-body-md text-on-surface bg-transparent border-0 p-0 focus:ring-0 focus:outline-none w-full" autofocus />
+            </div>
+            <div class="flex items-center gap-space-sm shrink-0">
+              <span class="bg-[#FCECE9] text-accent-terracotta font-label-sm text-label-sm px-2 py-0.5 rounded font-semibold">P1</span>
+              <span class="font-label-sm text-label-sm text-text-muted bg-surface-subtle px-2 py-0.5 rounded">Today</span>
+            </div>
+          `;
+          sessionsContainer.insertBefore(newRow, btn);
+          const input = newRow.querySelector('input[type="text"]');
+          input.focus();
+        });
+      });
+    });
+  </script>
+</div></main></div>
+<!-- Floating CapyBot Trigger Button in Bottom Right -->
+<div class="fixed bottom-space-lg right-space-lg z-50 flex items-center justify-center">
+<button aria-label="Open CapyBot assistant" class="p-0 border-0 bg-transparent rounded-full hover:scale-105 active:scale-95 transition-transform duration-200 cursor-pointer shadow-lg" type="button">
+<img alt="CapyBot" class="w-12 h-12 rounded-full shadow-lg" src="../../assets/capybot_button.png"/>
+</button>
+</div>
+</body></html>
