@@ -9,6 +9,7 @@ Read the source-of-truth documents before changing the project:
 - `docs/SDD.md` — product requirements, data rules, and MVP scope.
 - `docs/DESIGN.md` — interface and interaction requirements.
 - `docs/CAPYBOT_SYSTEM_PROMPT.md` — CapyBot behavior.
+- `docs/ARCHITECTURE.md` — source layout for the application implementation.
 
 ## Decisions to preserve
 
@@ -32,6 +33,8 @@ Read the source-of-truth documents before changing the project:
 - Use nested checklists: Goal and Project are groups; Session is an actionable checkbox row.
 - CapyBot stays a floating panel and does not replace the current page.
 - For Daily Plan editing, support removing a suggestion or regenerating the list; avoid arbitrary reordering controls.
+- The product UI is English. CapyBot conversation defaults to Vietnamese.
+- `UI/screens/` contains standalone Stitch prototypes for reference, not production React components. Shared brand assets live in `UI/assets/`; raw Stitch archives are kept separately.
 
 ## Data and AI rules
 
@@ -46,4 +49,4 @@ Read the source-of-truth documents before changing the project:
 - Inspect the repository before proposing implementation changes.
 - For changes to architecture, data models, integrations, or core workflows, summarize the requirement and a small plan before broad implementation.
 - Preserve user data. Explain impact and get approval before destructive database changes.
-- Use Vietnamese for user-facing language by default; code identifiers may be English.
+- Use Vietnamese for CapyBot/user-facing conversation by default; the product UI is English. Code identifiers may be English.

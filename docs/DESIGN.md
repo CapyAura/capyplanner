@@ -5,6 +5,8 @@
 
 ## 1. Product shell
 
+The application interface is in English. CapyBot conversation defaults to Vietnamese as defined in `docs/CAPYBOT_SYSTEM_PROMPT.md`.
+
 Use four navigation items: `PLAN | GOAL | STATS | WEEKS`. CapyBot is a floating circular button that opens a chat panel without replacing the current page or its visible state.
 
 Use compact nested checklist rows throughout: Goal and Project are expandable groups; Session is a checkbox row. Show optional due date and Goal priority where useful. The visual reference is Beaverplans for the weekly board and Notion for nested checklists; do not copy Beaverplans branding.
@@ -58,4 +60,4 @@ Use `N/A` when a weekday has no planned tasks and an empty state when there is n
 - Confirm changes to planned dates before saving. Show clear save errors and empty states.
 - Do not create placeholder tasks or time blocks to fill empty space.
 
-**References:** user-provided Beaverplans screenshots for navigation, weekly board, week cards, and empty states; user-provided Notion screenshot for nested checklist structure.
+**References:** `references/stats-empty-state.png` shows the existing STATS empty state; `references/weeks-list.png` shows the compact WEEKS list style. These are visual references, not additional MVP requirements.
