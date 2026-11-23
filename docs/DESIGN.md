@@ -40,6 +40,10 @@ Opening PLAN defaults to All Days. Changing view never changes plan data. The de
 
 Manage `Goal → Project → Session`; there is no separate monthly planning module. Users can add, edit, reorder, or remove these items and set each Goal's priority to 1 (highest), 2, or 3. Show due dates where applicable. CapyBot may analyze this data but cannot silently edit it.
 
+Session titles and inline controls (`Edit goal`, `Rename`, `Edit`) read as links: they underline on hover. The underline is an affordance only — pressing the title does not navigate; completion is toggled by the checkbox.
+
+A module of work maps onto the existing three levels: each Module is a **Project**, and each concept inside it is a **Session**. No extra nesting level exists, so Sessions remain the only unit counted in Weekly Plans and statistics.
+
 ## 4. WEEKS
 
 Show one card per official weekly plan, with date range, current/upcoming/ended state, progress, completion count, and an action to open that week's board. Do not show duplicate/remove actions unless their behavior is added to the product specification. A week card opens the same All Days/Focus Day board used by PLAN.
