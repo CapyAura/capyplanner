@@ -27,6 +27,13 @@ Desktop layout: Projects panel on the left, Weekly Board on the right, with week
 
 Opening PLAN defaults to All Days. Changing view never changes plan data. The design references and behavior are summarized here; SDD defines product rules.
 
+### Free hours
+
+- Each day column (all seven in All Days, the selected one in Focus Day) has a small `h free` input, whole numbers 0–24, saved per day.
+- Empty means "not given"; `0` means a day off. Saving is a small action next to the input, not a background autosave.
+- The row shows only the number of free hours. Do not derive duration, capacity, or a fit score from it; it is a planning hint and CapyBot context, not a statistics input.
+- A closed week shows the stored value as read-only text.
+
 ### Daily Plan
 
 - Place **Plan Tomorrow** on PLAN. It creates or refreshes the one unconfirmed draft for tomorrow when pressed; there is no automatic nightly job.
@@ -40,7 +47,7 @@ Opening PLAN defaults to All Days. Changing view never changes plan data. The de
 
 Manage `Goal → Project → Session`; there is no separate monthly planning module. Users can add, edit, reorder, or remove these items and set each Goal's priority to 1 (highest), 2, or 3. Show due dates where applicable. CapyBot may analyze this data but cannot silently edit it.
 
-Session titles and inline controls (`Edit goal`, `Rename`, `Edit`) read as links: they underline on hover. The underline is an affordance only — pressing the title does not navigate; completion is toggled by the checkbox.
+Session titles and the inline controls (`Edit goal`, `Rename`, `Edit`) read as links: they underline on hover while the Session is still open. The underline is an affordance only — pressing the title does not navigate. The title sits inside the checkbox's label, so pressing it toggles completion exactly as the checkbox does.
 
 A module of work maps onto the existing three levels: each Module is a **Project**, and each concept inside it is a **Session**. No extra nesting level exists, so Sessions remain the only unit counted in Weekly Plans and statistics.
 
