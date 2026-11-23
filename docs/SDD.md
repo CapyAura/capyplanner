@@ -13,11 +13,16 @@
 
 CapyPlanner helps one person organize goals, plan work by week, choose what to do tomorrow, and review progress. Navigation has four sections: `PLAN`, `GOAL`, `STATS`, and `WEEKS`. CapyBot is a floating assistant.
 
-The product hierarchy is `Goal → Project → Session`:
+The product hierarchy is `Goal → Project → Session`, and a Session may contain Subtasks:
 
 - **Goal:** a long-term objective with user-set priority `1` (highest), `2`, or `3`.
 - **Project:** a group of work under a Goal.
 - **Session:** the smallest actionable task, shown with one shared checkbox/status.
+- **Subtask:** another Session, stored under a parent Session. Any Session may hold Subtasks, at any depth; each one carries the same fields, shared status, and `completed_at` as a top-level Session. It belongs to its parent's Project and counts in Weekly Plans and statistics exactly like any other Session.
+
+A Session may also carry one optional external link. When set, its title opens the link in a new tab; the checkbox remains the only completion control. Only `http(s)` links are stored.
+
+Should a stored parent Session be deleted, its Subtasks are deleted with it, subject to the same closed-week protection as any other Session delete.
 
 There is no Monthly Planner module. Users create and maintain Goals, Projects, Sessions, and Weekly Plans. CapyBot reviews a Weekly Plan when asked, but never creates or replaces one.
 
@@ -32,7 +37,7 @@ PLAN is the main work surface. On desktop it has a Projects panel and a Weekly B
 - **All Days:** seven columns, Monday through Sunday.
 - **Focus Day:** one selected day, a seven-day selector, and `Show all days`.
 
-`Focus today` opens today's Focus Day. Opening PLAN defaults to All Days. Switching views does not change assignments. Users can add or edit Sessions and move them between days in an open Weekly Plan; they confirm a move before it is saved. Do not add `Move work`, `End week`, or plan copy/paste actions.
+Opening PLAN defaults to All Days. Switching views does not change assignments. Users can add or edit Sessions and move them between days in an open Weekly Plan; they confirm a move before it is saved. Do not add `Move work`, `End week`, or plan copy/paste actions.
 
 Each calendar week (Monday through Sunday, `Asia/Ho_Chi_Minh`) has at most one official Weekly Plan. Users select Sessions from GOAL and assign them to days. Keep each week's membership independently so later carry-over does not rewrite past-week statistics. A WeeklyPlanItem's currently confirmed `planned_date` is the weekday assignment used in statistics; record confirmed date changes.
 
@@ -84,7 +89,9 @@ One-off entries count toward actual weekday completion count and streak, but not
 
 ## 4. CapyBot
 
-CapyBot reviews a user-created Weekly Plan, explains application-provided Session rankings, proposes adjustments in conversation, and answers questions about the visible plan and statistics. It must not select or rank Daily Plan candidates itself, silently change plans, or mark work complete without an explicit user action.
+CapyBot reviews a user-created Weekly Plan, explains application-provided Session rankings, proposes adjustments in conversation, and answers questions about the visible plan and statistics. It must not select or rank Daily Plan candidates itself, create or replace a Weekly Plan, or mark work complete without an explicit user action.
+
+It may add, move, or remove a Session in an existing open Weekly Plan after the user explicitly confirms the change in conversation. Those writes go through the same validated application use cases as the UI. A closed week rejects them.
 
 Use tools only when implemented. The smallest required capabilities are reading the relevant planning/statistics context and applying user-confirmed changes (completion, extra-task logging, or plan confirmation). Candidate selection, ordering, validation, and persistence rules belong in application logic.
 
@@ -153,6 +160,7 @@ Excluded: Google Calendar, Focus Blocks, calendar OAuth/APIs, Free Time, Availab
 12. No Calendar/Focus Block access, MonthlyPlan, dependency management, ReviewRecord, or AI-owned candidate ranking is required.
 13. The app runs as a local-only Docker Compose stack with one Next.js service and one PostgreSQL service; no login, separate API, worker, or scheduler is required.
 14. An elapsed week closes idempotently before request processing at the first request on or after Monday 00:00 local time; its weekly plan membership, final planned dates, completion values, and statistics stay immutable afterward.
+15. CapyBot can add, move, or remove a Session in an existing open Weekly Plan only after the user confirms the change in conversation; a closed week rejects the write.
 
 ---
 

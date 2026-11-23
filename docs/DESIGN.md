@@ -18,7 +18,6 @@ Desktop layout: Projects panel on the left, Weekly Board on the right, with week
 ### All Days
 
 - Seven columns, Monday through Sunday, with that day's Sessions and completion count.
-- Include `Focus today`; selecting a day focuses that day.
 
 ### Focus Day
 
@@ -26,13 +25,6 @@ Desktop layout: Projects panel on the left, Weekly Board on the right, with week
 - Identify today. If no Session is assigned, show a clear empty state.
 
 Opening PLAN defaults to All Days. Changing view never changes plan data. The design references and behavior are summarized here; SDD defines product rules.
-
-### Free hours
-
-- Each day column (all seven in All Days, the selected one in Focus Day) has a small `h free` input, whole numbers 0–24, saved per day.
-- Empty means "not given"; `0` means a day off. Saving is a small action next to the input, not a background autosave.
-- The row shows only the number of free hours. Do not derive duration, capacity, or a fit score from it; it is a planning hint and CapyBot context, not a statistics input.
-- A closed week shows the stored value as read-only text.
 
 ### Daily Plan
 
@@ -47,9 +39,11 @@ Opening PLAN defaults to All Days. Changing view never changes plan data. The de
 
 Manage `Goal → Project → Session`; there is no separate monthly planning module. Users can add, edit, reorder, or remove these items and set each Goal's priority to 1 (highest), 2, or 3. Show due dates where applicable. CapyBot may analyze this data but cannot silently edit it.
 
-Session titles and the inline controls (`Edit goal`, `Rename`, `Edit`) read as links: they underline on hover while the Session is still open. The underline is an affordance only — pressing the title does not navigate. The title sits inside the checkbox's label, so pressing it toggles completion exactly as the checkbox does.
+Session titles and the inline controls (`Edit goal`, `Rename`, `Edit`, `Add subtask`) read as links: they underline on hover while still open. A Session may carry an optional link; when it does, pressing the title opens that link in a new tab, and the checkbox beside it stays the only control for completion. A Session without a link renders as plain text. The link field lives in the New session and Edit session forms and accepts only `http://` and `https://` addresses.
 
-A module of work maps onto the existing three levels: each Module is a **Project**, and each concept inside it is a **Session**. No extra nesting level exists, so Sessions remain the only unit counted in Weekly Plans and statistics.
+A Session may hold Subtasks, and a Subtask may hold its own Subtasks. Depth is not limited and is not labelled in the interface: every item is simply a checklist row with its own checkbox. A Subtask is an ordinary Session — it carries the same fields, appears in Project totals, and counts in Weekly Plans and statistics exactly as a top-level Session does. Subtasks render indented under their parent; `Add subtask` on a row creates one in the same Project.
+
+A module of work maps onto the existing levels: each Module is a **Project**, and each concept inside it is a **Session**. Breakdown beyond that is Subtasks. Every checklist item is a Session and is the only unit counted in Weekly Plans and statistics.
 
 ## 4. WEEKS
 

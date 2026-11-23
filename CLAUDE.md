@@ -13,8 +13,8 @@ Read the source-of-truth documents before changing the project:
 
 ## Decisions to preserve
 
-- GOAL manages `Goal → Project → Session`. There is no Monthly Planner module.
-- Users create Weekly Plans. CapyBot may review them, but must not create or replace them.
+- GOAL manages `Goal → Project → Session`, and a Session may hold Subtasks at any depth. A Subtask is an ordinary Session, so it counts in Weekly Plans and statistics exactly like any other. There is no Monthly Planner module.
+- Users create Weekly Plans. CapyBot may review them and, after explicit user confirmation in conversation, add, move, or remove a Session in an existing open plan; it must not create or replace a plan.
 - Use one Next.js application for UI and server-side operations; do not add a separate API service, worker, or scheduler for the MVP.
 - Use Drizzle with reviewed, version-controlled SQL migrations. Keep database credentials and the Vilao API key server-side and out of version control.
 - The local-only MVP has no user/account system. Do not expose it beyond localhost; remote access and authentication are outside scope.
@@ -40,7 +40,7 @@ Read the source-of-truth documents before changing the project:
 
 - A Session has one shared status and `completed_at`. The confirmed planned date belongs to its Weekly Plan item; keep date-change history. `completed_at` records actual completion and is never inferred.
 - Weekly Completion is historical. Weekday completion rate uses the latest confirmed planned date. One-off completed tasks count toward actual weekday count and streak, not completion percentages or planned-day denominators.
-- Application logic selects/ranks Sessions and persists changes. CapyBot explains supplied results, reviews Weekly Plans, and helps through natural language. Never claim a write succeeded until the application confirms it.
+- Application logic selects/ranks Sessions and persists changes. CapyBot explains supplied results, reviews Weekly Plans, and helps through natural language; after explicit user confirmation it may add, move, or remove a Session in an open plan through the same validated use cases. Never claim a write succeeded until the application confirms it.
 - The intended model is `chib/deepseek-v4.1-flash` through Vilao API; verify tool calling with that model before relying on it. Keep credentials in environment variables.
 - Keep implementation minimal for one user. Do not introduce services, frameworks, integrations, or features outside the SDD.
 
