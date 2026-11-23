@@ -20,7 +20,7 @@ The product hierarchy is `Goal → Project → Session`, and a Session may conta
 - **Session:** the smallest actionable task, shown with one shared checkbox/status.
 - **Subtask:** another Session, stored under a parent Session. Any Session may hold Subtasks, at any depth; each one carries the same fields, shared status, and `completed_at` as a top-level Session. It belongs to its parent's Project and counts in Weekly Plans and statistics exactly like any other Session.
 
-A Session may also carry one optional external link. When set, its title opens the link in a new tab; the checkbox remains the only completion control. Only `http(s)` links are stored.
+A Project and a Session may each carry one optional external link. When set, the title opens the link in a new tab; the Session's checkbox remains the only completion control. Only `http(s)` links are stored.
 
 Should a stored parent Session be deleted, its Subtasks are deleted with it, subject to the same closed-week protection as any other Session delete.
 
@@ -104,8 +104,8 @@ MVP entities:
 | Entity | Purpose |
 |---|---|
 | Goal | Long-term objective and priority 1–3 |
-| Project | Group under a Goal |
-| Session | Actionable task, shared status, optional due date, actual `completed_at` |
+| Project | Group under a Goal, optional external link |
+| Session | Actionable task, shared status, optional due date, optional external link, actual `completed_at` |
 | WeeklyPlan | One official plan for a Monday–Sunday week; open/closed state and close timestamp |
 | WeeklyPlanItem | Session membership in a week, current confirmed `planned_date`, date-change history, and immutable final planned/completion values after close |
 | DailyPlan | Draft for tomorrow and its draft/confirmed state |
