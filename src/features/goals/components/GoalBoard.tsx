@@ -337,7 +337,7 @@ function EditGoalForm({ goal }: { goal: GoalView }) {
 }
 
 function ProjectGroup({ project }: { project: ProjectView }) {
-  const completed = project.sessions.filter((session) => session.status === "completed").length;
+  const { completed, total } = countSessions(project.sessions);
 
   return (
     <details open className="group/project rounded bg-canvas p-3">
@@ -346,7 +346,7 @@ function ProjectGroup({ project }: { project: ProjectView }) {
         <span aria-hidden className="size-2.5 rounded-full bg-secondary" />
         <h3 className="min-w-0 flex-1 truncate text-[14px] font-semibold text-ink">{project.title}</h3>
         <span className="rounded bg-sage-light px-2 py-0.5 font-mono text-[10px] font-semibold text-secondary">
-          {completed}/{project.sessions.length} completed
+          {completed}/{total} completed
         </span>
       </summary>
 
@@ -366,7 +366,7 @@ function ProjectGroup({ project }: { project: ProjectView }) {
         ) : (
           <ul className="space-y-1">
             {project.sessions.map((session) => (
-              <SessionRow key={session.id} session={session} projectTitle={project.title} />
+              <SessionRow key={session.id} session={session} project={project} />
             ))}
           </ul>
         )}
@@ -374,6 +374,20 @@ function ProjectGroup({ project }: { project: ProjectView }) {
         <NewSessionForm projectId={project.id} />
       </div>
     </details>
+  );
+}
+
+/** Subtasks are ordinary Sessions, so they count in the Project's totals too. */
+function countSessions(sessions: SessionView[]): { completed: number; total: number } {
+  return sessions.reduce(
+    (totals, session) => {
+      const nested = countSessions(session.subtasks);
+      return {
+        completed: totals.completed + (session.status === "completed" ? 1 : 0) + nested.completed,
+        total: totals.total + 1 + nested.total,
+      };
+    },
+    { completed: 0, total: 0 },
   );
 }
 
@@ -397,18 +411,19 @@ function EditProjectForm({ project }: { project: ProjectView }) {
   );
 }
 
-function SessionRow({ session, projectTitle }: { session: SessionView; projectTitle: string }) {
+function SessionRow({ session, project }: { session: SessionView; project: ProjectView }) {
   const [pending, startTransition] = useTransition();
   const isDone = session.status === "completed";
+  const titleClass = `truncate text-[13px] ${isDone ? "text-ink-muted line-through" : "text-ink hover:underline"}`;
 
   return (
     <li className="group flex flex-wrap items-center gap-2 rounded border border-transparent bg-card/60 px-2 py-1.5 hover:border-border-subtle hover:bg-card">
-      <label className="flex min-w-0 flex-1 items-center gap-2">
+      <div className="flex min-w-0 flex-1 items-center gap-2">
         <input
           type="checkbox"
           checked={isDone}
           disabled={pending}
-          aria-label={`Mark "${session.title}" in ${projectTitle} as ${isDone ? "open" : "completed"}`}
+          aria-label={`Mark "${session.title}" in ${project.title} as ${isDone ? "open" : "completed"}`}
           onChange={(event) => {
             const completed = event.currentTarget.checked;
             const formData = new FormData();
@@ -420,10 +435,20 @@ function SessionRow({ session, projectTitle }: { session: SessionView; projectTi
           }}
           className="size-4 shrink-0 cursor-pointer accent-secondary"
         />
-        <span className={`truncate text-[13px] ${isDone ? "text-ink-muted line-through" : "text-ink hover:underline"}`}>
-          {session.title}
-        </span>
-      </label>
+        {session.url ? (
+          <a
+            href={session.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={titleClass}
+            title={session.url}
+          >
+            {session.title}
+          </a>
+        ) : (
+          <span className={titleClass}>{session.title}</span>
+        )}
+      </div>
       <DueDate date={session.dueDate} />
       {isDone ? (
         <span className="font-mono text-[10px] font-medium text-secondary">Done</span>
@@ -432,8 +457,19 @@ function SessionRow({ session, projectTitle }: { session: SessionView; projectTi
         <Collapsible label="Edit">
           <EditSessionForm session={session} />
         </Collapsible>
-        <DeleteAction action={deleteSessionAction} id={session.id} label="Delete session" confirmText={`Delete session "${session.title}"?`} />
+        <Collapsible label="Add subtask">
+          <NewSessionForm projectId={project.id} parentSessionId={session.id} label="New subtask" submitLabel="Add subtask" />
+        </Collapsible>
+        <DeleteAction action={deleteSessionAction} id={session.id} label="Delete session" confirmText={`Delete session "${session.title}" with its subtasks?`} />
       </div>
+
+      {session.subtasks.length > 0 ? (
+        <ul className="mt-1 w-full space-y-1 border-l border-border-subtle pl-3">
+          {session.subtasks.map((subtask) => (
+            <SessionRow key={subtask.id} session={subtask} project={project} />
+          ))}
+        </ul>
+      ) : null}
     </li>
   );
 }
@@ -451,6 +487,10 @@ function EditSessionForm({ session }: { session: SessionView }) {
       <label className="space-y-1">
         <span className={labelClass}>Due date</span>
         <input type="date" name="dueDate" defaultValue={session.dueDate ?? ""} className={fieldClass} />
+      </label>
+      <label className="min-w-56 space-y-1">
+        <span className={labelClass}>Link (optional)</span>
+        <input type="url" name="url" defaultValue={session.url ?? ""} placeholder="https://" className={fieldClass} maxLength={2000} />
       </label>
       <SubmitButton className="rounded bg-primary px-3 py-1.5 text-[12px] font-medium text-white hover:bg-primary-hover">
         Save
@@ -479,23 +519,38 @@ function NewProjectForm({ goalId }: { goalId: number }) {
   );
 }
 
-function NewSessionForm({ projectId }: { projectId: number }) {
+function NewSessionForm({
+  projectId,
+  parentSessionId,
+  label = "New session",
+  submitLabel = "Add session",
+}: {
+  projectId: number;
+  parentSessionId?: number;
+  label?: string;
+  submitLabel?: string;
+}) {
   const [state, formAction] = useActionState(createSessionAction, EMPTY_FORM_STATE);
   const ref = useResetOnSuccess(state);
 
   return (
     <form ref={ref} action={formAction} className="flex flex-wrap items-end gap-2">
       <input type="hidden" name="projectId" value={projectId} />
+      {parentSessionId === undefined ? null : <input type="hidden" name="parentSessionId" value={parentSessionId} />}
       <label className="min-w-48 flex-1 space-y-1">
-        <span className={labelClass}>New session</span>
+        <span className={labelClass}>{label}</span>
         <input name="title" className={fieldClass} placeholder="Session title" required maxLength={200} />
       </label>
       <label className="space-y-1">
         <span className={labelClass}>Due date</span>
         <input type="date" name="dueDate" className={fieldClass} />
       </label>
+      <label className="min-w-56 space-y-1">
+        <span className={labelClass}>Link (optional)</span>
+        <input type="url" name="url" placeholder="https://" className={fieldClass} maxLength={2000} />
+      </label>
       <SubmitButton className="rounded border border-border-strong bg-card px-3 py-1.5 text-[12px] font-medium text-ink hover:bg-canvas">
-        Add session
+        {submitLabel}
       </SubmitButton>
       <ErrorText state={state} />
     </form>
