@@ -98,13 +98,17 @@ export async function updateProjectAction(prev: FormState, formData: FormData): 
 export async function createSessionAction(prev: FormState, formData: FormData): Promise<FormState> {
   const parsed = sessionInputSchema.safeParse({
     projectId: formData.get("projectId") ?? "",
+    parentSessionId: formData.get("parentSessionId") ?? "",
     title: formData.get("title") ?? "",
     dueDate: formData.get("dueDate") ?? "",
+    url: formData.get("url") ?? "",
   });
   if (!parsed.success) return fail(prev, firstIssue(parsed.error));
 
   await closeElapsedWeeks();
-  await createSession(parsed.data);
+  const error = await writeSession(() => createSession(parsed.data));
+  if (error) return fail(prev, error);
+
   revalidatePath("/goal");
   return done(prev);
 }
@@ -113,9 +117,10 @@ export async function updateSessionAction(prev: FormState, formData: FormData): 
   const id = z.coerce.number().int().positive().safeParse(formData.get("id"));
   if (!id.success) return fail(prev, "Unknown session");
 
-  const parsed = sessionInputSchema.omit({ projectId: true }).safeParse({
+  const parsed = sessionInputSchema.omit({ projectId: true, parentSessionId: true }).safeParse({
     title: formData.get("title") ?? "",
     dueDate: formData.get("dueDate") ?? "",
+    url: formData.get("url") ?? "",
   });
   if (!parsed.success) return fail(prev, firstIssue(parsed.error));
 
@@ -124,6 +129,16 @@ export async function updateSessionAction(prev: FormState, formData: FormData): 
   revalidatePath("/goal");
   revalidatePath("/plan");
   return done(prev);
+}
+
+/** The parent checks Ruling: surface their message instead of crashing the action. */
+async function writeSession(write: () => Promise<number>): Promise<string | null> {
+  try {
+    await write();
+    return null;
+  } catch (error) {
+    return error instanceof Error ? error.message : "That Session could not be saved";
+  }
 }
 
 export async function deleteGoalAction(prev: FormState, formData: FormData): Promise<FormState> {

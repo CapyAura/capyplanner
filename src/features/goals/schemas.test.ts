@@ -38,3 +38,26 @@ test("project and session inputs require a positive parent id", () => {
   assert.equal(sessionInputSchema.safeParse({ projectId: "abc", title: "S", dueDate: "" }).success, false);
   assert.equal(sessionInputSchema.safeParse({ projectId: "2", title: "S", dueDate: "2026-01-05" }).success, true);
 });
+
+test("a Session accepts an http(s) link, an empty link, or none at all", () => {
+  for (const url of ["", undefined, "https://example.com/read/1", "http://example.com"]) {
+    const result = sessionInputSchema.safeParse({ projectId: "2", title: "S", dueDate: "", url });
+    assert.equal(result.success, true, `url ${JSON.stringify(url)} should be accepted`);
+  }
+});
+
+test("a Session rejects non-http links so they cannot reach an href", () => {
+  for (const url of ["javascript:alert(1)", "file:///etc/passwd", "example.com", "ftp://example.com"]) {
+    assert.equal(
+      sessionInputSchema.safeParse({ projectId: "2", title: "S", dueDate: "", url }).success,
+      false,
+      `url ${JSON.stringify(url)} should be rejected`,
+    );
+  }
+});
+
+test("a Session accepts a parent Session id or an empty one", () => {
+  assert.equal(sessionInputSchema.safeParse({ projectId: "2", parentSessionId: "7", title: "S", dueDate: "" }).success, true);
+  assert.equal(sessionInputSchema.safeParse({ projectId: "2", parentSessionId: "", title: "S", dueDate: "" }).success, true);
+  assert.equal(sessionInputSchema.safeParse({ projectId: "2", parentSessionId: "0", title: "S", dueDate: "" }).success, false);
+});

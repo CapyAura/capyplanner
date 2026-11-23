@@ -1,4 +1,4 @@
-import { and, eq, isNull, sql, type SQL } from "drizzle-orm";
+import { and, eq, inArray, isNull, sql, type SQL } from "drizzle-orm";
 import type { PgTable } from "drizzle-orm/pg-core";
 import { db } from "@/lib/db/client";
 import { goals, projects, sessions, weeklyPlanItems, weeklyPlans } from "@db/schema";
@@ -110,11 +110,15 @@ export async function deleteProject(id: number): Promise<string | null> {
 }
 
 export async function createSession(input: SessionInput): Promise<number> {
+  const parentSessionId = await resolveParent(input.projectId, input.parentSessionId);
+
   const [row] = await db
     .insert(sessions)
     .values({
       projectId: input.projectId,
+      parentSessionId,
       title: input.title,
+      url: emptyOrNull(input.url ?? ""),
       dueDate: emptyOrNull(input.dueDate),
       position: await nextPosition(sessions, eq(sessions.projectId, input.projectId)),
     })
@@ -123,11 +127,35 @@ export async function createSession(input: SessionInput): Promise<number> {
   return row.id;
 }
 
+/**
+ * A Subtask is an ordinary Session nested under another Session. Nesting depth
+ * is not limited: the parent is fixed at creation and never reparented, so the
+ * tree cannot contain a cycle.
+ */
+async function resolveParent(
+  projectId: number,
+  parentSessionId: string | number | undefined,
+): Promise<number | null> {
+  if (parentSessionId === undefined || parentSessionId === "") return null;
+
+  const id = Number(parentSessionId);
+  const [parent] = await db
+    .select({ projectId: sessions.projectId })
+    .from(sessions)
+    .where(eq(sessions.id, id));
+
+  if (!parent) throw new Error("That parent Session no longer exists");
+  if (parent.projectId !== projectId) throw new Error("That Session belongs to another Project");
+
+  return id;
+}
+
 export async function updateSession(id: number, input: Omit<SessionInput, "projectId">): Promise<void> {
   await db
     .update(sessions)
     .set({
       title: input.title,
+      url: emptyOrNull(input.url ?? ""),
       dueDate: emptyOrNull(input.dueDate),
       updatedAt: new Date(),
     })
@@ -135,11 +163,32 @@ export async function updateSession(id: number, input: Omit<SessionInput, "proje
 }
 
 export async function deleteSession(id: number): Promise<string | null> {
-  const error = await closedWeekError(eq(sessions.id, id));
+  // Deleting a Session cascades to its Subtasks, so the closed-week guard has to
+  // cover the whole subtree, not just the row the user pressed.
+  const error = await closedWeekError(inArray(sessions.id, await sessionSubtreeIds(id)));
   if (error) return error;
 
   await db.delete(sessions).where(eq(sessions.id, id));
   return null;
+}
+
+/** `id` plus every Session nested under it, in one pass over the tree. */
+async function sessionSubtreeIds(id: number): Promise<number[]> {
+  const rows = await db.select({ id: sessions.id, parentSessionId: sessions.parentSessionId }).from(sessions);
+
+  const childrenByParent = new Map<number, number[]>();
+  for (const row of rows) {
+    if (row.parentSessionId === null) continue;
+    const list = childrenByParent.get(row.parentSessionId) ?? [];
+    list.push(row.id);
+    childrenByParent.set(row.parentSessionId, list);
+  }
+
+  const ids = [id];
+  for (let index = 0; index < ids.length; index += 1) {
+    ids.push(...(childrenByParent.get(ids[index]) ?? []));
+  }
+  return ids;
 }
 
 /**

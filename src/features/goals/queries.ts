@@ -6,9 +6,12 @@ export interface SessionView {
   id: number;
   title: string;
   notes: string | null;
+  url: string | null;
   status: "open" | "completed";
   dueDate: string | null;
   completedAt: string | null;
+  /** Nested Subtasks; always empty for a Subtask itself. */
+  subtasks: SessionView[];
 }
 
 export interface ProjectView {
@@ -40,17 +43,35 @@ export async function loadGoalTree(): Promise<GoalView[]> {
     db.select().from(sessions).orderBy(asc(sessions.position), asc(sessions.id)),
   ]);
 
+  const views = new Map<number, SessionView>();
+  const projectOfSession = new Map<number, number>();
   const sessionsByProject = new Map<number, SessionView[]>();
   for (const session of sessionRows) {
-    const list = sessionsByProject.get(session.projectId) ?? [];
-    list.push({
+    views.set(session.id, {
       id: session.id,
       title: session.title,
       notes: session.notes,
+      url: session.url,
       status: session.status === "completed" ? "completed" : "open",
       dueDate: session.dueDate,
       completedAt: session.completedAt?.toISOString() ?? null,
+      subtasks: [],
     });
+    projectOfSession.set(session.id, session.projectId);
+  }
+
+  // `sessionRows` is already in user order. A view object is mutated in place as
+  // its descendants attach, so every nesting depth resolves in one pass; walking
+  // in reverse and prepending keeps siblings in `position` order.
+  for (const session of [...sessionRows].reverse()) {
+    const view = views.get(session.id)!;
+    const parent = session.parentSessionId === null ? undefined : views.get(session.parentSessionId);
+    if (parent) {
+      parent.subtasks.unshift(view);
+      continue;
+    }
+    const list = sessionsByProject.get(session.projectId) ?? [];
+    list.unshift(view);
     sessionsByProject.set(session.projectId, list);
   }
 
@@ -67,8 +88,9 @@ export async function loadGoalTree(): Promise<GoalView[]> {
   }
 
   return goalRows.map((goal) => {
-    const goalProjects = projectsByGoal.get(goal.id) ?? [];
-    const allSessions = goalProjects.flatMap((project) => project.sessions);
+    const goalProjectIds = new Set(projectRows.filter((project) => project.goalId === goal.id).map((project) => project.id));
+    // Subtasks count too: every checklist item is one Session.
+    const goalSessions = [...views.values()].filter((view) => goalProjectIds.has(projectOfSession.get(view.id)!));
 
     return {
       id: goal.id,
@@ -76,9 +98,9 @@ export async function loadGoalTree(): Promise<GoalView[]> {
       description: goal.description,
       priority: goal.priority,
       dueDate: goal.dueDate,
-      projects: goalProjects,
-      sessionCount: allSessions.length,
-      completedCount: allSessions.filter((session) => session.status === "completed").length,
+      projects: projectsByGoal.get(goal.id) ?? [],
+      sessionCount: goalSessions.length,
+      completedCount: goalSessions.filter((session) => session.status === "completed").length,
     };
   });
 }
