@@ -93,6 +93,14 @@ export async function addPlanItem(input: AddPlanItemInput): Promise<string | nul
     return "Choose a day inside this week.";
   }
 
+  // CapyBot can propose any Session id; only an open Session may be planned.
+  const [session] = await db
+    .select({ status: sessions.status })
+    .from(sessions)
+    .where(eq(sessions.id, parsed.sessionId));
+  if (!session) return "That Session does not exist.";
+  if (session.status === "completed") return "That Session is already completed.";
+
   const [existing] = await db
     .select({ id: weeklyPlanItems.id, removedAt: weeklyPlanItems.removedAt })
     .from(weeklyPlanItems)

@@ -88,21 +88,7 @@ export function WeeklyBoard({ weekStart, today, plan, candidates }: WeeklyBoardP
               Closed · read-only
             </span>
           ) : (
-            <>
-              <ViewToggle mode={mode} onChange={setMode} />
-              {dates.includes(today) ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setFocusDay(today);
-                    setMode("focus");
-                  }}
-                  className="rounded border border-border-subtle px-2.5 py-1 text-[12px] text-ink-secondary hover:bg-canvas"
-                >
-                  Focus today
-                </button>
-              ) : null}
-            </>
+            <ViewToggle mode={mode} onChange={setMode} />
           )}
         </div>
       </div>

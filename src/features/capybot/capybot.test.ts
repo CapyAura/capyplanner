@@ -9,24 +9,36 @@ test("writes stay off until the user enables them", () => {
   assert.deepEqual(names(false), ["get_planner_context", "get_week_plan"]);
 });
 
-test("enabling writes adds exactly the two write tools", () => {
+test("enabling writes adds exactly the five write tools", () => {
   assert.deepEqual(names(true), [
     "get_planner_context",
     "get_week_plan",
     "complete_session",
     "log_extra_task",
+    "add_plan_item",
+    "move_plan_item",
+    "remove_plan_item",
   ]);
 });
 
 test("the system prompt keeps the Vietnamese default and the tool boundary", () => {
   assert.match(CAPYBOT_SYSTEM_PROMPT, /tiếng Việt/);
-  assert.match(CAPYBOT_SYSTEM_PROMPT, /Không tự tạo, thay thế hoặc âm thầm sửa Weekly Plan/);
+  assert.match(CAPYBOT_SYSTEM_PROMPT, /Không tự tạo hay thay thế Weekly Plan/);
   assert.match(CAPYBOT_SYSTEM_PROMPT, /get_planner_context/);
+  assert.match(CAPYBOT_SYSTEM_PROMPT, /itemId/);
+  assert.doesNotMatch(CAPYBOT_SYSTEM_PROMPT, /freeHours/);
 });
 
 test("every tool with a write side effect is classified as one", () => {
-  assert.equal(isWriteTool("complete_session"), true);
-  assert.equal(isWriteTool("log_extra_task"), true);
+  for (const name of [
+    "complete_session",
+    "log_extra_task",
+    "add_plan_item",
+    "move_plan_item",
+    "remove_plan_item",
+  ]) {
+    assert.equal(isWriteTool(name), true, `${name} must be a write tool`);
+  }
   assert.equal(isWriteTool("get_planner_context"), false);
   assert.equal(isWriteTool("get_week_plan"), false);
 });

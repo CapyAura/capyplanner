@@ -5,6 +5,7 @@ import { loadTomorrowDraft, loadLinkableSessions } from "@/features/daily-plans/
 import { loadStats } from "@/features/stats/queries";
 import { setSessionCompletion } from "@/features/goals/service";
 import { logExtraTask } from "@/features/daily-plans/service";
+import { addPlanItem, movePlanItem, removePlanItem } from "@/features/weekly-plans/service";
 import { isWriteTool } from "./tool-catalog";
 
 export { availableTools, type ToolDefinition } from "./tool-catalog";
@@ -12,6 +13,16 @@ export { availableTools, type ToolDefinition } from "./tool-catalog";
 const weekPlanArgs = z.object({ weekStart: z.string() });
 const completeSessionArgs = z.object({ sessionId: z.coerce.number().int().positive() });
 const extraTaskArgs = z.object({ title: z.string().trim().min(1).max(200) });
+const addPlanItemArgs = z.object({
+  weekStart: z.string(),
+  sessionId: z.coerce.number().int().positive(),
+  plannedDate: z.string(),
+});
+const movePlanItemArgs = z.object({
+  itemId: z.coerce.number().int().positive(),
+  toDate: z.string(),
+});
+const removePlanItemArgs = z.object({ itemId: z.coerce.number().int().positive() });
 
 async function plannerContext(today: string) {
   const weekStart = startOfWeek(today);
@@ -32,6 +43,7 @@ async function plannerContext(today: string) {
       weekEnd: plan.weekEnd,
       status: plan.status,
       items: plan.items.map((item) => ({
+        itemId: item.itemId,
         sessionId: item.sessionId,
         title: item.title,
         goal: item.goalTitle,
@@ -102,6 +114,7 @@ export async function runTool(
         weekEnd: plan.weekEnd,
         status: plan.status,
         items: plan.items.map((item) => ({
+          itemId: item.itemId,
           sessionId: item.sessionId,
           title: item.title,
           goal: item.goalTitle,
@@ -126,6 +139,27 @@ export async function runTool(
       if (!parsed.success) return JSON.stringify({ error: "Cần tên task" });
       const error = await logExtraTask({ mode: "oneoff", title: parsed.data.title }, today);
       return JSON.stringify(error ? { error } : { ok: true, title: parsed.data.title });
+    }
+
+    case "add_plan_item": {
+      const parsed = addPlanItemArgs.safeParse(args);
+      if (!parsed.success) return JSON.stringify({ error: "weekStart, sessionId và plannedDate là bắt buộc" });
+      const error = await addPlanItem(parsed.data);
+      return JSON.stringify(error ? { error } : { ok: true, ...parsed.data });
+    }
+
+    case "move_plan_item": {
+      const parsed = movePlanItemArgs.safeParse(args);
+      if (!parsed.success) return JSON.stringify({ error: "itemId và toDate là bắt buộc" });
+      const error = await movePlanItem(parsed.data.itemId, parsed.data.toDate);
+      return JSON.stringify(error ? { error } : { ok: true, ...parsed.data });
+    }
+
+    case "remove_plan_item": {
+      const parsed = removePlanItemArgs.safeParse(args);
+      if (!parsed.success) return JSON.stringify({ error: "itemId không hợp lệ" });
+      const error = await removePlanItem(parsed.data.itemId);
+      return JSON.stringify(error ? { error } : { ok: true, ...parsed.data });
     }
 
     default:
