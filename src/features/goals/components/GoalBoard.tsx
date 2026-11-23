@@ -230,7 +230,7 @@ function Collapsible({
 }) {
   return (
     <details className="group/edit">
-      <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.05em] text-ink-muted hover:bg-canvas hover:text-ink">
+      <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.05em] text-ink-muted hover:bg-canvas hover:text-ink hover:underline">
         <span aria-hidden className="transition-transform group-open/edit:rotate-90">▸</span>
         {label}
       </summary>
@@ -420,7 +420,7 @@ function SessionRow({ session, projectTitle }: { session: SessionView; projectTi
           }}
           className="size-4 shrink-0 cursor-pointer accent-secondary"
         />
-        <span className={`truncate text-[13px] ${isDone ? "text-ink-muted line-through" : "text-ink"}`}>
+        <span className={`truncate text-[13px] hover:underline ${isDone ? "text-ink-muted line-through" : "text-ink"}`}>
           {session.title}
         </span>
       </label>
