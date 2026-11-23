@@ -11,6 +11,7 @@ import {
   timestamp,
   uniqueIndex,
   varchar,
+  type AnyPgColumn,
 } from "drizzle-orm/pg-core";
 
 /**
@@ -57,8 +58,17 @@ export const sessions = pgTable(
     projectId: integer("project_id")
       .notNull()
       .references(() => projects.id, { onDelete: "cascade" }),
+    /**
+     * Optional parent Session; any depth. A Subtask is an ordinary Session, so
+     * it counts in Weekly Plans and statistics exactly like any other.
+     */
+    parentSessionId: integer("parent_session_id").references((): AnyPgColumn => sessions.id, {
+      onDelete: "cascade",
+    }),
     title: text("title").notNull(),
     notes: text("notes"),
+    /** Optional external link; when set, the title opens it in a new tab. */
+    url: text("url"),
     /** Single shared completion state for the Session. */
     status: varchar("status", { length: 16 }).notNull().default("open"),
     dueDate: date("due_date"),
@@ -71,7 +81,9 @@ export const sessions = pgTable(
   },
   (table) => [
     index("sessions_project_id_idx").on(table.projectId),
+    index("sessions_parent_session_id_idx").on(table.parentSessionId),
     check("sessions_status_check", sql`${table.status} in ('open', 'completed')`),
+    check("sessions_no_self_parent_check", sql`${table.parentSessionId} is distinct from ${table.id}`),
   ],
 );
 
