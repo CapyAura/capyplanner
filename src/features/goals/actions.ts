@@ -73,6 +73,7 @@ export async function createProjectAction(prev: FormState, formData: FormData): 
   const parsed = projectInputSchema.safeParse({
     goalId: formData.get("goalId") ?? "",
     title: formData.get("title") ?? "",
+    url: formData.get("url") ?? "",
   });
   if (!parsed.success) return fail(prev, firstIssue(parsed.error));
 
@@ -86,11 +87,14 @@ export async function updateProjectAction(prev: FormState, formData: FormData): 
   const id = z.coerce.number().int().positive().safeParse(formData.get("id"));
   if (!id.success) return fail(prev, "Unknown project");
 
-  const title = z.string().trim().min(1, "Title is required").max(200, "Keep the title under 200 characters").safeParse(formData.get("title") ?? "");
-  if (!title.success) return fail(prev, firstIssue(title.error));
+  const parsed = projectInputSchema.omit({ goalId: true }).safeParse({
+    title: formData.get("title") ?? "",
+    url: formData.get("url") ?? "",
+  });
+  if (!parsed.success) return fail(prev, firstIssue(parsed.error));
 
   await closeElapsedWeeks();
-  await updateProject(id.data, title.data);
+  await updateProject(id.data, parsed.data);
   revalidatePath("/goal");
   return done(prev);
 }

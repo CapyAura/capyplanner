@@ -90,6 +90,7 @@ export async function createProject(input: ProjectInput): Promise<number> {
     .values({
       goalId: input.goalId,
       title: input.title,
+      url: emptyOrNull(input.url ?? ""),
       position: await nextPosition(projects, eq(projects.goalId, input.goalId)),
     })
     .returning({ id: projects.id });
@@ -97,8 +98,11 @@ export async function createProject(input: ProjectInput): Promise<number> {
   return row.id;
 }
 
-export async function updateProject(id: number, title: string): Promise<void> {
-  await db.update(projects).set({ title, updatedAt: new Date() }).where(eq(projects.id, id));
+export async function updateProject(id: number, input: Omit<ProjectInput, "goalId">): Promise<void> {
+  await db
+    .update(projects)
+    .set({ title: input.title, url: emptyOrNull(input.url ?? ""), updatedAt: new Date() })
+    .where(eq(projects.id, id));
 }
 
 export async function deleteProject(id: number): Promise<string | null> {

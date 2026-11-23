@@ -79,6 +79,16 @@ function DueDate({ date }: { date: string | null }) {
   );
 }
 
+/** A title that opens its external link in a new tab when one is set. */
+function TitleLink({ title, url, className }: { title: string; url: string | null; className: string }) {
+  if (!url) return <span className={className}>{title}</span>;
+  return (
+    <a href={url} target="_blank" rel="noopener noreferrer" className={className} title={url}>
+      {title}
+    </a>
+  );
+}
+
 interface GoalBoardProps {
   goals: GoalView[];
 }
@@ -344,7 +354,7 @@ function ProjectGroup({ project }: { project: ProjectView }) {
       <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2">
         <span aria-hidden className="text-ink-muted transition-transform group-open/project:rotate-90">▸</span>
         <span aria-hidden className="size-2.5 rounded-full bg-secondary" />
-        <h3 className="min-w-0 flex-1 truncate text-[14px] font-semibold text-ink">{project.title}</h3>
+        <TitleLink title={project.title} url={project.url} className="min-w-0 flex-1 truncate text-[14px] font-semibold text-ink hover:underline" />
         <span className="rounded bg-sage-light px-2 py-0.5 font-mono text-[10px] font-semibold text-secondary">
           {completed}/{total} completed
         </span>
@@ -396,11 +406,15 @@ function EditProjectForm({ project }: { project: ProjectView }) {
 
   return (
     <Collapsible label="Rename">
-      <form action={formAction} className="flex items-end gap-2">
+      <form action={formAction} className="flex flex-wrap items-end gap-2">
         <input type="hidden" name="id" value={project.id} />
-        <label className="space-y-1">
+        <label className="min-w-48 space-y-1">
           <span className={labelClass}>Project title</span>
           <input name="title" defaultValue={project.title} className={fieldClass} required maxLength={200} />
+        </label>
+        <label className="min-w-56 space-y-1">
+          <span className={labelClass}>Link (optional)</span>
+          <input type="url" name="url" defaultValue={project.url ?? ""} placeholder="https://" className={fieldClass} maxLength={2000} />
         </label>
         <SubmitButton className="rounded bg-primary px-3 py-1.5 text-[12px] font-medium text-white hover:bg-primary-hover">
           Save
@@ -435,19 +449,7 @@ function SessionRow({ session, project }: { session: SessionView; project: Proje
           }}
           className="size-4 shrink-0 cursor-pointer accent-secondary"
         />
-        {session.url ? (
-          <a
-            href={session.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={titleClass}
-            title={session.url}
-          >
-            {session.title}
-          </a>
-        ) : (
-          <span className={titleClass}>{session.title}</span>
-        )}
+        <TitleLink title={session.title} url={session.url} className={titleClass} />
       </div>
       <DueDate date={session.dueDate} />
       {isDone ? (
@@ -510,6 +512,10 @@ function NewProjectForm({ goalId }: { goalId: number }) {
       <label className="min-w-48 flex-1 space-y-1">
         <span className={labelClass}>New project</span>
         <input name="title" className={fieldClass} placeholder="Project title" required maxLength={200} />
+      </label>
+      <label className="min-w-56 space-y-1">
+        <span className={labelClass}>Link (optional)</span>
+        <input type="url" name="url" placeholder="https://" className={fieldClass} maxLength={2000} />
       </label>
       <SubmitButton className="rounded border border-border-strong bg-card px-3 py-1.5 text-[12px] font-medium text-ink hover:bg-canvas">
         Add project

@@ -8,15 +8,20 @@ test("Session title underlines on hover only while it is still open", () => {
   assert.match(source, /\$\{isDone \? "text-ink-muted line-through" : "text-ink hover:underline"\}/);
 });
 
-test("A Session with a link opens it in a new tab from the title", () => {
-  const anchor = source.match(/<a\s+href=\{session\.url\}\s+target="_blank"\s+rel="noopener noreferrer"/);
-  assert.ok(anchor, "session title anchor not found");
+test("A title with a link opens it in a new tab", () => {
+  const anchor = source.match(/<a href=\{url\} target="_blank" rel="noopener noreferrer" className=\{className\} title=\{url\}>/);
+  assert.ok(anchor, "title anchor not found");
   // The checkbox stays independent of the title.
   assert.doesNotMatch(source, /<label className="flex min-w-0 flex-1 items-center gap-2">/);
 });
 
-test("A Session without a link renders a plain span", () => {
-  assert.match(source, /<span className=\{titleClass\}>\{session\.title\}<\/span>/);
+test("Both Session and Project titles render through the link-aware title", () => {
+  assert.match(source, /<TitleLink title=\{session\.title\} url=\{session\.url\}/);
+  assert.match(source, /<TitleLink title=\{project\.title\} url=\{project\.url\}/);
+});
+
+test("A title without a link renders a plain span", () => {
+  assert.match(source, /if \(!url\) return <span className=\{className\}>\{title\}<\/span>;/);
 });
 
 test("Subtasks render recursively under their parent Session", () => {
@@ -28,9 +33,10 @@ test("Subtask creation posts the parent Session id", () => {
   assert.match(source, /<Collapsible label="Add subtask">/);
 });
 
-test("Session forms offer a link field", () => {
+test("Session and Project forms offer a link field", () => {
   assert.match(source, /<input type="url" name="url" defaultValue=\{session\.url \?\? ""\}/);
-  assert.match(source, /<input type="url" name="url" placeholder="https:\/\/"/);
+  assert.match(source, /<input type="url" name="url" defaultValue=\{project\.url \?\? ""\}/);
+  assert.equal(source.match(/<input type="url" name="url" placeholder="https:\/\/"/g)?.length, 2);
 });
 
 test("Project totals count Subtasks", () => {

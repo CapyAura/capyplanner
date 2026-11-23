@@ -28,6 +28,7 @@ export const goalInputSchema = z.object({
 export const projectInputSchema = z.object({
   goalId: id,
   title,
+  url: url.optional(),
 });
 
 export const sessionInputSchema = z.object({
