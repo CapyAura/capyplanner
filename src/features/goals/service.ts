@@ -3,6 +3,7 @@ import type { PgTable } from "drizzle-orm/pg-core";
 import { db } from "@/lib/db/client";
 import { goals, projects, sessions, weeklyPlanItems, weeklyPlans } from "@db/schema";
 import type { GoalInput, ProjectInput, SessionInput } from "./schemas";
+import { buildUpdate } from "./patch";
 
 const CLOSED_WEEK_ERROR =
   "This belongs to a closed week. Closed weeks keep their membership and results, so it cannot be deleted.";
@@ -50,17 +51,22 @@ export async function createGoal(input: GoalInput): Promise<number> {
   return row.id;
 }
 
-export async function updateGoal(id: number, input: GoalInput): Promise<void> {
-  await db
+export interface GoalEditEcho {
+  id: number;
+  title: string;
+}
+
+export async function updateGoal(
+  id: number,
+  patch: Partial<GoalInput>,
+): Promise<GoalEditEcho | null> {
+  const rows = await db
     .update(goals)
-    .set({
-      title: input.title,
-      description: emptyOrNull(input.description),
-      priority: input.priority,
-      dueDate: emptyOrNull(input.dueDate),
-      updatedAt: new Date(),
-    })
-    .where(eq(goals.id, id));
+    .set(buildUpdate(patch, ["description", "dueDate"]))
+    .where(eq(goals.id, id))
+    .returning({ id: goals.id, title: goals.title });
+
+  return rows[0] ?? null;
 }
 
 /** Cascades to the goal's projects and sessions unless a closed week holds one. */
@@ -98,11 +104,17 @@ export async function createProject(input: ProjectInput): Promise<number> {
   return row.id;
 }
 
-export async function updateProject(id: number, input: Omit<ProjectInput, "goalId">): Promise<void> {
-  await db
+export async function updateProject(
+  id: number,
+  patch: Omit<Partial<ProjectInput>, "goalId">,
+): Promise<GoalEditEcho | null> {
+  const rows = await db
     .update(projects)
-    .set({ title: input.title, url: emptyOrNull(input.url ?? ""), updatedAt: new Date() })
-    .where(eq(projects.id, id));
+    .set(buildUpdate(patch, ["url"]))
+    .where(eq(projects.id, id))
+    .returning({ id: projects.id, title: projects.title });
+
+  return rows[0] ?? null;
 }
 
 export async function deleteProject(id: number): Promise<string | null> {
@@ -154,16 +166,17 @@ async function resolveParent(
   return id;
 }
 
-export async function updateSession(id: number, input: Omit<SessionInput, "projectId">): Promise<void> {
-  await db
+export async function updateSession(
+  id: number,
+  patch: Omit<Partial<SessionInput>, "projectId" | "parentSessionId">,
+): Promise<GoalEditEcho | null> {
+  const rows = await db
     .update(sessions)
-    .set({
-      title: input.title,
-      url: emptyOrNull(input.url ?? ""),
-      dueDate: emptyOrNull(input.dueDate),
-      updatedAt: new Date(),
-    })
-    .where(eq(sessions.id, id));
+    .set(buildUpdate(patch, ["url", "dueDate"]))
+    .where(eq(sessions.id, id))
+    .returning({ id: sessions.id, title: sessions.title });
+
+  return rows[0] ?? null;
 }
 
 export async function deleteSession(id: number): Promise<string | null> {
