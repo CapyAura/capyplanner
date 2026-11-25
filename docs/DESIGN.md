@@ -37,7 +37,7 @@ Opening PLAN defaults to All Days. Changing view never changes plan data. The de
 
 ## 3. GOAL
 
-Manage `Goal → Project → Session`; there is no separate monthly planning module. Users can add, edit, reorder, or remove these items and set each Goal's priority to 1 (highest), 2, or 3. Show due dates where applicable. CapyBot may analyze this data but cannot silently edit it.
+Manage `Goal → Project → Session`; there is no separate monthly planning module. Users can add, edit, reorder, or remove these items and set each Goal's priority to 1 (highest), 2, or 3. Show due dates where applicable. CapyBot may create and edit these on request; it never deletes them.
 
 Session titles and the inline controls (`Edit goal`, `Rename`, `Edit`, `Add subtask`) read as links: they underline on hover while still open. A Project or a Session may carry an optional link; when it does, pressing the title opens that link in a new tab, and the Session's checkbox beside it stays the only control for completion. A title without a link renders as plain text. The link field lives in the New/Rename project and New session/Edit session forms and accepts only `http://` and `https://` addresses.
 

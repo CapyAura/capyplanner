@@ -93,6 +93,8 @@ CapyBot reviews a user-created Weekly Plan, explains application-provided Sessio
 
 It may add, move, or remove a Session in an existing open Weekly Plan after the user explicitly confirms the change in conversation. Those writes go through the same validated application use cases as the UI. A closed week rejects them.
 
+In GOAL it may create and edit Goals, Projects, Sessions, and Subtasks after explicit confirmation, through those same use cases. It may not delete any of them; deletion stays an interface action.
+
 Use tools only when implemented. The smallest required capabilities are reading the relevant planning/statistics context and applying user-confirmed changes (completion, extra-task logging, or plan confirmation). Candidate selection, ordering, validation, and persistence rules belong in application logic.
 
 The intended model is `chib/deepseek-v4.1-flash` through the Vilao API. Verify tool/function calling with that exact model before depending on it. Credentials belong in environment variables.

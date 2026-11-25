@@ -35,6 +35,12 @@ test("the GOAL editor never offers deletion", () => {
   );
 });
 
+test("the prompt names the GOAL tools and forbids deletion", () => {
+  assert.match(CAPYBOT_SYSTEM_PROMPT, /get_goal_tree/);
+  assert.match(CAPYBOT_SYSTEM_PROMPT, /edit_goal_tree/);
+  assert.match(CAPYBOT_SYSTEM_PROMPT, /không xoá|Không xoá/i);
+});
+
 test("the system prompt keeps the Vietnamese default and the tool boundary", () => {
   assert.match(CAPYBOT_SYSTEM_PROMPT, /tiếng Việt/);
   assert.match(CAPYBOT_SYSTEM_PROMPT, /Không tự tạo hay thay thế Weekly Plan/);
