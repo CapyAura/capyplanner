@@ -3,10 +3,20 @@ import { addDays, startOfWeek } from "@/lib/dates/calendar";
 import { loadWeekSummaries, loadWeeklyPlan } from "@/features/weekly-plans/queries";
 import { loadTomorrowDraft, loadLinkableSessions } from "@/features/daily-plans/queries";
 import { loadStats } from "@/features/stats/queries";
-import { setSessionCompletion } from "@/features/goals/service";
+import {
+  createGoal,
+  createProject,
+  createSession,
+  setSessionCompletion,
+  updateGoal,
+  updateProject,
+  updateSession,
+} from "@/features/goals/service";
+import { loadGoalTree, type GoalView, type SessionView } from "@/features/goals/queries";
 import { logExtraTask } from "@/features/daily-plans/service";
 import { addPlanItem, movePlanItem, removePlanItem } from "@/features/weekly-plans/service";
 import { isWriteTool } from "./tool-catalog";
+import { parseGoalEdit } from "./goal-edits";
 
 export { availableTools, type ToolDefinition } from "./tool-catalog";
 
@@ -87,7 +97,53 @@ async function plannerContext(today: string) {
   };
 }
 
+/**
+ * The tool payload names each id `goalId`/`projectId`/`sessionId`, so the model
+ * copies the right one into the right argument instead of inferring the level
+ * from nesting. Page-only counts are dropped, and no plan data is included.
+ */
+function toToolTree(goals: GoalView[]) {
+  interface ToolSession {
+    sessionId: number;
+    projectId: number;
+    parentSessionId: number | null;
+    title: string;
+    notes: string | null;
+    url: string | null;
+    status: "open" | "completed";
+    dueDate: string | null;
+    subtasks: ToolSession[];
+  }
+
+  const toSession = (session: SessionView): ToolSession => ({
+    sessionId: session.id,
+    projectId: session.projectId,
+    parentSessionId: session.parentSessionId,
+    title: session.title,
+    notes: session.notes,
+    url: session.url,
+    status: session.status,
+    dueDate: session.dueDate,
+    subtasks: session.subtasks.map(toSession),
+  });
+
+  return goals.map((goal) => ({
+    goalId: goal.id,
+    title: goal.title,
+    description: goal.description,
+    priority: goal.priority,
+    dueDate: goal.dueDate,
+    projects: goal.projects.map((project) => ({
+      projectId: project.id,
+      title: project.title,
+      url: project.url,
+      sessions: project.sessions.map(toSession),
+    })),
+  }));
+}
+
 /** Executes one tool call against the same application use cases the UI uses. */
+
 export async function runTool(
   name: string,
   rawArgs: string,
@@ -160,6 +216,69 @@ export async function runTool(
       if (!parsed.success) return JSON.stringify({ error: "itemId không hợp lệ" });
       const error = await removePlanItem(parsed.data.itemId);
       return JSON.stringify(error ? { error } : { ok: true, ...parsed.data });
+    }
+
+    case "get_goal_tree":
+      return JSON.stringify({ goals: toToolTree(await loadGoalTree()) });
+
+    case "edit_goal_tree": {
+      const parsed = parseGoalEdit(args);
+      if (!parsed.ok) return JSON.stringify({ error: parsed.error });
+
+      // Every create may reject the input (duplicate title, missing parent);
+      // surface the service's message instead of crashing the tool.
+      const { edit } = parsed;
+      try {
+        switch (edit.action) {
+          case "create_goal": {
+            const goalId = await createGoal({
+              title: edit.title,
+              priority: edit.priority,
+              description: edit.description ?? "",
+              dueDate: edit.dueDate ?? "",
+            });
+            return JSON.stringify({ ok: true, goalId });
+          }
+          case "update_goal": {
+            const { action: _action, goalId, ...rest } = edit;
+            const row = await updateGoal(goalId, rest);
+            if (!row) return JSON.stringify({ error: "Goal không tồn tại" });
+            return JSON.stringify({ ok: true, goalId: row.id, title: row.title });
+          }
+          case "create_project": {
+            const projectId = await createProject({
+              goalId: edit.goalId,
+              title: edit.title,
+              url: edit.url ?? "",
+            });
+            return JSON.stringify({ ok: true, projectId });
+          }
+          case "update_project": {
+            const { action: _action, projectId, ...rest } = edit;
+            const row = await updateProject(projectId, rest);
+            if (!row) return JSON.stringify({ error: "Project không tồn tại" });
+            return JSON.stringify({ ok: true, projectId: row.id, title: row.title });
+          }
+          case "create_session": {
+            const sessionId = await createSession({
+              projectId: edit.projectId,
+              title: edit.title,
+              parentSessionId: edit.parentSessionId ?? "",
+              dueDate: edit.dueDate ?? "",
+              url: edit.url ?? "",
+            });
+            return JSON.stringify({ ok: true, sessionId });
+          }
+          case "update_session": {
+            const { action: _action, sessionId, ...rest } = edit;
+            const row = await updateSession(sessionId, rest);
+            if (!row) return JSON.stringify({ error: "Session không tồn tại" });
+            return JSON.stringify({ ok: true, sessionId: row.id, title: row.title });
+          }
+        }
+      } catch (error) {
+        return JSON.stringify({ error: error instanceof Error ? error.message : "Không lưu được thay đổi" });
+      }
     }
 
     default:
