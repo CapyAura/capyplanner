@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildUpdate } from "./patch.ts";
+import { buildUpdate, isDuplicateTitle } from "./patch.ts";
 
 test("a field the caller did not send is left out of the update", () => {
   const set = buildUpdate({ title: "New" }, ["description", "dueDate", "url"]);
@@ -26,4 +26,11 @@ test("a non-nullable field is always updated with its given value", () => {
 test("an undefined value counts as not sent", () => {
   const set = buildUpdate({ title: "New", dueDate: undefined }, ["dueDate"]);
   assert.deepEqual(Object.keys(set).sort(), ["title", "updatedAt"]);
+});
+
+test("a duplicate title is detected regardless of case and spacing", () => {
+  const existing = ["Read chapter 1", "Practice listening"];
+  assert.equal(isDuplicateTitle(existing, "  read CHAPTER 1 "), true);
+  assert.equal(isDuplicateTitle(existing, "Read chapter 2"), false);
+  assert.equal(isDuplicateTitle([], "Anything"), false);
 });

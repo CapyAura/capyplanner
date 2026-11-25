@@ -3,7 +3,7 @@ import type { PgTable } from "drizzle-orm/pg-core";
 import { db } from "@/lib/db/client";
 import { goals, projects, sessions, weeklyPlanItems, weeklyPlans } from "@db/schema";
 import type { GoalInput, ProjectInput, SessionInput } from "./schemas";
-import { buildUpdate } from "./patch";
+import { buildUpdate, isDuplicateTitle } from "./patch";
 
 const CLOSED_WEEK_ERROR =
   "This belongs to a closed week. Closed weeks keep their membership and results, so it cannot be deleted.";
@@ -127,6 +127,24 @@ export async function deleteProject(id: number): Promise<string | null> {
 
 export async function createSession(input: SessionInput): Promise<number> {
   const parentSessionId = await resolveParent(input.projectId, input.parentSessionId);
+
+  // Compare only against open siblings under the same parent: two Sessions may
+  // legitimately share a title once the first one is completed.
+  const siblings = await db
+    .select({ title: sessions.title })
+    .from(sessions)
+    .where(
+      and(
+        eq(sessions.projectId, input.projectId),
+        parentSessionId === null
+          ? isNull(sessions.parentSessionId)
+          : eq(sessions.parentSessionId, parentSessionId),
+        eq(sessions.status, "open"),
+      ),
+    );
+  if (isDuplicateTitle(siblings.map((row) => row.title), input.title)) {
+    throw new Error("Đã có Session cùng tên trong Project này");
+  }
 
   const [row] = await db
     .insert(sessions)

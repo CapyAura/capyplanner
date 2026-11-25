@@ -10,3 +10,8 @@ export function buildUpdate<T extends Record<string, unknown>>(
   }
   return set as Partial<T> & { updatedAt: Date };
 }
+
+export function isDuplicateTitle(existing: string[], candidate: string): boolean {
+  const normalized = candidate.trim().toLocaleLowerCase("vi");
+  return existing.some((title) => title.trim().toLocaleLowerCase("vi") === normalized);
+}
