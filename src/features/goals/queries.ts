@@ -10,6 +10,9 @@ export interface SessionView {
   status: "open" | "completed";
   dueDate: string | null;
   completedAt: string | null;
+  /** Both ids are here so a tool call can target the row; the board ignores them. */
+  projectId: number;
+  parentSessionId: number | null;
   /** Nested Subtasks; always empty for a Subtask itself. */
   subtasks: SessionView[];
 }
@@ -56,6 +59,8 @@ export async function loadGoalTree(): Promise<GoalView[]> {
       status: session.status === "completed" ? "completed" : "open",
       dueDate: session.dueDate,
       completedAt: session.completedAt?.toISOString() ?? null,
+      projectId: session.projectId,
+      parentSessionId: session.parentSessionId,
       subtasks: [],
     });
     projectOfSession.set(session.id, session.projectId);
