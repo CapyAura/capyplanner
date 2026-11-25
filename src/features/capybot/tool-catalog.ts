@@ -25,6 +25,15 @@ export const READ_TOOLS: ToolDefinition[] = [
       },
     },
   },
+  {
+    type: "function",
+    function: {
+      name: "get_goal_tree",
+      description:
+        "Đọc toàn bộ cây GOAL: Goal → Project → Session/Subtask, kèm goalId, projectId, sessionId. Gọi trước khi trả lời câu hỏi về GOAL và luôn gọi trước khi sửa, để lấy đúng id.",
+      parameters: { type: "object", properties: {}, required: [] },
+    },
+  },
 ];
 
 export const WRITE_TOOLS: ToolDefinition[] = [
@@ -97,6 +106,44 @@ export const WRITE_TOOLS: ToolDefinition[] = [
         type: "object",
         properties: { itemId: { type: "integer", description: "weeklyPlanItem itemId trong dữ liệu đã đọc" } },
         required: ["itemId"],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "edit_goal_tree",
+      description:
+        "Tạo hoặc sửa Goal, Project, Session, Subtask trong GOAL. Chỉ có sáu action: create_goal, update_goal, create_project, update_project, create_session, update_session — không có xoá. Chỉ gọi sau khi người dùng đã xác nhận rõ trong cuộc trò chuyện; với update chỉ gửi các trường cần đổi, trường không gửi sẽ giữ nguyên, gửi chuỗi rỗng để xoá.",
+      parameters: {
+        type: "object",
+        properties: {
+          action: {
+            type: "string",
+            enum: [
+              "create_goal",
+              "update_goal",
+              "create_project",
+              "update_project",
+              "create_session",
+              "update_session",
+            ],
+            description: "Thao tác cần làm",
+          },
+          goalId: { type: "integer", description: "goalId trong get_goal_tree" },
+          projectId: { type: "integer", description: "projectId trong get_goal_tree" },
+          sessionId: { type: "integer", description: "sessionId trong get_goal_tree" },
+          parentSessionId: {
+            type: "integer",
+            description: "Chỉ khi tạo Subtask: sessionId của Session cha",
+          },
+          title: { type: "string", description: "Tên Goal, Project hoặc Session" },
+          description: { type: "string", description: "Mô tả Goal" },
+          priority: { type: "integer", description: "1 (cao nhất), 2 hoặc 3 — do người dùng chọn" },
+          dueDate: { type: "string", description: "Ngày đến hạn dạng YYYY-MM-DD, hoặc chuỗi rỗng để xoá" },
+          url: { type: "string", description: "Link http:// hoặc https://, hoặc chuỗi rỗng để xoá" },
+        },
+        required: ["action"],
       },
     },
   },
