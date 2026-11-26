@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { CAPYBOT_SYSTEM_PROMPT } from "./system-prompt.ts";
 import { availableTools, isWriteTool } from "./tool-catalog.ts";
@@ -47,6 +48,14 @@ test("the system prompt keeps the Vietnamese default and the tool boundary", () 
   assert.match(CAPYBOT_SYSTEM_PROMPT, /get_planner_context/);
   assert.match(CAPYBOT_SYSTEM_PROMPT, /itemId/);
   assert.doesNotMatch(CAPYBOT_SYSTEM_PROMPT, /freeHours/);
+});
+
+test("the write switch names every authority it unlocks, and excludes deletion", () => {
+  const panel = readFileSync(new URL("./components/CapyBotPanel.tsx", import.meta.url), "utf8");
+  const label = panel.match(/\n\s*(Cho phép CapyBot[^\n]*)\n/)?.[1] ?? "";
+  assert.ok(label, "the write-switch label was not found");
+  assert.match(label, /Goal/);
+  assert.match(label, /không xoá/);
 });
 
 test("every tool with a write side effect is classified as one", () => {

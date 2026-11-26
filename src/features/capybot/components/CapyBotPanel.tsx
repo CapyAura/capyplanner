@@ -120,7 +120,7 @@ export function CapyBotPanel({ configured }: { configured: boolean }) {
                 onChange={(event) => setAllowWrites(event.target.checked)}
                 className="size-3.5 accent-primary"
               />
-              Cho phép CapyBot đánh dấu hoàn thành, ghi task ngoài kế hoạch, và thêm/dời/bỏ Session trong Weekly Plan khi mình xác nhận
+              Cho phép CapyBot đánh dấu hoàn thành, ghi task ngoài kế hoạch, thêm/dời/bỏ Session trong Weekly Plan, và tạo hoặc sửa Goal, Project, Session trong GOAL khi mình xác nhận (CapyBot không xoá gì; xoá thì dùng nút trong trang GOAL)
             </label>
             <div className="flex items-end gap-2">
               <textarea
