@@ -142,7 +142,7 @@ export const WRITE_TOOLS: ToolDefinition[] = [
           difficulty: {
             type: "string",
             enum: ["easy", "medium", "hard"],
-            description: "Mức độ khó của Session; mặc định medium, chỉ đổi khi người dùng nói rõ",
+            description: "Mức độ khó của Session; mặc định easy, chỉ đổi khi người dùng nói rõ",
           },
           dueDate: { type: "string", description: "Ngày đến hạn dạng YYYY-MM-DD, hoặc chuỗi rỗng để xoá" },
           url: { type: "string", description: "Link http:// hoặc https://, hoặc chuỗi rỗng để xoá" },

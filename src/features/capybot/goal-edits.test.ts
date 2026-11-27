@@ -35,12 +35,12 @@ test("update_* need an id and accept a single field", () => {
   assert.match(err({ action: "update_session", sessionId: 9 }), /Ít nhất|ít nhất|field/);
 });
 
-test("create_session defaults difficulty to medium and rejects an unknown one", () => {
+test("create_session defaults difficulty to easy and rejects an unknown one", () => {
   assert.deepEqual(ok({ action: "create_session", projectId: 3, title: "Đọc 10 trang" }), {
     action: "create_session",
     projectId: 3,
     title: "Đọc 10 trang",
-    difficulty: "medium",
+    difficulty: "easy",
   });
   assert.match(
     err({ action: "create_session", projectId: 3, title: "X", difficulty: "extreme" }),
@@ -73,7 +73,7 @@ test("create_session targets a project and may nest under a parent", () => {
       projectId: 3,
       title: "Ghi chú",
       parentSessionId: 12,
-      difficulty: "medium",
+      difficulty: "easy",
     },
   );
   assert.match(err({ action: "create_session", title: "Không có project" }), /projectId/);
