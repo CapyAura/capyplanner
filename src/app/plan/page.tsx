@@ -109,7 +109,6 @@ function ProjectsPanel({ goals }: { goals: Awaited<ReturnType<typeof loadGoalTre
                   ▸
                 </span>
                 <span className="truncate">{goal.title}</span>
-                <span className="font-mono text-[10px] text-ink-muted">P{goal.priority}</span>
               </summary>
               <div className="mt-1 space-y-1 pl-4">
                 {goal.projects.length === 0 ? (

@@ -16,7 +16,7 @@ import {
   updateSessionAction,
 } from "../actions";
 import { EMPTY_FORM_STATE, type FormState } from "@/lib/validation/form-state";
-import { PRIORITIES, PRIORITY_LABELS, type Priority } from "../schemas";
+import { DifficultyDots, DifficultyField } from "./DifficultyDots";
 import type { GoalView, ProjectView, SessionView } from "../queries";
 
 const fieldClass =
@@ -54,20 +54,6 @@ function useResetOnSuccess(state: FormState) {
     if (state.ok > 0) ref.current?.reset();
   }, [state.ok]);
   return ref;
-}
-
-function PriorityBadge({ priority }: { priority: number }) {
-  const tone =
-    priority === 1
-      ? "bg-[#fcece9] text-terracotta"
-      : priority === 2
-        ? "bg-sage-light text-secondary"
-        : "bg-subtle text-ink-muted";
-  return (
-    <span className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-medium ${tone}`}>
-      P{priority}
-    </span>
-  );
 }
 
 function DueDate({ date }: { date: string | null }) {
@@ -125,8 +111,6 @@ function GoalGroup({ goal, isFirst, isLast }: { goal: GoalView; isFirst: boolean
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="truncate text-[16px] font-semibold text-ink">{goal.title}</h2>
-            <PriorityBadge priority={goal.priority} />
-            <span className="font-mono text-[10px] text-ink-muted">{PRIORITY_LABELS[goal.priority as Priority]}</span>
           </div>
           <div className="mt-0.5 flex flex-wrap items-center gap-3">
             <DueDate date={goal.dueDate} />
@@ -279,16 +263,6 @@ function NewGoalForm() {
           <input name="title" className={fieldClass} required maxLength={200} autoFocus />
         </label>
         <label className="space-y-1">
-          <span className={labelClass}>Priority</span>
-          <select name="priority" defaultValue="2" className={fieldClass}>
-            {PRIORITIES.map((priority) => (
-              <option key={priority} value={priority}>
-                {PRIORITY_LABELS[priority]}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="space-y-1">
           <span className={labelClass}>Due date (optional)</span>
           <input type="date" name="dueDate" className={fieldClass} />
         </label>
@@ -318,16 +292,6 @@ function EditGoalForm({ goal }: { goal: GoalView }) {
         <label className="space-y-1 md:col-span-2">
           <span className={labelClass}>Title</span>
           <input name="title" defaultValue={goal.title} className={fieldClass} required maxLength={200} />
-        </label>
-        <label className="space-y-1">
-          <span className={labelClass}>Priority</span>
-          <select name="priority" defaultValue={String(goal.priority)} className={fieldClass}>
-            {PRIORITIES.map((priority) => (
-              <option key={priority} value={priority}>
-                {PRIORITY_LABELS[priority]}
-              </option>
-            ))}
-          </select>
         </label>
         <label className="space-y-1">
           <span className={labelClass}>Due date</span>
@@ -449,7 +413,8 @@ function SessionRow({ session, project }: { session: SessionView; project: Proje
           }}
           className="size-4 shrink-0 cursor-pointer accent-secondary"
         />
-        <TitleLink title={session.title} url={session.url} className={titleClass} />
+          <TitleLink title={session.title} url={session.url} className={titleClass} />
+        <DifficultyDots difficulty={session.difficulty} />
       </div>
       <DueDate date={session.dueDate} />
       {isDone ? (
@@ -494,6 +459,7 @@ function EditSessionForm({ session }: { session: SessionView }) {
         <span className={labelClass}>Link (optional)</span>
         <input type="url" name="url" defaultValue={session.url ?? ""} placeholder="https://" className={fieldClass} maxLength={2000} />
       </label>
+      <DifficultyField defaultValue={session.difficulty} />
       <SubmitButton className="rounded bg-primary px-3 py-1.5 text-[12px] font-medium text-white hover:bg-primary-hover">
         Save
       </SubmitButton>
@@ -555,6 +521,7 @@ function NewSessionForm({
         <span className={labelClass}>Link (optional)</span>
         <input type="url" name="url" placeholder="https://" className={fieldClass} maxLength={2000} />
       </label>
+      <DifficultyField />
       <SubmitButton className="rounded border border-border-strong bg-card px-3 py-1.5 text-[12px] font-medium text-ink hover:bg-canvas">
         {submitLabel}
       </SubmitButton>
