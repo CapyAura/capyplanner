@@ -5,6 +5,7 @@ import { useFormStatus } from "react-dom";
 import { EMPTY_FORM_STATE, type FormState } from "@/lib/validation/form-state";
 import { formatDayMonth } from "@/lib/dates/calendar";
 import { toggleSessionAction } from "@/features/goals/actions";
+import { DifficultyDots } from "@/features/goals/components/DifficultyDots";
 import {
   activateBackupsAction,
   confirmPrimaryAction,
@@ -40,18 +41,6 @@ function ErrorText({ state }: { state: FormState }) {
     <p role="alert" className="text-[12px] text-terracotta">
       {state.error}
     </p>
-  );
-}
-
-function PriorityBadge({ priority }: { priority: number }) {
-  const tone =
-    priority === 1
-      ? "bg-[#fcece9] text-terracotta"
-      : priority === 2
-        ? "bg-sage-light text-secondary"
-        : "bg-subtle text-ink-muted";
-  return (
-    <span className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-medium ${tone}`}>P{priority}</span>
   );
 }
 
@@ -187,7 +176,7 @@ function SuggestionRow({
             {item.goalTitle} / {item.projectTitle}
           </p>
           <div className="mt-1 flex flex-wrap items-center gap-1.5">
-            <PriorityBadge priority={item.goalPriority} />
+            <DifficultyDots difficulty={item.difficulty} />
             {item.dueDate ? (
               <span className="font-mono text-[10px] text-ink-muted">Due {formatDayMonth(item.dueDate)}</span>
             ) : null}
@@ -260,7 +249,7 @@ function BackupGroup({ draft, planDate }: { draft: TomorrowDraftView; planDate: 
                     {item.goalTitle} / {item.projectTitle}
                   </span>
                   <span className="mt-1 flex flex-wrap items-center gap-1.5">
-                    <PriorityBadge priority={item.goalPriority} />
+                    <DifficultyDots difficulty={item.difficulty} />
                     <span className="font-mono text-[10px] text-ink-muted">
                       {item.isAssigned
                         ? "Activated for tomorrow"

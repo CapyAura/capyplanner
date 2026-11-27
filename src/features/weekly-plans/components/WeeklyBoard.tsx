@@ -12,6 +12,7 @@ import {
 import type { PlanCandidateView, WeeklyPlanItemView, WeeklyPlanView } from "../queries";
 import { formatDayMonth, weekDates, WEEKDAYS_SHORT } from "@/lib/dates/calendar";
 import { toggleSessionAction } from "@/features/goals/actions";
+import { DifficultyDots } from "@/features/goals/components/DifficultyDots";
 
 const fieldClass =
   "rounded border border-border-subtle bg-canvas px-2 py-1 text-[12px] text-ink focus:bg-card";
@@ -39,18 +40,6 @@ function ErrorText({ state }: { state: FormState }) {
     <p role="alert" className="text-[12px] text-terracotta">
       {state.error}
     </p>
-  );
-}
-
-function PriorityBadge({ priority }: { priority: number }) {
-  const tone =
-    priority === 1
-      ? "bg-[#fcece9] text-terracotta"
-      : priority === 2
-        ? "bg-sage-light text-secondary"
-        : "bg-subtle text-ink-muted";
-  return (
-    <span className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-medium ${tone}`}>P{priority}</span>
   );
 }
 
@@ -290,7 +279,7 @@ function ItemRow({
             {item.goalTitle} / {item.projectTitle}
           </p>
           <div className="mt-1 flex flex-wrap items-center gap-1.5">
-            <PriorityBadge priority={item.goalPriority} />
+            <DifficultyDots difficulty={item.difficulty} />
             {item.dueDate ? (
               <span className="font-mono text-[10px] text-ink-muted">Due {formatDayMonth(item.dueDate)}</span>
             ) : null}
@@ -403,7 +392,7 @@ function AddSessionForm({
           </option>
           {candidates.map((candidate) => (
             <option key={candidate.id} value={candidate.id}>
-              P{candidate.goalPriority} · {candidate.goalTitle} / {candidate.projectTitle} — {candidate.title}
+              {candidate.goalTitle} / {candidate.projectTitle} — {candidate.title}
             </option>
           ))}
         </select>
