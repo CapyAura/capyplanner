@@ -27,7 +27,7 @@ export function DifficultyField({ defaultValue = "easy" }: { defaultValue?: Diff
   return (
     <fieldset>
       <legend className="font-mono text-[10px] uppercase tracking-[0.05em] text-ink-muted">Difficulty</legend>
-      <div className="flex items-center gap-1 [&>label:has(~label>input:checked)>span:first-of-type]:bg-border-strong">
+      <div className="flex items-center gap-1 [&>label:has(input:checked)~label>span:first-of-type]:bg-border-strong">
         {DIFFICULTIES.map((level) => (
           <label
             key={level}
