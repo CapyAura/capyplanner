@@ -39,6 +39,12 @@ test("Session and Project forms offer a link field", () => {
   assert.equal(source.match(/<input type="url" name="url" placeholder="https:\/\/"/g)?.length, 2);
 });
 
+test("Project rows show a description and both project forms can set one", () => {
+  assert.match(source, /\{project\.description \? \(/);
+  assert.match(source, /<textarea name="description" defaultValue=\{project\.description \?\? ""\}/);
+  assert.match(source, /<textarea name="description" rows=\{1\} maxLength=\{2000\}/);
+});
+
 test("Project totals count Subtasks", () => {
   assert.match(source, /const \{ completed, total \} = countSessions\(project\.sessions\);/);
   assert.match(source, /countSessions\(session\.subtasks\)/);

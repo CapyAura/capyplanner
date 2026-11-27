@@ -324,6 +324,10 @@ function ProjectGroup({ project }: { project: ProjectView }) {
         </span>
       </summary>
 
+      {project.description ? (
+        <p className="mt-2 pl-4 text-[12px] text-ink-secondary">{project.description}</p>
+      ) : null}
+
       <div className="mt-2 space-y-2 pl-4">
         <div className="flex flex-wrap items-start gap-2">
           <EditProjectForm project={project} />
@@ -379,6 +383,10 @@ function EditProjectForm({ project }: { project: ProjectView }) {
         <label className="min-w-56 space-y-1">
           <span className={labelClass}>Link (optional)</span>
           <input type="url" name="url" defaultValue={project.url ?? ""} placeholder="https://" className={fieldClass} maxLength={2000} />
+        </label>
+        <label className="min-w-56 flex-1 space-y-1">
+          <span className={labelClass}>Description (optional)</span>
+          <textarea name="description" defaultValue={project.description ?? ""} rows={2} maxLength={2000} className={fieldClass} />
         </label>
         <SubmitButton className="rounded bg-primary px-3 py-1.5 text-[12px] font-medium text-white hover:bg-primary-hover">
           Save
@@ -475,9 +483,13 @@ function NewProjectForm({ goalId }: { goalId: number }) {
   return (
     <form ref={ref} action={formAction} className="flex flex-wrap items-end gap-2">
       <input type="hidden" name="goalId" value={goalId} />
-      <label className="min-w-48 flex-1 space-y-1">
+      <label className="min-w-56 flex-1 space-y-1">
         <span className={labelClass}>New project</span>
         <input name="title" className={fieldClass} placeholder="Project title" required maxLength={200} />
+      </label>
+      <label className="min-w-56 flex-1 space-y-1">
+        <span className={labelClass}>Description (optional)</span>
+        <textarea name="description" rows={1} maxLength={2000} className={fieldClass} />
       </label>
       <label className="min-w-56 space-y-1">
         <span className={labelClass}>Link (optional)</span>
