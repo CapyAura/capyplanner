@@ -26,14 +26,11 @@ export const goals = pgTable(
     id: serial("id").primaryKey(),
     title: text("title").notNull(),
     description: text("description"),
-    /** 1 (highest) .. 3 */
-    priority: integer("priority").notNull().default(2),
     dueDate: date("due_date"),
     position: integer("position").notNull().default(0),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (table) => [check("goals_priority_check", sql`${table.priority} between 1 and 3`)],
 );
 
 export const projects = pgTable(
@@ -73,6 +70,8 @@ export const sessions = pgTable(
     url: text("url"),
     /** Single shared completion state for the Session. */
     status: varchar("status", { length: 16 }).notNull().default("open"),
+    /** How heavy the Session is; Plan Tomorrow puts hard work first. */
+    difficulty: varchar("difficulty", { length: 8 }).notNull().default("medium"),
     dueDate: date("due_date"),
     /** Actual completion time; cleared when the Session is reopened. */
     completedAt: timestamp("completed_at", { withTimezone: true }),
@@ -85,6 +84,7 @@ export const sessions = pgTable(
     index("sessions_project_id_idx").on(table.projectId),
     index("sessions_parent_session_id_idx").on(table.parentSessionId),
     check("sessions_status_check", sql`${table.status} in ('open', 'completed')`),
+    check("sessions_difficulty_check", sql`${table.difficulty} in ('easy', 'medium', 'hard')`),
     check("sessions_no_self_parent_check", sql`${table.parentSessionId} is distinct from ${table.id}`),
   ],
 );
