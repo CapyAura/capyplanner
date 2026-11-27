@@ -1,4 +1,5 @@
 import { loadDraftItems, loadLinkableSessions } from "./service";
+import type { Difficulty } from "../goals/schemas";
 
 export interface TomorrowItemView {
   itemId: number;
@@ -6,7 +7,7 @@ export interface TomorrowItemView {
   title: string;
   goalTitle: string;
   projectTitle: string;
-  goalPriority: number;
+  difficulty: Difficulty;
   dueDate: string | null;
   role: "primary" | "backup";
   reason: string;
@@ -36,7 +37,7 @@ export async function loadTomorrowDraft(planDate: string): Promise<TomorrowDraft
     title: row.title,
     goalTitle: row.goalTitle,
     projectTitle: row.projectTitle,
-    goalPriority: row.goalPriority,
+    difficulty: row.difficulty,
     dueDate: row.dueDate,
     role: row.role === "backup" ? "backup" : "primary",
     reason: row.reason,

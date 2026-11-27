@@ -14,6 +14,7 @@ import {
 } from "@db/schema";
 import { rankCandidates, selectionReason, splitDraft, type RankCandidate } from "./ranking";
 import type { ExtraTaskInput } from "./schemas";
+import type { Difficulty } from "../goals/schemas";
 
 const NO_PLAN_ERROR =
   "No Weekly Plan covers tomorrow yet. Create that week's plan on PLAN before using Plan Tomorrow.";
@@ -50,7 +51,7 @@ export async function buildDraft(planDate: string, today: string): Promise<strin
       title: sessions.title,
       goalTitle: goals.title,
       projectTitle: projects.title,
-      goalPriority: goals.priority,
+      difficulty: sessions.difficulty,
       dueDate: sessions.dueDate,
       plannedDate: weeklyPlanItems.plannedDate,
       position: sessions.position,
@@ -97,7 +98,7 @@ export interface DraftRow {
   title: string;
   goalTitle: string;
   projectTitle: string;
-  goalPriority: number;
+  difficulty: Difficulty;
   dueDate: string | null;
   role: string;
   position: number;
@@ -122,7 +123,7 @@ export async function loadDraftItems(planDate: string): Promise<{ planId: number
       title: sessions.title,
       goalTitle: goals.title,
       projectTitle: projects.title,
-      goalPriority: goals.priority,
+      difficulty: sessions.difficulty,
       dueDate: sessions.dueDate,
       role: dailyPlanItems.role,
       position: dailyPlanItems.position,
@@ -147,7 +148,8 @@ export async function loadDraftItems(planDate: string): Promise<{ planId: number
     .where(eq(dailyPlanItems.dailyPlanId, plan.id))
     .orderBy(asc(dailyPlanItems.role), asc(dailyPlanItems.position));
 
-  return { planId: plan.id, status: plan.status, rows };
+  // `difficulty` is a varchar column; the check constraint keeps it in the union.
+  return { planId: plan.id, status: plan.status, rows: rows as DraftRow[] };
 }
 
 /** A suggestion the user removes is dropped from the draft; regenerate restores it. */
@@ -269,5 +271,5 @@ export async function loadLinkableSessions(): Promise<{ id: number; title: strin
     .innerJoin(projects, eq(sessions.projectId, projects.id))
     .innerJoin(goals, eq(projects.goalId, goals.id))
     .where(eq(sessions.status, "open"))
-    .orderBy(asc(goals.priority), asc(sessions.position), asc(sessions.id));
+    .orderBy(asc(sessions.position), asc(sessions.id));
 }
