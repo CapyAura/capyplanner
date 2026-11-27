@@ -42,7 +42,6 @@ export async function createGoal(input: GoalInput): Promise<number> {
     .values({
       title: input.title,
       description: emptyOrNull(input.description),
-      priority: input.priority,
       dueDate: emptyOrNull(input.dueDate),
       position: await nextPosition(goals),
     })
@@ -78,14 +77,11 @@ export async function deleteGoal(id: number): Promise<string | null> {
   return null;
 }
 
-/** Goals reorder inside their priority group, which is how the list is displayed. */
+/** Goals reorder as one list. */
 export async function moveGoal(id: number, direction: -1 | 1): Promise<void> {
-  const [goal] = await db.select({ priority: goals.priority }).from(goals).where(eq(goals.id, id));
-  if (!goal) return;
   const rows = await db
     .select({ id: goals.id, position: goals.position })
     .from(goals)
-    .where(eq(goals.priority, goal.priority))
     .orderBy(goals.position, goals.id);
   await swapPositions(goals, rows, id, direction);
 }
@@ -154,6 +150,7 @@ export async function createSession(input: SessionInput): Promise<number> {
       title: input.title,
       url: emptyOrNull(input.url ?? ""),
       dueDate: emptyOrNull(input.dueDate),
+      difficulty: input.difficulty,
       position: await nextPosition(sessions, eq(sessions.projectId, input.projectId)),
     })
     .returning({ id: sessions.id });

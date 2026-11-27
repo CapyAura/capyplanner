@@ -19,8 +19,8 @@ test("an empty string clears a nullable field instead of storing it", () => {
 });
 
 test("a non-nullable field is always updated with its given value", () => {
-  const set = buildUpdate({ priority: 1 }, []);
-  assert.equal(set.priority, 1);
+  const set = buildUpdate({ difficulty: "hard" }, []);
+  assert.equal(set.difficulty, "hard");
 });
 
 test("an undefined value counts as not sent", () => {

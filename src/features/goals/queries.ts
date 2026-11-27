@@ -1,6 +1,7 @@
-import { asc, eq } from "drizzle-orm";
+import { asc } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import { goals, projects, sessions } from "@db/schema";
+import type { Difficulty } from "./schemas";
 
 export interface SessionView {
   id: number;
@@ -8,6 +9,7 @@ export interface SessionView {
   notes: string | null;
   url: string | null;
   status: "open" | "completed";
+  difficulty: Difficulty;
   dueDate: string | null;
   completedAt: string | null;
   /** Both ids are here so a tool call can target the row; the board ignores them. */
@@ -29,7 +31,6 @@ export interface GoalView {
   id: number;
   title: string;
   description: string | null;
-  priority: number;
   dueDate: string | null;
   projects: ProjectView[];
   sessionCount: number;
@@ -42,7 +43,7 @@ export async function loadGoalTree(): Promise<GoalView[]> {
     db
       .select()
       .from(goals)
-      .orderBy(asc(goals.priority), asc(goals.position), asc(goals.id)),
+      .orderBy(asc(goals.position), asc(goals.id)),
     db.select().from(projects).orderBy(asc(projects.position), asc(projects.id)),
     db.select().from(sessions).orderBy(asc(sessions.position), asc(sessions.id)),
   ]);
@@ -57,6 +58,7 @@ export async function loadGoalTree(): Promise<GoalView[]> {
       notes: session.notes,
       url: session.url,
       status: session.status === "completed" ? "completed" : "open",
+      difficulty: session.difficulty as Difficulty,
       dueDate: session.dueDate,
       completedAt: session.completedAt?.toISOString() ?? null,
       projectId: session.projectId,
@@ -103,40 +105,10 @@ export async function loadGoalTree(): Promise<GoalView[]> {
       id: goal.id,
       title: goal.title,
       description: goal.description,
-      priority: goal.priority,
       dueDate: goal.dueDate,
       projects: projectsByGoal.get(goal.id) ?? [],
       sessionCount: goalSessions.length,
       completedCount: goalSessions.filter((session) => session.status === "completed").length,
     };
   });
-}
-
-/** Every Session, used by the weekly-plan pickers in later slices. */
-export async function loadSessionOptions(): Promise<
-  { id: number; title: string; goalTitle: string; projectTitle: string; goalPriority: number }[]
-> {
-  const rows = await db
-    .select({
-      id: sessions.id,
-      title: sessions.title,
-      projectTitle: projects.title,
-      goalTitle: goals.title,
-      goalPriority: goals.priority,
-      status: sessions.status,
-    })
-    .from(sessions)
-    .innerJoin(projects, eq(sessions.projectId, projects.id))
-    .innerJoin(goals, eq(projects.goalId, goals.id))
-    .orderBy(asc(goals.priority), asc(sessions.position), asc(sessions.id));
-
-  return rows
-    .filter((row) => row.status === "open")
-    .map(({ id, title, projectTitle, goalTitle, goalPriority }) => ({
-      id,
-      title,
-      projectTitle,
-      goalTitle,
-      goalPriority,
-    }));
 }

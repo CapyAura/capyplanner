@@ -8,6 +8,7 @@ import {
   goalInputSchema,
   projectInputSchema,
   sessionInputSchema,
+  sessionUpdateSchema,
 } from "./schemas";
 import {
   createGoal,
@@ -39,7 +40,6 @@ function readGoal(formData: FormData) {
   return goalInputSchema.safeParse({
     title: formData.get("title") ?? "",
     description: formData.get("description") ?? "",
-    priority: formData.get("priority") ?? "",
     dueDate: formData.get("dueDate") ?? "",
   });
 }
@@ -106,6 +106,7 @@ export async function createSessionAction(prev: FormState, formData: FormData): 
     title: formData.get("title") ?? "",
     dueDate: formData.get("dueDate") ?? "",
     url: formData.get("url") ?? "",
+    difficulty: formData.get("difficulty") ?? undefined,
   });
   if (!parsed.success) return fail(prev, firstIssue(parsed.error));
 
@@ -121,10 +122,11 @@ export async function updateSessionAction(prev: FormState, formData: FormData): 
   const id = z.coerce.number().int().positive().safeParse(formData.get("id"));
   if (!id.success) return fail(prev, "Unknown session");
 
-  const parsed = sessionInputSchema.omit({ projectId: true, parentSessionId: true }).safeParse({
+  const parsed = sessionUpdateSchema.safeParse({
     title: formData.get("title") ?? "",
     dueDate: formData.get("dueDate") ?? "",
     url: formData.get("url") ?? "",
+    difficulty: formData.get("difficulty") ?? undefined,
   });
   if (!parsed.success) return fail(prev, firstIssue(parsed.error));
 
