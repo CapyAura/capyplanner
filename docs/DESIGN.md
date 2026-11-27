@@ -41,6 +41,8 @@ Manage `Goal → Project → Session`; there is no separate monthly planning mod
 
 Each Session has a difficulty of Easy, Medium, or Hard, defaulting to Easy. Show it as three dots (filled cumulatively for the current level) in read-only views, and set it in the New session and Edit session forms with one three-dot control: the first dot is Easy, the second Medium, the third Hard, dots fill up to the picked level (one, two, or three), and clicking a dot picks that level. Removing a difficulty is not a separate action — Easy is the lowest level.
 
+A Project may carry an optional description, set in the New/Rename project forms and shown under the project title when present.
+
 Session titles and the inline controls (`Edit goal`, `Rename`, `Edit`, `Add subtask`) read as links: they underline on hover while still open. A Project or a Session may carry an optional link; when it does, pressing the title opens that link in a new tab, and the Session's checkbox beside it stays the only control for completion. A title without a link renders as plain text. The link field lives in the New/Rename project and New session/Edit session forms and accepts only `http://` and `https://` addresses.
 
 A Session may hold Subtasks, and a Subtask may hold its own Subtasks. Depth is not limited and is not labelled in the interface: every item is simply a checklist row with its own checkbox. A Subtask is an ordinary Session — it carries the same fields, appears in Project totals, and counts in Weekly Plans and statistics exactly as a top-level Session does. Subtasks render indented under their parent; `Add subtask` on a row creates one in the same Project.

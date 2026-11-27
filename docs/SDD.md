@@ -16,7 +16,7 @@ CapyPlanner helps one person organize goals, plan work by week, choose what to d
 The product hierarchy is `Goal → Project → Session`, and a Session may contain Subtasks:
 
 - **Goal:** a long-term objective.
-- **Project:** a group of work under a Goal.
+- **Project:** a group of work under a Goal, with an optional description.
 - **Session:** the smallest actionable task, shown with one shared checkbox/status and an optional difficulty of `easy`, `medium`, or `hard` (default `easy`).
 - **Subtask:** another Session, stored under a parent Session. Any Session may hold Subtasks, at any depth; each one carries the same fields, shared status, and `completed_at` as a top-level Session. It belongs to its parent's Project and counts in Weekly Plans and statistics exactly like any other Session.
 
@@ -106,7 +106,7 @@ MVP entities:
 | Entity | Purpose |
 |---|---|
 | Goal | Long-term objective |
-| Project | Group under a Goal, optional external link |
+| Project | Group under a Goal, optional description, optional external link |
 | Session | Actionable task, shared status, optional due date, difficulty `easy`/`medium`/`hard` (default `easy`), optional external link, actual `completed_at` |
 | WeeklyPlan | One official plan for a Monday–Sunday week; open/closed state and close timestamp |
 | WeeklyPlanItem | Session membership in a week, current confirmed `planned_date`, date-change history, and immutable final planned/completion values after close |
