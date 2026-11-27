@@ -22,12 +22,12 @@ export function DifficultyDots({ difficulty }: { difficulty: Difficulty }) {
   );
 }
 
-/** One dot per level; clicking a dot picks it. Radios, so an unset value never resets a Session's difficulty. */
+/** One dot per level, filled up to the picked level. Clicking a dot picks it. Radios, so an unset value never resets a Session's difficulty. */
 export function DifficultyField({ defaultValue = "easy" }: { defaultValue?: Difficulty }) {
   return (
     <fieldset>
       <legend className="font-mono text-[10px] uppercase tracking-[0.05em] text-ink-muted">Difficulty</legend>
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-1 [&>label:has(~label>input:checked)>span:first-of-type]:bg-border-strong">
         {DIFFICULTIES.map((level) => (
           <label
             key={level}
@@ -41,7 +41,7 @@ export function DifficultyField({ defaultValue = "easy" }: { defaultValue?: Diff
               defaultChecked={level === defaultValue}
               className="peer sr-only"
             />
-            <span className="block size-2 rounded-full bg-border-strong peer-checked:bg-primary" />
+            <span className="block size-2 rounded-full bg-primary" />
             <span className="sr-only">{DIFFICULTY_LABELS[level]}</span>
           </label>
         ))}
