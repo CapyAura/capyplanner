@@ -45,7 +45,7 @@ export const sessionInputSchema = z.object({
   title,
   dueDate,
   url: url.optional(),
-  difficulty: z.enum(DIFFICULTIES).default("medium"),
+  difficulty: z.enum(DIFFICULTIES).default("easy"),
 });
 
 /** An update must not default difficulty, or a rename would reset it. */

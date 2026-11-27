@@ -6,6 +6,7 @@ const FILLED: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 3 };
 export function DifficultyDots({ difficulty }: { difficulty: Difficulty }) {
   return (
     <span
+      role="img"
       className="inline-flex items-center gap-0.5"
       title={DIFFICULTY_LABELS[difficulty]}
       aria-label={`Difficulty: ${DIFFICULTY_LABELS[difficulty]}`}
@@ -21,26 +22,27 @@ export function DifficultyDots({ difficulty }: { difficulty: Difficulty }) {
   );
 }
 
-/** Radios, so an unset value never silently resets a Session's difficulty. */
-export function DifficultyField({ defaultValue = "medium" }: { defaultValue?: Difficulty }) {
+/** One dot per level; clicking a dot picks it. Radios, so an unset value never resets a Session's difficulty. */
+export function DifficultyField({ defaultValue = "easy" }: { defaultValue?: Difficulty }) {
   return (
-    <fieldset className="space-y-1">
+    <fieldset>
       <legend className="font-mono text-[10px] uppercase tracking-[0.05em] text-ink-muted">Difficulty</legend>
       <div className="flex items-center gap-1">
         {DIFFICULTIES.map((level) => (
           <label
             key={level}
-            className="inline-flex cursor-pointer items-center gap-1 rounded px-1.5 py-0.5 text-[11px] text-ink-secondary has-[:checked]:bg-sage-light has-[:checked]:text-secondary"
+            title={DIFFICULTY_LABELS[level]}
+            className="cursor-pointer rounded p-1 has-[:checked]:bg-sage-light"
           >
             <input
               type="radio"
               name="difficulty"
               value={level}
               defaultChecked={level === defaultValue}
-              className="sr-only"
+              className="peer sr-only"
             />
-            <DifficultyDots difficulty={level} />
-            {DIFFICULTY_LABELS[level]}
+            <span className="block size-2 rounded-full bg-border-strong peer-checked:bg-primary" />
+            <span className="sr-only">{DIFFICULTY_LABELS[level]}</span>
           </label>
         ))}
       </div>

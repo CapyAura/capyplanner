@@ -18,9 +18,9 @@ test("accepts a Goal input and trims the title", () => {
   assert.equal(result.data?.description, "the whole thing");
 });
 
-test("defaults a Session difficulty to medium and rejects an unknown one", () => {
+test("defaults a Session difficulty to easy and rejects an unknown one", () => {
   const defaults = sessionInputSchema.parse({ projectId: "2", title: "S", dueDate: "" });
-  assert.equal(defaults.difficulty, "medium");
+  assert.equal(defaults.difficulty, "easy");
   for (const difficulty of ["extreme", "", "HARD"]) {
     assert.equal(
       sessionInputSchema.safeParse({ projectId: "2", title: "S", dueDate: "", difficulty }).success,
