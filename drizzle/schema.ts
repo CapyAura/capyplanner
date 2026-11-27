@@ -71,7 +71,7 @@ export const sessions = pgTable(
     /** Single shared completion state for the Session. */
     status: varchar("status", { length: 16 }).notNull().default("open"),
     /** How heavy the Session is; Plan Tomorrow puts hard work first. */
-    difficulty: varchar("difficulty", { length: 8 }).notNull().default("medium"),
+    difficulty: varchar("difficulty", { length: 8 }).notNull().default("easy"),
     dueDate: date("due_date"),
     /** Actual completion time; cleared when the Session is reopened. */
     completedAt: timestamp("completed_at", { withTimezone: true }),

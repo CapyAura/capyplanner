@@ -1,0 +1,1 @@
+ALTER TABLE "sessions" ALTER COLUMN "difficulty" SET DEFAULT 'easy';
