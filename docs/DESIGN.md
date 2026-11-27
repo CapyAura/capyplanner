@@ -39,7 +39,7 @@ Opening PLAN defaults to All Days. Changing view never changes plan data. The de
 
 Manage `Goal → Project → Session`; there is no separate monthly planning module. Users can add, edit, reorder, or remove these items. Show due dates where applicable. CapyBot may create and edit these on request; it never deletes them.
 
-Each Session has a difficulty of Easy, Medium, or Hard, defaulting to Medium. Show it as three dots (filled for the current level) and set it with a three-dot control in the New session and Edit session forms; a label names the selected level. Removing a difficulty is not a separate action — Easy is the lowest level.
+Each Session has a difficulty of Easy, Medium, or Hard, defaulting to Easy. Show it as three dots (filled cumulatively for the current level) in read-only views, and set it in the New session and Edit session forms with one three-dot control: the first dot is Easy, the second Medium, the third Hard, exactly one dot is filled, and clicking a dot picks that level. Removing a difficulty is not a separate action — Easy is the lowest level.
 
 Session titles and the inline controls (`Edit goal`, `Rename`, `Edit`, `Add subtask`) read as links: they underline on hover while still open. A Project or a Session may carry an optional link; when it does, pressing the title opens that link in a new tab, and the Session's checkbox beside it stays the only control for completion. A title without a link renders as plain text. The link field lives in the New/Rename project and New session/Edit session forms and accepts only `http://` and `https://` addresses.
 

@@ -17,7 +17,7 @@ The product hierarchy is `Goal → Project → Session`, and a Session may conta
 
 - **Goal:** a long-term objective.
 - **Project:** a group of work under a Goal.
-- **Session:** the smallest actionable task, shown with one shared checkbox/status and an optional difficulty of `easy`, `medium`, or `hard` (default `medium`).
+- **Session:** the smallest actionable task, shown with one shared checkbox/status and an optional difficulty of `easy`, `medium`, or `hard` (default `easy`).
 - **Subtask:** another Session, stored under a parent Session. Any Session may hold Subtasks, at any depth; each one carries the same fields, shared status, and `completed_at` as a top-level Session. It belongs to its parent's Project and counts in Weekly Plans and statistics exactly like any other Session.
 
 A Project and a Session may each carry one optional external link. When set, the title opens the link in a new tab; the Session's checkbox remains the only completion control. Only `http(s)` links are stored.
@@ -107,7 +107,7 @@ MVP entities:
 |---|---|
 | Goal | Long-term objective |
 | Project | Group under a Goal, optional external link |
-| Session | Actionable task, shared status, optional due date, difficulty `easy`/`medium`/`hard` (default `medium`), optional external link, actual `completed_at` |
+| Session | Actionable task, shared status, optional due date, difficulty `easy`/`medium`/`hard` (default `easy`), optional external link, actual `completed_at` |
 | WeeklyPlan | One official plan for a Monday–Sunday week; open/closed state and close timestamp |
 | WeeklyPlanItem | Session membership in a week, current confirmed `planned_date`, date-change history, and immutable final planned/completion values after close |
 | DailyPlan | Draft for tomorrow and its draft/confirmed state |
@@ -149,7 +149,7 @@ Excluded: Google Calendar, Focus Blocks, calendar OAuth/APIs, Free Time, Availab
 ## 8. Acceptance criteria
 
 1. The application has `PLAN`, `GOAL`, `STATS`, and `WEEKS`; CapyBot opens as a floating panel without leaving the current page.
-2. GOAL supports `Goal → Project → Session`, Session difficulty `easy`/`medium`/`hard` (default `medium`), due dates, and one shared completion status.
+2. GOAL supports `Goal → Project → Session`, Session difficulty `easy`/`medium`/`hard` (default `easy`), due dates, and one shared completion status.
 3. PLAN presents All Days and Focus Day views of the same Weekly Plan; mode switching does not change assignments.
 4. A user can create one official Weekly Plan per week, assign Sessions to days, and confirm a move between days.
 5. `Plan Tomorrow` uses every unfinished Session in the confirmed Weekly Plan covering tomorrow, not just Sessions already assigned to tomorrow. If no confirmed plan covers tomorrow, the app asks the user to create it.
