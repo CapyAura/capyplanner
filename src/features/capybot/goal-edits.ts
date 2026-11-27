@@ -1,14 +1,19 @@
 import { z } from "zod";
-import { goalInputSchema, projectInputSchema, sessionInputSchema } from "../goals/schemas.ts";
+import {
+  goalInputSchema,
+  projectInputSchema,
+  sessionInputSchema,
+  sessionUpdateSchema,
+  type Difficulty,
+} from "../goals/schemas.ts";
 
 export type GoalEdit =
-  | { action: "create_goal"; title: string; priority: number; description?: string; dueDate?: string }
+  | { action: "create_goal"; title: string; description?: string; dueDate?: string }
   | {
       action: "update_goal";
       goalId: number;
       title?: string;
       description?: string;
-      priority?: number;
       dueDate?: string;
     }
   | { action: "create_project"; goalId: number; title: string; url?: string }
@@ -20,19 +25,29 @@ export type GoalEdit =
       dueDate?: string;
       url?: string;
       parentSessionId?: number;
+      difficulty: Difficulty;
     }
-  | { action: "update_session"; sessionId: number; title?: string; dueDate?: string; url?: string };
+  | {
+      action: "update_session";
+      sessionId: number;
+      title?: string;
+      dueDate?: string;
+      url?: string;
+      difficulty?: Difficulty;
+    };
 
 export type GoalEditResult = { ok: true; edit: GoalEdit } | { ok: false; error: string };
 
 const id = z.coerce.number().int().positive();
 
-// Field rules come from the form schemas, so link, date, priority, and length
-// validation is identical to what the forms enforce. `.optional()` is applied
-// per action, which is what keeps `priority` required on `create_goal`.
+// Field rules come from the form schemas, so link, date, and length validation
+// is identical to what the forms enforce. `.optional()` is applied per action,
+// which is what keeps `title` required on `create_goal`. The Session update
+// schema is separate so `difficulty` carries no default on the update path.
 const goalField = goalInputSchema.shape;
 const projectField = projectInputSchema.shape;
 const sessionField = sessionInputSchema.shape;
+const sessionUpdateField = sessionUpdateSchema.shape;
 
 /**
  * Per action: only that action's own fields, so an id belonging to a different
@@ -44,7 +59,6 @@ const ACTIONS = {
   create_goal: {
     schema: z.object({
       title: goalField.title,
-      priority: goalField.priority,
       description: goalField.description.optional(),
       dueDate: goalField.dueDate.optional(),
     }),
@@ -54,7 +68,6 @@ const ACTIONS = {
       goalId: id,
       title: goalField.title.optional(),
       description: goalField.description.optional(),
-      priority: goalField.priority.optional(),
       dueDate: goalField.dueDate.optional(),
     }),
   },
@@ -79,14 +92,16 @@ const ACTIONS = {
       dueDate: sessionField.dueDate.optional(),
       url: sessionField.url,
       parentSessionId: id.optional(),
+      difficulty: sessionField.difficulty,
     }),
   },
   update_session: {
     schema: z.object({
       sessionId: id,
-      title: sessionField.title.optional(),
-      dueDate: sessionField.dueDate.optional(),
-      url: sessionField.url,
+      title: sessionUpdateField.title.optional(),
+      dueDate: sessionUpdateField.dueDate.optional(),
+      url: sessionUpdateField.url,
+      difficulty: sessionUpdateField.difficulty,
     }),
   },
 } as const;
@@ -95,9 +110,9 @@ type ActionName = keyof typeof ACTIONS;
 
 /** Fields an update may change, beyond its id. At least one must be present. */
 const EDITABLE: Partial<Record<ActionName, string[]>> = {
-  update_goal: ["title", "description", "priority", "dueDate"],
+  update_goal: ["title", "description", "dueDate"],
   update_project: ["title", "url"],
-  update_session: ["title", "dueDate", "url"],
+  update_session: ["title", "dueDate", "url", "difficulty"],
 };
 
 function isAction(value: unknown): value is ActionName {

@@ -139,7 +139,11 @@ export const WRITE_TOOLS: ToolDefinition[] = [
           },
           title: { type: "string", description: "Tên Goal, Project hoặc Session" },
           description: { type: "string", description: "Mô tả Goal" },
-          priority: { type: "integer", description: "1 (cao nhất), 2 hoặc 3 — do người dùng chọn" },
+          difficulty: {
+            type: "string",
+            enum: ["easy", "medium", "hard"],
+            description: "Mức độ khó của Session; mặc định medium, chỉ đổi khi người dùng nói rõ",
+          },
           dueDate: { type: "string", description: "Ngày đến hạn dạng YYYY-MM-DD, hoặc chuỗi rỗng để xoá" },
           url: { type: "string", description: "Link http:// hoặc https://, hoặc chuỗi rỗng để xoá" },
         },

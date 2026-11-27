@@ -13,6 +13,7 @@ import {
   updateSession,
 } from "@/features/goals/service";
 import { loadGoalTree, type GoalView, type SessionView } from "@/features/goals/queries";
+import type { Difficulty } from "@/features/goals/schemas";
 import { logExtraTask } from "@/features/daily-plans/service";
 import { addPlanItem, movePlanItem, removePlanItem } from "@/features/weekly-plans/service";
 import { isWriteTool } from "./tool-catalog";
@@ -58,7 +59,7 @@ async function plannerContext(today: string) {
         title: item.title,
         goal: item.goalTitle,
         project: item.projectTitle,
-        priority: item.goalPriority,
+        difficulty: item.difficulty,
         dueDate: item.dueDate,
         status: item.status,
         plannedDate: item.plannedDate,
@@ -73,7 +74,7 @@ async function plannerContext(today: string) {
         sessionId: item.sessionId,
         title: item.title,
         goal: item.goalTitle,
-        priority: item.goalPriority,
+        difficulty: item.difficulty,
         dueDate: item.dueDate,
         plannedDate: item.plannedDate,
         status: item.isComplete ? "completed" : "open",
@@ -112,6 +113,7 @@ function toToolTree(goals: GoalView[]) {
     url: string | null;
     status: "open" | "completed";
     dueDate: string | null;
+    difficulty: Difficulty;
     subtasks: ToolSession[];
   }
 
@@ -124,6 +126,7 @@ function toToolTree(goals: GoalView[]) {
     url: session.url,
     status: session.status,
     dueDate: session.dueDate,
+    difficulty: session.difficulty,
     subtasks: session.subtasks.map(toSession),
   });
 
@@ -131,7 +134,6 @@ function toToolTree(goals: GoalView[]) {
     goalId: goal.id,
     title: goal.title,
     description: goal.description,
-    priority: goal.priority,
     dueDate: goal.dueDate,
     projects: goal.projects.map((project) => ({
       projectId: project.id,
@@ -174,7 +176,7 @@ export async function runTool(
           sessionId: item.sessionId,
           title: item.title,
           goal: item.goalTitle,
-          priority: item.goalPriority,
+          difficulty: item.difficulty,
           status: item.status,
           plannedDate: item.plannedDate,
         })),
@@ -233,7 +235,6 @@ export async function runTool(
           case "create_goal": {
             const goalId = await createGoal({
               title: edit.title,
-              priority: edit.priority,
               description: edit.description ?? "",
               dueDate: edit.dueDate ?? "",
             });
@@ -266,6 +267,7 @@ export async function runTool(
               parentSessionId: edit.parentSessionId ?? "",
               dueDate: edit.dueDate ?? "",
               url: edit.url ?? "",
+              difficulty: edit.difficulty,
             });
             return JSON.stringify({ ok: true, sessionId });
           }
