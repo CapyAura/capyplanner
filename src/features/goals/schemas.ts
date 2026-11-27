@@ -20,8 +20,6 @@ const url = z.union([
 export const goalInputSchema = z.object({
   title,
   description: z.string().trim().max(2000, "Keep the description under 2000 characters"),
-  /** 1 (highest) .. 3 */
-  priority: z.coerce.number().int().min(1, "Priority must be 1, 2, or 3").max(3, "Priority must be 1, 2, or 3"),
   dueDate,
 });
 
@@ -31,6 +29,15 @@ export const projectInputSchema = z.object({
   url: url.optional(),
 });
 
+export const DIFFICULTIES = ["easy", "medium", "hard"] as const;
+export type Difficulty = (typeof DIFFICULTIES)[number];
+
+export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
+  easy: "Easy",
+  medium: "Medium",
+  hard: "Hard",
+};
+
 export const sessionInputSchema = z.object({
   projectId: id,
   /** Set only when the Session is a Subtask. */
@@ -38,20 +45,21 @@ export const sessionInputSchema = z.object({
   title,
   dueDate,
   url: url.optional(),
+  difficulty: z.enum(DIFFICULTIES).default("medium"),
+});
+
+/** An update must not default difficulty, or a rename would reset it. */
+export const sessionUpdateSchema = z.object({
+  title,
+  dueDate,
+  url: url.optional(),
+  difficulty: z.enum(DIFFICULTIES).optional(),
 });
 
 export type GoalInput = z.infer<typeof goalInputSchema>;
 export type ProjectInput = z.infer<typeof projectInputSchema>;
 export type SessionInput = z.infer<typeof sessionInputSchema>;
-
-export const PRIORITIES = [1, 2, 3] as const;
-export type Priority = (typeof PRIORITIES)[number];
-
-export const PRIORITY_LABELS: Record<Priority, string> = {
-  1: "Priority 1 (Highest)",
-  2: "Priority 2",
-  3: "Priority 3",
-};
+export type SessionUpdateInput = z.infer<typeof sessionUpdateSchema>;
 
 export function emptyToNull(value: string): string | null {
   return value === "" ? null : value;

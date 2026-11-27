@@ -1,35 +1,48 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { goalInputSchema, projectInputSchema, sessionInputSchema, PRIORITIES } from "./schemas.ts";
+import {
+  goalInputSchema,
+  projectInputSchema,
+  sessionInputSchema,
+  sessionUpdateSchema,
+} from "./schemas.ts";
 
-test("accepts priority 1..3 and trims the title", () => {
-  for (const priority of PRIORITIES) {
-    const result = goalInputSchema.safeParse({
-      title: "  Ship the MVP  ",
-      description: "",
-      priority: String(priority),
-      dueDate: "",
-    });
-    assert.equal(result.success, true);
-    assert.equal(result.data?.title, "Ship the MVP");
-    assert.equal(result.data?.priority, priority);
-  }
+test("accepts a Goal input and trims the title", () => {
+  const result = goalInputSchema.safeParse({
+    title: "  Ship the MVP  ",
+    description: "  the whole thing  ",
+    dueDate: "2026-12-01",
+  });
+  assert.equal(result.success, true);
+  assert.equal(result.data?.title, "Ship the MVP");
+  assert.equal(result.data?.description, "the whole thing");
 });
 
-test("rejects an out-of-range priority", () => {
-  for (const priority of ["0", "4", "1.5", "high", ""]) {
+test("defaults a Session difficulty to medium and rejects an unknown one", () => {
+  const defaults = sessionInputSchema.parse({ projectId: "2", title: "S", dueDate: "" });
+  assert.equal(defaults.difficulty, "medium");
+  for (const difficulty of ["extreme", "", "HARD"]) {
     assert.equal(
-      goalInputSchema.safeParse({ title: "x", description: "", priority, dueDate: "" }).success,
+      sessionInputSchema.safeParse({ projectId: "2", title: "S", dueDate: "", difficulty }).success,
       false,
-      `priority ${JSON.stringify(priority)} should be rejected`,
+      `difficulty ${JSON.stringify(difficulty)} should be rejected`,
     );
   }
+  assert.equal(
+    sessionInputSchema.parse({ projectId: "2", title: "S", dueDate: "", difficulty: "hard" }).difficulty,
+    "hard",
+  );
+});
+
+test("a Session update leaves an omitted difficulty undefined", () => {
+  assert.equal(sessionUpdateSchema.parse({ title: "x", dueDate: "" }).difficulty, undefined);
+  assert.equal(sessionUpdateSchema.parse({ title: "x", dueDate: "", difficulty: "hard" }).difficulty, "hard");
 });
 
 test("rejects a blank title and a malformed due date", () => {
-  assert.equal(goalInputSchema.safeParse({ title: "   ", description: "", priority: "2", dueDate: "" }).success, false);
-  assert.equal(goalInputSchema.safeParse({ title: "x", description: "", priority: "2", dueDate: "2026-13-01" }).success, false);
-  assert.equal(goalInputSchema.safeParse({ title: "x", description: "", priority: "2", dueDate: "2026-02-30" }).success, false);
+  assert.equal(goalInputSchema.safeParse({ title: "   ", description: "", dueDate: "" }).success, false);
+  assert.equal(goalInputSchema.safeParse({ title: "x", description: "", dueDate: "2026-13-01" }).success, false);
+  assert.equal(goalInputSchema.safeParse({ title: "x", description: "", dueDate: "2026-02-30" }).success, false);
 });
 
 test("project and session inputs require a positive parent id", () => {
