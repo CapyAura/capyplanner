@@ -15,9 +15,9 @@ CapyPlanner helps one person organize goals, plan work by week, choose what to d
 
 The product hierarchy is `Goal → Project → Session`, and a Session may contain Subtasks:
 
-- **Goal:** a long-term objective with user-set priority `1` (highest), `2`, or `3`.
+- **Goal:** a long-term objective.
 - **Project:** a group of work under a Goal.
-- **Session:** the smallest actionable task, shown with one shared checkbox/status.
+- **Session:** the smallest actionable task, shown with one shared checkbox/status and an optional difficulty of `easy`, `medium`, or `hard` (default `medium`).
 - **Subtask:** another Session, stored under a parent Session. Any Session may hold Subtasks, at any depth; each one carries the same fields, shared status, and `completed_at` as a top-level Session. It belongs to its parent's Project and counts in Weekly Plans and statistics exactly like any other Session.
 
 A Project and a Session may each carry one optional external link. When set, the title opens the link in a new tab; the Session's checkbox remains the only completion control. Only `http(s)` links are stored.
@@ -62,13 +62,13 @@ There is no background nightly job. On PLAN, the user presses **Plan Tomorrow**.
 Ranking, in order:
 
 1. Sessions with due dates before Sessions without due dates; among dated Sessions, the earlier date ranks first, including overdue dates.
-2. Higher parent Goal priority (`1`, then `2`, then `3`).
+2. Session difficulty: `hard`, then `medium`, then `easy`.
 3. Earlier currently confirmed `planned_date` in the Weekly Plan.
 4. Earlier position in the user's original Session list.
 
 Do not invent deadlines or use LLM output to decide ranking. CapyBot may explain the application-provided ranking.
 
-The draft shows each Session's title, Goal/Project, due date (if any), Goal priority, current planned date, and concise selection reason. Users may remove a suggestion or regenerate the list. Do not build arbitrary drag-to-reorder controls.
+The draft shows each Session's title, Goal/Project, due date (if any), difficulty, current planned date, and concise selection reason. Users may remove a suggestion or regenerate the list. Do not build arbitrary drag-to-reorder controls.
 
 ### Confirm and activate backups
 
@@ -105,9 +105,9 @@ MVP entities:
 
 | Entity | Purpose |
 |---|---|
-| Goal | Long-term objective and priority 1–3 |
+| Goal | Long-term objective |
 | Project | Group under a Goal, optional external link |
-| Session | Actionable task, shared status, optional due date, optional external link, actual `completed_at` |
+| Session | Actionable task, shared status, optional due date, difficulty `easy`/`medium`/`hard` (default `medium`), optional external link, actual `completed_at` |
 | WeeklyPlan | One official plan for a Monday–Sunday week; open/closed state and close timestamp |
 | WeeklyPlanItem | Session membership in a week, current confirmed `planned_date`, date-change history, and immutable final planned/completion values after close |
 | DailyPlan | Draft for tomorrow and its draft/confirmed state |
@@ -142,18 +142,18 @@ Show Current Streak and Longest Streak from consecutive local calendar dates wit
 
 ## 7. Other MVP scope
 
-Included: four navigation sections; nested checklists; Goal priority; due dates; weekly plans; Plan Tomorrow drafts; primary/backup activation; extra completed-task logging; the statistics defined above; floating CapyBot.
+Included: four navigation sections; nested checklists; Session difficulty; due dates; weekly plans; Plan Tomorrow drafts; primary/backup activation; extra completed-task logging; the statistics defined above; floating CapyBot.
 
 Excluded: Google Calendar, Focus Blocks, calendar OAuth/APIs, Free Time, Available Time, Estimated Effort, Scheduled Time, capacity/buffer/duration-fit calculations, dependency management, Review Scheduling, AI-created Weekly Plans, multi-user collaboration, integrations with other planning tools, Output Classification, hours-based or composite productivity scores.
 
 ## 8. Acceptance criteria
 
 1. The application has `PLAN`, `GOAL`, `STATS`, and `WEEKS`; CapyBot opens as a floating panel without leaving the current page.
-2. GOAL supports `Goal → Project → Session`, Goal priority 1–3, due dates, and one shared completion status.
+2. GOAL supports `Goal → Project → Session`, Session difficulty `easy`/`medium`/`hard` (default `medium`), due dates, and one shared completion status.
 3. PLAN presents All Days and Focus Day views of the same Weekly Plan; mode switching does not change assignments.
 4. A user can create one official Weekly Plan per week, assign Sessions to days, and confirm a move between days.
 5. `Plan Tomorrow` uses every unfinished Session in the confirmed Weekly Plan covering tomorrow, not just Sessions already assigned to tomorrow. If no confirmed plan covers tomorrow, the app asks the user to create it.
-6. Candidate ranking follows due date, Goal priority, current planned date, then original list order; the same input yields the same order.
+6. Candidate ranking follows due date, Session difficulty (`hard` before `medium` before `easy`), current planned date, then original list order; the same input yields the same order.
 7. Draft contains up to three Primary and three Backup Sessions, with no invented or duplicate Sessions. An existing unconfirmed draft for tomorrow is refreshed rather than duplicated.
 8. Only user confirmation changes Session planned dates. Backups unlock after all selected Primary Sessions are complete; activating backups requires confirmation.
 9. Backups already count as Weekly Plan memberships. They enter tomorrow's planned-day statistics only after activation is confirmed.
