@@ -9,6 +9,7 @@ import {
   weeklyPlanItems,
   weeklyPlans,
 } from "@db/schema";
+import type { Difficulty } from "../goals/schemas";
 
 export interface WeeklyPlanItemView {
   itemId: number;
@@ -16,7 +17,7 @@ export interface WeeklyPlanItemView {
   title: string;
   goalTitle: string;
   projectTitle: string;
-  goalPriority: number;
+  difficulty: Difficulty;
   dueDate: string | null;
   status: "open" | "completed";
   plannedDate: string;
@@ -33,7 +34,7 @@ export interface PlanCandidateView {
   title: string;
   goalTitle: string;
   projectTitle: string;
-  goalPriority: number;
+  difficulty: Difficulty;
   dueDate: string | null;
 }
 
@@ -64,8 +65,8 @@ export async function loadWeeklyPlan(
       sessionId: sessions.id,
       title: sessions.title,
       goalTitle: goals.title,
-      goalPriority: goals.priority,
       projectTitle: projects.title,
+      difficulty: sessions.difficulty,
       dueDate: sessions.dueDate,
       status: sessions.status,
       plannedDate: weeklyPlanItems.plannedDate,
@@ -95,7 +96,8 @@ export async function loadWeeklyPlan(
       title: row.title,
       goalTitle: row.goalTitle,
       projectTitle: row.projectTitle,
-      goalPriority: row.goalPriority,
+      // varchar column; the check constraint keeps it in the union.
+      difficulty: row.difficulty as Difficulty,
       dueDate: row.dueDate,
       status: row.status === "completed" ? "completed" : "open",
       plannedDate: row.plannedDate,
@@ -121,16 +123,17 @@ async function loadCandidates(planId: number): Promise<PlanCandidateView[]> {
       title: sessions.title,
       goalTitle: goals.title,
       projectTitle: projects.title,
-      goalPriority: goals.priority,
+      difficulty: sessions.difficulty,
       dueDate: sessions.dueDate,
     })
     .from(sessions)
     .innerJoin(projects, eq(sessions.projectId, projects.id))
     .innerJoin(goals, eq(projects.goalId, goals.id))
     .where(eq(sessions.status, "open"))
-    .orderBy(asc(goals.priority), asc(projects.position), asc(sessions.position), asc(sessions.id));
+    .orderBy(asc(projects.position), asc(sessions.position), asc(sessions.id));
 
-  return rows.filter((row) => !taken.has(row.id));
+  // varchar column; the check constraint keeps it in the union.
+  return rows.filter((row) => !taken.has(row.id)) as PlanCandidateView[];
 }
 
 async function loadDateChanges(itemIds: number[]) {
