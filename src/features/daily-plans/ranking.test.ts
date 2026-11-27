@@ -4,7 +4,7 @@ import { rankCandidates, selectionReason, splitDraft, type RankCandidate } from 
 
 const candidate = (overrides: Partial<RankCandidate> & { sessionId: number }): RankCandidate => ({
   dueDate: null,
-  goalPriority: 2,
+  difficulty: "medium",
   plannedDate: "2026-11-18",
   position: 0,
   ...overrides,
@@ -34,17 +34,17 @@ test("an overdue date ranks first, ahead of a later due date", () => {
   );
 });
 
-test("Goal priority breaks due-date ties, then planned date, then list order", () => {
+test("difficulty breaks due-date ties, then planned date, then list order", () => {
   const ranked = rankCandidates([
-    candidate({ sessionId: 1, goalPriority: 3, plannedDate: "2026-11-16" }),
-    candidate({ sessionId: 2, goalPriority: 1, plannedDate: "2026-11-20" }),
-    candidate({ sessionId: 3, goalPriority: 1, plannedDate: "2026-11-17" }),
-    candidate({ sessionId: 4, goalPriority: 1, plannedDate: "2026-11-17", position: 5 }),
-    candidate({ sessionId: 5, goalPriority: 1, plannedDate: "2026-11-17", position: 2 }),
+    candidate({ sessionId: 1, difficulty: "medium", plannedDate: "2026-11-18" }),
+    candidate({ sessionId: 2, difficulty: "hard", plannedDate: "2026-11-20" }),
+    candidate({ sessionId: 3, difficulty: "hard", plannedDate: "2026-11-18" }),
+    candidate({ sessionId: 4, difficulty: "easy", plannedDate: "2026-11-17" }),
+    candidate({ sessionId: 5, difficulty: "medium", plannedDate: "2026-11-18" }),
   ]);
   assert.deepEqual(
     ranked.map((row) => row.sessionId),
-    [3, 5, 4, 2, 1],
+    [3, 2, 1, 5, 4],
   );
 });
 
@@ -52,7 +52,7 @@ test("ranking is deterministic regardless of input order", () => {
   const rows = [
     candidate({ sessionId: 1, dueDate: "2026-11-20" }),
     candidate({ sessionId: 2 }),
-    candidate({ sessionId: 3, goalPriority: 1 }),
+    candidate({ sessionId: 3, difficulty: "hard" }),
     candidate({ sessionId: 4, plannedDate: "2026-11-16" }),
   ];
   const forward = rankCandidates(rows).map((row) => row.sessionId);
@@ -87,6 +87,6 @@ test("selection reasons name the rule that applied", () => {
     selectionReason(candidate({ sessionId: 1, dueDate: "2026-11-24" }), "2026-11-21"),
     "Due 24 Nov",
   );
-  assert.equal(selectionReason(candidate({ sessionId: 1, goalPriority: 1 }), "2026-11-21"), "Highest Goal priority");
+  assert.equal(selectionReason(candidate({ sessionId: 1, difficulty: "hard" }), "2026-11-21"), "Hard task");
   assert.equal(selectionReason(candidate({ sessionId: 1 }), "2026-11-21"), "Planned for 18 Nov");
 });

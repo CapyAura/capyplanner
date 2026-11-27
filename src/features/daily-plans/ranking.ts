@@ -1,12 +1,13 @@
 // Relative with an explicit extension so `node --test` can load this module
 // directly, without the bundler that understands the `@/` alias.
 import { formatDayMonth } from "../../lib/dates/calendar.ts";
+import type { Difficulty } from "../goals/schemas.ts";
 
 /** The fields SDD §3 ranks on, in priority order. */
 export interface RankCandidate {
   sessionId: number;
   dueDate: string | null;
-  goalPriority: number;
+  difficulty: Difficulty;
   plannedDate: string;
   position: number;
 }
@@ -14,10 +15,13 @@ export interface RankCandidate {
 export const PRIMARY_LIMIT = 3;
 export const BACKUP_LIMIT = 3;
 
+/** Harder work goes earlier in the day. */
+export const DIFFICULTY_RANK: Record<Difficulty, number> = { hard: 0, medium: 1, easy: 2 };
+
 /**
- * SDD §3 ranking: dated before undated (overdue first), then Goal priority
- * (`1` highest), then the currently confirmed planned date, then the user's
- * original list order. `sessionId` only makes full ties deterministic.
+ * SDD §3 ranking: dated before undated (overdue first), then difficulty
+ * (hard, medium, easy), then the currently confirmed planned date, then the
+ * user's original list order. `sessionId` only makes full ties deterministic.
  */
 export function compareCandidates(a: RankCandidate, b: RankCandidate): number {
   if (a.dueDate !== b.dueDate) {
@@ -25,7 +29,8 @@ export function compareCandidates(a: RankCandidate, b: RankCandidate): number {
     if (b.dueDate === null) return -1;
     return a.dueDate < b.dueDate ? -1 : 1;
   }
-  if (a.goalPriority !== b.goalPriority) return a.goalPriority - b.goalPriority;
+  const byDifficulty = DIFFICULTY_RANK[a.difficulty] - DIFFICULTY_RANK[b.difficulty];
+  if (byDifficulty !== 0) return byDifficulty;
   if (a.plannedDate !== b.plannedDate) return a.plannedDate < b.plannedDate ? -1 : 1;
   if (a.position !== b.position) return a.position - b.position;
   return a.sessionId - b.sessionId;
@@ -51,6 +56,6 @@ export function selectionReason(candidate: RankCandidate, today: string): string
       ? `Overdue since ${formatDayMonth(candidate.dueDate)}`
       : `Due ${formatDayMonth(candidate.dueDate)}`;
   }
-  if (candidate.goalPriority === 1) return "Highest Goal priority";
+  if (candidate.difficulty === "hard") return "Hard task";
   return `Planned for ${formatDayMonth(candidate.plannedDate)}`;
 }
