@@ -28,6 +28,24 @@ test("create_project rejects a javascript: link", () => {
   );
 });
 
+test("create_project accepts a description", () => {
+  assert.deepEqual(ok({ action: "create_project", goalId: 1, title: "P", description: "Mô tả" }), {
+    action: "create_project",
+    goalId: 1,
+    title: "P",
+    description: "Mô tả",
+  });
+});
+
+test("update_project leaves an omitted description undefined", () => {
+  // Sending a default here would wipe the stored description on every rename.
+  assert.deepEqual(ok({ action: "update_project", projectId: 5, title: "Đổi tên" }), {
+    action: "update_project",
+    projectId: 5,
+    title: "Đổi tên",
+  });
+});
+
 test("update_* need an id and accept a single field", () => {
   const edit = ok({ action: "update_goal", goalId: 4, dueDate: "2026-12-01" });
   assert.deepEqual(edit, { action: "update_goal", goalId: 4, dueDate: "2026-12-01" });

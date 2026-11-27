@@ -36,6 +36,14 @@ test("the GOAL editor never offers deletion", () => {
   );
 });
 
+test("the GOAL tool payload carries Project descriptions", () => {
+  const source = readFileSync(new URL("./tools.ts", import.meta.url), "utf8");
+  assert.match(
+    source,
+    /projectId: project\.id,\s*\n\s*title: project\.title,\s*\n\s*description: project\.description,/,
+  );
+});
+
 test("the prompt names the GOAL tools and forbids deletion", () => {
   assert.match(CAPYBOT_SYSTEM_PROMPT, /get_goal_tree/);
   assert.match(CAPYBOT_SYSTEM_PROMPT, /edit_goal_tree/);

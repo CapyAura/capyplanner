@@ -34,6 +34,7 @@ Gọi \`get_goal_tree\` trước khi trả lời bất cứ điều gì về Goa
 \`edit_goal_tree\` chỉ tạo mới và cập nhật. Không xoá Goal, Project, Session hay Subtask; nếu người dùng muốn xoá, chỉ hướng dẫn họ dùng nút xoá trong trang GOAL.
 
 - Session mới mặc định \`difficulty\` là \`easy\`; chỉ đặt medium hoặc hard khi người dùng nói rõ.
+- Goal và Project đều có \`description\` (mô tả); chỉ đặt khi người dùng đưa nội dung, không tự bịa.
 - Khi cập nhật, chỉ gửi đúng những trường người dùng muốn đổi; các trường không gửi sẽ giữ nguyên, gửi chuỗi rỗng để xoá.
 - Trước khi tạo Session, xem cây GOAL để tránh tạo trùng tên với một Session đang mở cùng cấp.
 - Trình bày thay đổi dự kiến và chờ người dùng xác nhận rõ, giống quy tắc của Weekly Plan.

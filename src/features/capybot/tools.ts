@@ -138,6 +138,7 @@ function toToolTree(goals: GoalView[]) {
     projects: goal.projects.map((project) => ({
       projectId: project.id,
       title: project.title,
+      description: project.description,
       url: project.url,
       sessions: project.sessions.map(toSession),
     })),
@@ -250,6 +251,7 @@ export async function runTool(
             const projectId = await createProject({
               goalId: edit.goalId,
               title: edit.title,
+              description: edit.description ?? "",
               url: edit.url ?? "",
             });
             return JSON.stringify({ ok: true, projectId });

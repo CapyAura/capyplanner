@@ -16,8 +16,8 @@ export type GoalEdit =
       description?: string;
       dueDate?: string;
     }
-  | { action: "create_project"; goalId: number; title: string; url?: string }
-  | { action: "update_project"; projectId: number; title?: string; url?: string }
+  | { action: "create_project"; goalId: number; title: string; description?: string; url?: string }
+  | { action: "update_project"; projectId: number; title?: string; description?: string; url?: string }
   | {
       action: "create_session";
       projectId: number;
@@ -75,6 +75,7 @@ const ACTIONS = {
     schema: z.object({
       goalId: id,
       title: projectField.title,
+      description: projectField.description.optional(),
       url: projectField.url,
     }),
   },
@@ -82,6 +83,7 @@ const ACTIONS = {
     schema: z.object({
       projectId: id,
       title: projectField.title.optional(),
+      description: projectField.description.optional(),
       url: projectField.url,
     }),
   },
@@ -111,7 +113,7 @@ type ActionName = keyof typeof ACTIONS;
 /** Fields an update may change, beyond its id. At least one must be present. */
 const EDITABLE: Partial<Record<ActionName, string[]>> = {
   update_goal: ["title", "description", "dueDate"],
-  update_project: ["title", "url"],
+  update_project: ["title", "description", "url"],
   update_session: ["title", "dueDate", "url", "difficulty"],
 };
 

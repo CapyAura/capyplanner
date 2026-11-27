@@ -138,7 +138,7 @@ export const WRITE_TOOLS: ToolDefinition[] = [
             description: "Chỉ khi tạo Subtask: sessionId của Session cha",
           },
           title: { type: "string", description: "Tên Goal, Project hoặc Session" },
-          description: { type: "string", description: "Mô tả Goal" },
+          description: { type: "string", description: "Mô tả Goal hoặc Project" },
           difficulty: {
             type: "string",
             enum: ["easy", "medium", "hard"],
