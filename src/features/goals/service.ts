@@ -92,6 +92,7 @@ export async function createProject(input: ProjectInput): Promise<number> {
     .values({
       goalId: input.goalId,
       title: input.title,
+      description: emptyOrNull(input.description),
       url: emptyOrNull(input.url ?? ""),
       position: await nextPosition(projects, eq(projects.goalId, input.goalId)),
     })
@@ -106,7 +107,7 @@ export async function updateProject(
 ): Promise<GoalEditEcho | null> {
   const rows = await db
     .update(projects)
-    .set(buildUpdate(patch, ["url"]))
+    .set(buildUpdate(patch, ["url", "description"]))
     .where(eq(projects.id, id))
     .returning({ id: projects.id, title: projects.title });
 

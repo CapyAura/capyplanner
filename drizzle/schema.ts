@@ -41,6 +41,7 @@ export const projects = pgTable(
       .notNull()
       .references(() => goals.id, { onDelete: "cascade" }),
     title: text("title").notNull(),
+    description: text("description"),
     /** Optional external link; when set, the Project title opens it in a new tab. */
     url: text("url"),
     position: integer("position").notNull().default(0),

@@ -46,10 +46,22 @@ test("rejects a blank title and a malformed due date", () => {
 });
 
 test("project and session inputs require a positive parent id", () => {
-  assert.equal(projectInputSchema.safeParse({ goalId: "3", title: "P" }).success, true);
-  assert.equal(projectInputSchema.safeParse({ goalId: "0", title: "P" }).success, false);
+  assert.equal(projectInputSchema.safeParse({ goalId: "3", title: "P", description: "" }).success, true);
+  assert.equal(projectInputSchema.safeParse({ goalId: "0", title: "P", description: "" }).success, false);
   assert.equal(sessionInputSchema.safeParse({ projectId: "abc", title: "S", dueDate: "" }).success, false);
   assert.equal(sessionInputSchema.safeParse({ projectId: "2", title: "S", dueDate: "2026-01-05" }).success, true);
+});
+
+test("a Project accepts a description and trims it", () => {
+  const parsed = projectInputSchema.parse({ goalId: "3", title: "P", description: "  what it covers  " });
+  assert.equal(parsed.description, "what it covers");
+});
+
+test("a Project rejects a description over 2000 characters", () => {
+  assert.equal(
+    projectInputSchema.safeParse({ goalId: "3", title: "P", description: "x".repeat(2001) }).success,
+    false,
+  );
 });
 
 test("a Session accepts an http(s) link, an empty link, or none at all", () => {

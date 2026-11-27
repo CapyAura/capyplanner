@@ -26,6 +26,7 @@ export const goalInputSchema = z.object({
 export const projectInputSchema = z.object({
   goalId: id,
   title,
+  description: z.string().trim().max(2000, "Keep the description under 2000 characters"),
   url: url.optional(),
 });
 

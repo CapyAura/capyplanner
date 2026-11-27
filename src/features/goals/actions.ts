@@ -73,6 +73,7 @@ export async function createProjectAction(prev: FormState, formData: FormData): 
   const parsed = projectInputSchema.safeParse({
     goalId: formData.get("goalId") ?? "",
     title: formData.get("title") ?? "",
+    description: formData.get("description") ?? "",
     url: formData.get("url") ?? "",
   });
   if (!parsed.success) return fail(prev, firstIssue(parsed.error));
@@ -89,6 +90,7 @@ export async function updateProjectAction(prev: FormState, formData: FormData): 
 
   const parsed = projectInputSchema.omit({ goalId: true }).safeParse({
     title: formData.get("title") ?? "",
+    description: formData.get("description") ?? "",
     url: formData.get("url") ?? "",
   });
   if (!parsed.success) return fail(prev, firstIssue(parsed.error));

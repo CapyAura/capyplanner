@@ -23,6 +23,7 @@ export interface ProjectView {
   id: number;
   goalId: number;
   title: string;
+  description: string | null;
   url: string | null;
   sessions: SessionView[];
 }
@@ -90,6 +91,7 @@ export async function loadGoalTree(): Promise<GoalView[]> {
       id: project.id,
       goalId: project.goalId,
       title: project.title,
+      description: project.description,
       url: project.url,
       sessions: sessionsByProject.get(project.id) ?? [],
     });
