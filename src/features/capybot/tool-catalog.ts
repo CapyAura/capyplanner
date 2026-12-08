@@ -30,7 +30,7 @@ export const READ_TOOLS: ToolDefinition[] = [
     function: {
       name: "get_goal_tree",
       description:
-        "Đọc toàn bộ cây GOAL: Goal → Project → Session/Subtask, kèm goalId, projectId, sessionId. Gọi trước khi trả lời câu hỏi về GOAL và luôn gọi trước khi sửa, để lấy đúng id.",
+        "Đọc toàn bộ cây GOAL: Goal → Project → Session/Subtask, kèm goalId, projectId, sessionId. Mỗi Project có `sessions` (đang mở và vừa xong trong tuần này) và `completedSessions` (đã xong ở tuần trước, ẩn khỏi bảng GOAL). Gọi trước khi trả lời câu hỏi về GOAL và luôn gọi trước khi sửa, để lấy đúng id.",
       parameters: { type: "object", properties: {}, required: [] },
     },
   },

@@ -141,6 +141,7 @@ function toToolTree(goals: GoalView[]) {
       description: project.description,
       url: project.url,
       sessions: project.sessions.map(toSession),
+      completedSessions: project.archivedSessions.map(toSession),
     })),
   }));
 }
