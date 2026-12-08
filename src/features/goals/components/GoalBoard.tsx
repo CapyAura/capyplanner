@@ -218,12 +218,19 @@ function DeleteAction({
 function Collapsible({
   label,
   children,
+  closeOn,
 }: {
   label: string;
   children: React.ReactNode;
+  /** A save counter; when it advances past zero the section closes. */
+  closeOn?: number;
 }) {
+  const ref = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    if (closeOn) ref.current?.removeAttribute("open");
+  }, [closeOn]);
   return (
-    <details className="group/edit">
+    <details ref={ref} className="group/edit">
       <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.05em] text-ink-muted hover:bg-canvas hover:text-ink">
         <span aria-hidden className="transition-transform group-open/edit:rotate-90">▸</span>
         <span className="hover:underline">{label}</span>
@@ -286,8 +293,8 @@ function EditGoalForm({ goal }: { goal: GoalView }) {
   const [state, formAction] = useActionState(updateGoalAction, EMPTY_FORM_STATE);
 
   return (
-    <Collapsible label="Edit goal">
-      <form action={formAction} className="grid gap-2 md:grid-cols-2">
+    <Collapsible label="Edit goal" closeOn={state.ok}>
+      <form key={state.ok} action={formAction} className="grid gap-2 md:grid-cols-2">
         <input type="hidden" name="id" value={goal.id} />
         <label className="space-y-1 md:col-span-2">
           <span className={labelClass}>Title</span>
@@ -311,8 +318,6 @@ function EditGoalForm({ goal }: { goal: GoalView }) {
 }
 
 function ProjectGroup({ project }: { project: ProjectView }) {
-  const { completed, total } = countSessions(project.sessions);
-
   return (
     <details open className="group/project rounded bg-canvas p-3">
       <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2">
@@ -320,7 +325,7 @@ function ProjectGroup({ project }: { project: ProjectView }) {
         <span aria-hidden className="size-2.5 rounded-full bg-secondary" />
         <TitleLink title={project.title} url={project.url} className="min-w-0 flex-1 truncate text-[14px] font-semibold text-ink hover:underline" />
         <span className="rounded bg-sage-light px-2 py-0.5 font-mono text-[10px] font-semibold text-secondary">
-          {completed}/{total} completed
+          {project.completedCount}/{project.sessionCount} completed
         </span>
       </summary>
 
@@ -340,7 +345,7 @@ function ProjectGroup({ project }: { project: ProjectView }) {
         </div>
 
         {project.sessions.length === 0 ? (
-          <p className="text-[12px] text-ink-muted">No sessions in this project yet.</p>
+          <p className="text-[12px] text-ink-muted">No sessions to show here.</p>
         ) : (
           <ul className="space-y-1">
             {project.sessions.map((session) => (
@@ -349,23 +354,23 @@ function ProjectGroup({ project }: { project: ProjectView }) {
           </ul>
         )}
 
+        {project.archivedSessions.length > 0 ? (
+          <details className="group/done">
+            <summary className="inline-flex cursor-pointer list-none items-center gap-1 font-mono text-[10px] uppercase tracking-[0.05em] text-ink-muted hover:text-ink">
+              <span aria-hidden className="transition-transform group-open/done:rotate-90">▸</span>
+              <span className="hover:underline">Completed ({project.archivedSessions.length})</span>
+            </summary>
+            <ul className="mt-1 space-y-1 opacity-70">
+              {project.archivedSessions.map((session) => (
+                <SessionRow key={session.id} session={session} project={project} />
+              ))}
+            </ul>
+          </details>
+        ) : null}
+
         <NewSessionForm projectId={project.id} />
       </div>
     </details>
-  );
-}
-
-/** Subtasks are ordinary Sessions, so they count in the Project's totals too. */
-function countSessions(sessions: SessionView[]): { completed: number; total: number } {
-  return sessions.reduce(
-    (totals, session) => {
-      const nested = countSessions(session.subtasks);
-      return {
-        completed: totals.completed + (session.status === "completed" ? 1 : 0) + nested.completed,
-        total: totals.total + 1 + nested.total,
-      };
-    },
-    { completed: 0, total: 0 },
   );
 }
 
@@ -373,8 +378,8 @@ function EditProjectForm({ project }: { project: ProjectView }) {
   const [state, formAction] = useActionState(updateProjectAction, EMPTY_FORM_STATE);
 
   return (
-    <Collapsible label="Rename">
-      <form action={formAction} className="flex flex-wrap items-end gap-2">
+    <Collapsible label="Rename" closeOn={state.ok}>
+      <form key={state.ok} action={formAction} className="flex flex-wrap items-end gap-2">
         <input type="hidden" name="id" value={project.id} />
         <label className="min-w-48 space-y-1">
           <span className={labelClass}>Project title</span>
@@ -421,7 +426,7 @@ function SessionRow({ session, project }: { session: SessionView; project: Proje
           }}
           className="size-4 shrink-0 cursor-pointer accent-secondary"
         />
-          <TitleLink title={session.title} url={session.url} className={titleClass} />
+        <TitleLink title={session.title} url={session.url} className={titleClass} />
         <DifficultyDots difficulty={session.difficulty} />
       </div>
       <DueDate date={session.dueDate} />
@@ -429,9 +434,7 @@ function SessionRow({ session, project }: { session: SessionView; project: Proje
         <span className="font-mono text-[10px] font-medium text-secondary">Done</span>
       ) : null}
       <div className="flex items-center gap-1 opacity-60 transition-opacity group-hover:opacity-100">
-        <Collapsible label="Edit">
-          <EditSessionForm session={session} />
-        </Collapsible>
+        <EditSessionForm session={session} />
         <Collapsible label="Add subtask">
           <NewSessionForm projectId={project.id} parentSessionId={session.id} label="New subtask" submitLabel="Add subtask" />
         </Collapsible>
@@ -453,26 +456,28 @@ function EditSessionForm({ session }: { session: SessionView }) {
   const [state, formAction] = useActionState(updateSessionAction, EMPTY_FORM_STATE);
 
   return (
-    <form action={formAction} className="flex flex-wrap items-end gap-2">
-      <input type="hidden" name="id" value={session.id} />
-      <label className="space-y-1">
-        <span className={labelClass}>Session title</span>
-        <input name="title" defaultValue={session.title} className={fieldClass} required maxLength={200} />
-      </label>
-      <label className="space-y-1">
-        <span className={labelClass}>Due date</span>
-        <input type="date" name="dueDate" defaultValue={session.dueDate ?? ""} className={fieldClass} />
-      </label>
-      <label className="min-w-56 space-y-1">
-        <span className={labelClass}>Link (optional)</span>
-        <input type="url" name="url" defaultValue={session.url ?? ""} placeholder="https://" className={fieldClass} maxLength={2000} />
-      </label>
-      <DifficultyField defaultValue={session.difficulty} />
-      <SubmitButton className="rounded bg-primary px-3 py-1.5 text-[12px] font-medium text-white hover:bg-primary-hover">
-        Save
-      </SubmitButton>
-      <ErrorText state={state} />
-    </form>
+    <Collapsible label="Edit" closeOn={state.ok}>
+      <form key={state.ok} action={formAction} className="flex flex-wrap items-end gap-2">
+        <input type="hidden" name="id" value={session.id} />
+        <label className="space-y-1">
+          <span className={labelClass}>Session title</span>
+          <input name="title" defaultValue={session.title} className={fieldClass} required maxLength={200} />
+        </label>
+        <label className="space-y-1">
+          <span className={labelClass}>Due date</span>
+          <input type="date" name="dueDate" defaultValue={session.dueDate ?? ""} className={fieldClass} />
+        </label>
+        <label className="min-w-56 space-y-1">
+          <span className={labelClass}>Link (optional)</span>
+          <input type="url" name="url" defaultValue={session.url ?? ""} placeholder="https://" className={fieldClass} maxLength={2000} />
+        </label>
+        <DifficultyField defaultValue={session.difficulty} />
+        <SubmitButton className="rounded bg-primary px-3 py-1.5 text-[12px] font-medium text-white hover:bg-primary-hover">
+          Save
+        </SubmitButton>
+        <ErrorText state={state} />
+      </form>
+    </Collapsible>
   );
 }
 

@@ -1,7 +1,9 @@
 import { asc } from "drizzle-orm";
 import { db } from "@/lib/db/client";
+import { startOfWeek, todayLocal } from "@/lib/dates/calendar";
 import { goals, projects, sessions } from "@db/schema";
 import type { Difficulty } from "./schemas";
+import { partitionArchived } from "./visibility";
 
 export interface SessionView {
   id: number;
@@ -25,7 +27,13 @@ export interface ProjectView {
   title: string;
   description: string | null;
   url: string | null;
+  /** Visible Sessions: open work plus this week's completions. */
   sessions: SessionView[];
+  /** Sessions completed in an earlier week; shown dimmed in the Completed list. */
+  archivedSessions: SessionView[];
+  /** Every Session under the Project, archived included, Subtasks counted too. */
+  sessionCount: number;
+  completedCount: number;
 }
 
 export interface GoalView {
@@ -38,8 +46,11 @@ export interface GoalView {
   completedCount: number;
 }
 
-/** Goal → Project → Session tree for the GOAL page. */
-export async function loadGoalTree(): Promise<GoalView[]> {
+/**
+ * Goal → Project → Session tree for the GOAL page. Sessions completed in an
+ * earlier week are left out; they stay counted in the goal's totals.
+ */
+export async function loadGoalTree(today: string = todayLocal()): Promise<GoalView[]> {
   const [goalRows, projectRows, sessionRows] = await Promise.all([
     db
       .select()
@@ -85,15 +96,22 @@ export async function loadGoalTree(): Promise<GoalView[]> {
   }
 
   const projectsByGoal = new Map<number, ProjectView[]>();
+  const weekStart = startOfWeek(today);
   for (const project of projectRows) {
     const list = projectsByGoal.get(project.goalId) ?? [];
+    const projectSessions = sessionsByProject.get(project.id) ?? [];
+    const totals = countSessions(projectSessions);
+    const split = partitionArchived(projectSessions, weekStart);
     list.push({
       id: project.id,
       goalId: project.goalId,
       title: project.title,
       description: project.description,
       url: project.url,
-      sessions: sessionsByProject.get(project.id) ?? [],
+      sessions: split.visible,
+      archivedSessions: split.archived,
+      sessionCount: totals.total,
+      completedCount: totals.completed,
     });
     projectsByGoal.set(project.goalId, list);
   }
@@ -113,4 +131,18 @@ export async function loadGoalTree(): Promise<GoalView[]> {
       completedCount: goalSessions.filter((session) => session.status === "completed").length,
     };
   });
+}
+
+/** Subtasks are ordinary Sessions, so they count in the Project's totals too. */
+function countSessions(sessions: SessionView[]): { completed: number; total: number } {
+  return sessions.reduce(
+    (totals, session) => {
+      const nested = countSessions(session.subtasks);
+      return {
+        completed: totals.completed + (session.status === "completed" ? 1 : 0) + nested.completed,
+        total: totals.total + 1 + nested.total,
+      };
+    },
+    { completed: 0, total: 0 },
+  );
 }
