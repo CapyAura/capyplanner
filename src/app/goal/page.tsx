@@ -16,7 +16,7 @@ export default async function GoalPage() {
   );
 
   return (
-    <section className="space-y-4">
+    <section className="mx-auto w-full max-w-[1024px] space-y-4">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-muted">
