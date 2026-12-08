@@ -24,6 +24,8 @@ A Project and a Session may each carry one optional external link. When set, the
 
 Should a stored parent Session be deleted, its Subtasks are deleted with it, subject to the same closed-week protection as any other Session delete.
 
+The GOAL board hides a Session once it was completed in an earlier calendar week (`Asia/Ho_Chi_Minh`), so a ticked task stops cluttering the list from the next week on. Hidden Sessions stay reachable under each Project's collapsed `Completed (n)` list, and are never deleted: Goal and Project counters still include them, closed-week records and statistics are untouched, and a Session completed in the current week stays in the main list. A hidden parent Session that still holds an open Subtask remains in the main list as that Subtask's container.
+
 There is no Monthly Planner module. Users create and maintain Goals, Projects, Sessions, and Weekly Plans. CapyBot reviews a Weekly Plan when asked, but never creates or replaces one.
 
 The MVP runs locally on one machine and has no login/account system. Do not expose it to a network; remote access and authentication are outside scope. The Next.js application handles both the UI and server-side requests; do not add a separate API service, worker, or scheduler. Keep database credentials and the Vilao API key server-side and out of version control.

@@ -49,6 +49,8 @@ A Session may hold Subtasks, and a Subtask may hold its own Subtasks. Depth is n
 
 A module of work maps onto the existing levels: each Module is a **Project**, and each concept inside it is a **Session**. Breakdown beyond that is Subtasks. Every checklist item is a Session and is the only unit counted in Weekly Plans and statistics.
 
+A Session completed in an earlier calendar week leaves the GOAL board's main list and moves into the Project's collapsed `Completed (n)` list; the Goal and Project counters still include it. A Session completed in the current week stays in the main list until that week ends, so a wrong tick can still be undone. A hidden parent that still holds an open Subtask stays in the main list as that Subtask's container.
+
 ## 4. WEEKS
 
 Show one card per official weekly plan, with date range, current/upcoming/ended state, progress, completion count, and an action to open that week's board. Do not show duplicate/remove actions unless their behavior is added to the product specification. A week card opens the same All Days/Focus Day board used by PLAN.
