@@ -10,6 +10,7 @@ import {
   removePlanItemAction,
 } from "../actions";
 import type { PlanCandidateView, WeeklyPlanItemView, WeeklyPlanView } from "../queries";
+import type { SubtaskView } from "../subtasks";
 import { formatDayMonth, weekDates, WEEKDAYS_SHORT } from "@/lib/dates/calendar";
 import { toggleSessionAction } from "@/features/goals/actions";
 import { DifficultyDots } from "@/features/goals/components/DifficultyDots";
@@ -245,6 +246,7 @@ function ItemRow({
   readOnly: boolean;
 }) {
   const [pendingMove, setPendingMove] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState(false);
   const [state, formAction] = useActionState(movePlanItemAction, EMPTY_FORM_STATE);
   const [removeState, removeAction] = useActionState(removePlanItemAction, EMPTY_FORM_STATE);
   const done = item.status === "completed";
@@ -272,9 +274,30 @@ function ItemRow({
           </button>
         </form>
         <div className="min-w-0 flex-1">
-          <p className={`text-[12px] leading-4 ${done ? "text-ink-muted line-through" : "text-ink"}`}>
-            {item.title}
-          </p>
+          {item.subtasks.length > 0 ? (
+            <button
+              type="button"
+              onClick={() => setExpanded((open) => !open)}
+              aria-expanded={expanded}
+              className={`flex w-full items-start gap-1 text-left text-[12px] leading-4 ${
+                done ? "text-ink-muted line-through" : "text-ink hover:underline"
+              }`}
+            >
+              <svg
+                aria-hidden
+                viewBox="0 0 12 12"
+                className={`mt-1 size-2.5 shrink-0 text-ink-secondary ${expanded ? "rotate-90" : ""}`}
+                fill="currentColor"
+              >
+                <path d="M3.5 1.5 9 6l-5.5 4.5z" />
+              </svg>
+              <span className="min-w-0 flex-1">{item.title}</span>
+            </button>
+          ) : (
+            <p className={`text-[12px] leading-4 ${done ? "text-ink-muted line-through" : "text-ink"}`}>
+              {item.title}
+            </p>
+          )}
           <p className="truncate font-mono text-[10px] text-ink-muted">
             {item.goalTitle} / {item.projectTitle}
           </p>
@@ -307,6 +330,13 @@ function ItemRow({
           </form>
         )}
       </div>
+      {expanded && item.subtasks.length > 0 ? (
+        <ul className="mt-1.5 space-y-1 border-l border-border-subtle pl-3">
+          {item.subtasks.map((subtask) => (
+            <SubtaskRow key={subtask.id} subtask={subtask} />
+          ))}
+        </ul>
+      ) : null}
       <ErrorText state={removeState} />
 
       {readOnly ? null : pendingMove ? (
@@ -348,6 +378,35 @@ function ItemRow({
         </select>
       )}
     </div>
+  );
+}
+
+function SubtaskRow({ subtask }: { subtask: SubtaskView }) {
+  const done = subtask.status === "completed";
+  return (
+    <li>
+      <div className="flex items-start gap-1.5">
+        <span
+          aria-hidden
+          className={`mt-px w-2 shrink-0 text-center text-[11px] ${
+            done ? "text-secondary" : "text-border-strong"
+          }`}
+        >
+          {done ? "✓" : "·"}
+        </span>
+        <p className={`text-[11px] leading-4 ${done ? "text-ink-muted line-through" : "text-ink-secondary"}`}>
+          {subtask.title}
+          <span className="sr-only">{done ? " (completed)" : " (open)"}</span>
+        </p>
+      </div>
+      {subtask.subtasks.length > 0 ? (
+        <ul className="mt-1 space-y-1 border-l border-border-subtle pl-3">
+          {subtask.subtasks.map((nested) => (
+            <SubtaskRow key={nested.id} subtask={nested} />
+          ))}
+        </ul>
+      ) : null}
+    </li>
   );
 }
 

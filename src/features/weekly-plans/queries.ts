@@ -10,6 +10,7 @@ import {
   weeklyPlans,
 } from "@db/schema";
 import type { Difficulty } from "../goals/schemas";
+import { subtasksOf, type SubtaskView } from "./subtasks.ts";
 
 export interface WeeklyPlanItemView {
   itemId: number;
@@ -27,6 +28,8 @@ export interface WeeklyPlanItemView {
   finalCompletedAt: string | null;
   /** Confirmed date changes, oldest first. */
   dateChanges: { fromDate: string | null; toDate: string; changedAt: string }[];
+  /** Read-only checklist shown when the row is expanded; each is its own Session. */
+  subtasks: SubtaskView[];
 }
 
 export interface PlanCandidateView {
@@ -81,6 +84,7 @@ export async function loadWeeklyPlan(
     .orderBy(asc(weeklyPlanItems.plannedDate), asc(weeklyPlanItems.position), asc(weeklyPlanItems.id));
 
   const changesByItem = await loadDateChanges(itemRows.map((row) => row.itemId));
+  const subtasksBySession = await loadSubtasks(itemRows.map((row) => row.sessionId));
   const isClosed = plan.status === "closed";
 
   return {
@@ -104,6 +108,7 @@ export async function loadWeeklyPlan(
       finalPlannedDate: row.finalPlannedDate,
       finalCompletedAt: row.finalCompletedAt?.toISOString() ?? null,
       dateChanges: changesByItem.get(row.itemId) ?? [],
+      subtasks: subtasksBySession.get(row.sessionId) ?? [],
     })),
     candidates: isClosed ? [] : await loadCandidates(plan.id),
   };
@@ -134,6 +139,32 @@ async function loadCandidates(planId: number): Promise<PlanCandidateView[]> {
 
   // varchar column; the check constraint keeps it in the union.
   return rows.filter((row) => !taken.has(row.id)) as PlanCandidateView[];
+}
+
+/** Every Session nested under the planned ones, in user order, at any depth. */
+async function loadSubtasks(sessionIds: number[]): Promise<Map<number, SubtaskView[]>> {
+  if (sessionIds.length === 0) return new Map();
+
+  const rows = (
+    await db
+      .select({
+        id: sessions.id,
+        parentSessionId: sessions.parentSessionId,
+        title: sessions.title,
+        status: sessions.status,
+        difficulty: sessions.difficulty,
+      })
+      .from(sessions)
+      .orderBy(asc(sessions.position), asc(sessions.id))
+  ).map((row) => ({
+    ...row,
+    status: (row.status === "completed" ? "completed" : "open") as SubtaskView["status"],
+    // varchar column; the check constraint keeps it in the union.
+    difficulty: row.difficulty as Difficulty,
+    subtasks: [] as SubtaskView[],
+  }));
+
+  return subtasksOf(rows, sessionIds);
 }
 
 async function loadDateChanges(itemIds: number[]) {
